@@ -198,7 +198,7 @@ export function createGraphRenderer({
     if (!graph.banded) return;
     const left = -pan.x / scale,
       width = app.screen.width / scale;
-    for (const band of layerBands(graph, presentation)) {
+    for (const band of layerBands(graph, presentation, preferences.bands)) {
       if (!visible(left, band.top, width, band.bottom - band.top)) continue;
       scope("layer-band:" + band.id);
       const g = graphic()
@@ -207,6 +207,15 @@ export function createGraphRenderer({
       g.moveTo(left, band.top)
         .lineTo(left + width, band.top)
         .stroke({ color: band.color, alpha: 0.4, width: 1 / scale });
+      g.moveTo(left, band.bottom)
+        .lineTo(left + width, band.bottom)
+        .stroke({ color: band.color, alpha: 0.36, width: 1 / scale });
+      // A small grip identifies the full-width draggable boundary without
+      // adding another DOM toolbar over the graph.
+      for (const offset of [-2, 2])
+        g.moveTo(left + 185 / scale, band.bottom + offset / scale)
+          .lineTo(left + 207 / scale, band.bottom + offset / scale)
+          .stroke({ color: band.color, alpha: 0.8, width: 1 / scale });
       scene.addChild(g);
       text(
         boTranslate(band.label),

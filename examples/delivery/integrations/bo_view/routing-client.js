@@ -10,6 +10,15 @@ export class RoutingClient {
       if (data.epoch !== this.epoch || this.disposed) return;
       for (const [id, path] of data.routes || []) this.routes.set(id, path);
       this.stats = data.stats || { busy: false, error: data.error };
+      // Final paths must repaint immediately, even when a throttled partial
+      // notification is pending. Otherwise the UI says idle while edges stay
+      // absent for up to 150ms after the worker has completed.
+      if (!this.stats.busy) {
+        clearTimeout(this.notify);
+        this.notify = null;
+        change(this.stats);
+        return;
+      }
       if (!this.notify)
         this.notify = setTimeout(
           () => {
@@ -28,6 +37,8 @@ export class RoutingClient {
     const key = JSON.stringify(scene);
     if (key === this.key) return;
     this.key = key;
+    clearTimeout(this.notify);
+    this.notify = null;
     this.routes.clear();
     // Do not leave old-style paths or blank edges while the worker catches up.
     // These previews are replaced by the current epoch's final paths.

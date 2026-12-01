@@ -62,6 +62,7 @@ import { iconButton, installIcons, createContextMenu } from "./controls.js";
 import { createGraphRenderer, nodePoint, bezierAt } from "./renderer.js";
 import { setEnvelopes, setAlgorithms } from "./set-layout.js";
 import { bandAlgorithms, layerBands } from "./band-layout.js";
+import { resizeBand } from "./band-controls.js";
 import { visibleConnections } from "./edge-visibility.js";
 import { pickRoutes } from "./route-picking.js";
 import { createConversationFocus, discussionContext } from "./conversation.js";
@@ -202,6 +203,7 @@ let animationFrame = null,
 const activeEdgeIds = new Set();
 let motionRevealTimer = null;
 let layoutAlignment = null;
+let bandDrag = null;
 let heldTimer = null,
   selectedLayer = null;
 let boPlan = [],
@@ -924,8 +926,15 @@ async function arrange(initial = false, previousAlgorithm = preferences?.algorit
     });
     if (epoch !== layoutEpoch || scope !== storageKey || !graph || key !== topologyKey(graph))
       return;
-    undo = { mode: "2D", positions: previous, camera, algorithm: previousAlgorithm };
+    undo = {
+      mode: "2D",
+      positions: previous,
+      camera,
+      algorithm: previousAlgorithm,
+      bands: structuredClone(preferences.bands),
+    };
     $("undo-layout").disabled = false;
+    preferences.bands.edges = {};
     applyLayout(graph, preferences, positions);
     layoutAlignment = alignment || null;
     preferences.algorithm = algorithm;
@@ -1095,6 +1104,7 @@ async function toggle(id) {
           : await conceptExpansion(elk, displayGraph, preferences, id, known);
       if (epoch !== layoutEpoch || graph !== current || key !== topologyKey(graph)) return;
       if (positions && Object.keys(positions).length) {
+        if (!spatialActive()) preferences.bands.edges = {};
         applyLayout(graph, preferences, positions);
         layoutAlignment = alignment || null;
         if (spatialActive())
@@ -1476,11 +1486,36 @@ for (const mode of ["select", "pan", "orbit"])
     for (const key of ["select", "pan", "orbit"])
       $("tool-" + key).setAttribute("aria-pressed", String(mode === key));
   };
+/** Separators resize a band independently of selection, pan and node gestures. */
+function bandAt(event) {
+  if (spatialActive() || !graph?.banded) return null;
+  const rect = app.canvas.getBoundingClientRect(),
+    y = event.clientY - rect.top;
+  const bands = layerBands(displayGraph, presentation, preferences.bands);
+  const index = bands.findIndex((band) => Math.abs(band.bottom * scale + pan.y - y) <= 6);
+  return index < 0 ? null : { bands, index };
+}
 app.canvas.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || gesture.active) return;
   $("viewport").focus({ preventScroll: true });
   contextMenu.close();
   const mode = spacePan ? "pan" : navigationMode;
+  const border = mode === "pan" ? null : bandAt(e);
+  if (border) {
+    e.preventDefault();
+    cancelLayout();
+    bandDrag = {
+      ...border,
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      scale,
+      positions: structuredClone(preferences.positions),
+      settings: structuredClone(preferences.bands),
+    };
+    app.canvas.setPointerCapture(e.pointerId);
+    app.canvas.style.cursor = "ns-resize";
+    return;
+  }
   const hit = mode === "pan" ? null : hitAt(e);
   const owner = hit?.id || hit?.region;
   if (e.shiftKey && owner) {
@@ -1510,6 +1545,21 @@ app.canvas.addEventListener("pointerdown", (e) => {
   app.canvas.style.cursor = owner ? "grabbing" : "move";
 });
 app.canvas.addEventListener("pointermove", (e) => {
+  if (bandDrag) {
+    if (e.pointerId !== bandDrag.pointerId) return;
+    const next = resizeBand(
+      graph,
+      bandDrag.positions,
+      bandDrag.bands,
+      bandDrag.index,
+      (e.clientY - bandDrag.startY) / bandDrag.scale,
+      bandDrag.settings,
+    );
+    preferences.bands = next.bands;
+    applyLayout(graph, preferences, next.positions);
+    schedule();
+    return;
+  }
   if (marquee.active) {
     marquee.move(e);
     return;
@@ -1519,7 +1569,12 @@ app.canvas.addEventListener("pointermove", (e) => {
     x: e.clientX,
     y: e.clientY,
   });
-  if (!move) return;
+  if (!move) {
+    const boundary = !spacePan && navigationMode !== "pan" && bandAt(e);
+    app.canvas.style.cursor = boundary ? "ns-resize" : "default";
+    app.canvas.title = boundary ? boTranslate("Drag to resize layer") : "";
+    return;
+  }
   if (move.kind === "node") {
     const original = gesture.active.node;
     for (const root of gesture.active.roots)
@@ -1534,6 +1589,27 @@ app.canvas.addEventListener("pointermove", (e) => {
   schedule();
 });
 function endDrag(e, cancelled = false) {
+  if (bandDrag) {
+    if (e.pointerId !== bandDrag.pointerId) return;
+    if (cancelled) {
+      preferences.bands = bandDrag.settings;
+      applyLayout(graph, preferences, bandDrag.positions);
+    } else {
+      undo = {
+        mode: "2D",
+        positions: JSON.stringify(bandDrag.positions),
+        camera: { scale, pan: { ...pan } },
+        algorithm: preferences.algorithm,
+        bands: bandDrag.settings,
+      };
+      $("undo-layout").disabled = false;
+      save();
+    }
+    bandDrag = null;
+    app.canvas.style.cursor = "default";
+    schedule();
+    return;
+  }
   if (marquee.active) {
     handleMarquee("end", e, cancelled ? [] : planarSelectionPoints());
     return;
@@ -1673,6 +1749,7 @@ $("undo-layout").onclick = () => {
     spatial.restore(undo.snapshot);
   } else {
     preferences.positions = Object.assign(Object.create(null), JSON.parse(undo.positions));
+    if (undo.bands) preferences.bands = structuredClone(undo.bands);
     scale = undo.camera.scale;
     pan = undo.camera.pan;
     project();
@@ -3490,7 +3567,7 @@ window.graphDebug = {
       : [];
   },
   get layerBands() {
-    return graph?.banded ? layerBands(displayGraph, presentation) : [];
+    return graph?.banded ? layerBands(displayGraph, presentation, preferences.bands) : [];
   },
   get paintedEdges() {
     return graph ? paintedPresentation().edges.map((e) => e.id) : [];

@@ -16,6 +16,11 @@ import {
   applyLayout,
 } from "../skills/vibelens/assets/stategraph-viewer/layout.js";
 import { ObstacleIndex } from "../skills/vibelens/assets/stategraph-viewer/routing-geometry.js";
+import {
+  resizeBand,
+  cleanBands,
+} from "../skills/vibelens/assets/stategraph-viewer/band-controls.js";
+import { readLayout } from "../skills/vibelens/assets/stategraph-viewer/layout.js";
 const out = process.env.BO_BAND_EVIDENCE || ".validation/band-layout";
 fs.mkdirSync(out, { recursive: true });
 const context = { module: { exports: {} }, console, setTimeout, clearTimeout };
@@ -96,6 +101,68 @@ try {
       Math.max(...Object.values(portrait).map((p) => p.x)),
   );
   result.checks.push({ case: "viewport-dependent spacing", passed: true });
+  const resizing = resizeBand(graph, state.positions, bands, 1, 180, state.bands);
+  assert.equal(resizing.shift, 180);
+  for (const box of graph.boxes) {
+    const original = state.positions[box.id],
+      next = resizing.positions[box.id];
+    assert.equal(next.x, original.x);
+    assert.equal(
+      next.y,
+      original.y + (bands.slice(2).some((b) => b.id === box.node.layer) ? 180 : 0),
+    );
+  }
+  const resizedSaved = readLayout(
+    { getItem: () => JSON.stringify({ ...state, bands: resizing.bands }) },
+    "test",
+  );
+  assert.deepEqual(resizedSaved.state.bands, resizing.bands);
+  assert.deepEqual(cleanBands({ heights: { bad: -10 }, edges: { bad: Infinity } }), {
+    heights: {},
+    edges: {},
+  });
+  result.checks.push({
+    case: "band resize translates lower planes and persists sizing",
+    passed: true,
+  });
+
+  const fanNodes = [
+    { id: "fan", kind: "action", layer: "business" },
+    ...Array.from({ length: 12 }, (_, i) => ({
+      id: "leaf" + i,
+      kind: "action",
+      layer: "business",
+      parent: "fan",
+    })),
+  ];
+  const fan = graphOf(
+    fanNodes,
+    Array.from({ length: 11 }, (_, i) => ({
+      id: "fork" + i,
+      from: "leaf0",
+      to: "leaf" + (i + 1),
+      type: "flow",
+    })),
+  );
+  const fanPoints = await horizontalPositions(elk, fan, emptyLayout(), {
+    width: 1600,
+    height: 700,
+  });
+  const leaves = Object.entries(fanPoints)
+    .filter(([id]) => id.startsWith("leaf") && id !== "leaf0")
+    .map(([, p]) => p);
+  assert.ok(
+    new Set(leaves.map((p) => p.x)).size > 1,
+    "Parallel branches still form one vertical column",
+  );
+  assert.ok(
+    leaves.every((p) => p.x > fanPoints.leaf0.x),
+    "Fork order inverted",
+  );
+  result.checks.push({
+    case: "wide parallel branch ranks preserve directional dependencies",
+    columns: new Set(leaves.map((p) => p.x)).size,
+  });
   const nested = graphOf(
     [
       { id: "root", kind: "function", layer: "symbols" },

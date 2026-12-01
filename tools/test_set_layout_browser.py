@@ -17,6 +17,7 @@ import traceback
 
 from playwright.sync_api import sync_playwright
 from layout_browser_checks import check_cross_layer_controls
+from band_interaction_checks import check_band_interactions
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -61,10 +62,16 @@ try:
         )
 
         def settle():
+            # Let scheduled rendering submit the current routing epoch before
+            # polling its busy flags; an old idle frame is not completion.
+            page.evaluate(
+                "new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))"
+            )
             page.wait_for_function(
                 "() => window.graphDebug?.graph && !graphDebug.layoutBusy && !graphDebug.geometryBusy && !graphDebug.sourceBusy",
                 timeout=60000,
             )
+            page.evaluate("new Promise(resolve=>requestAnimationFrame(resolve))")
 
         def positions():
             return page.evaluate(
@@ -320,6 +327,10 @@ try:
             result["checks"].append(
                 {"case": "default cluster and native layer reordering", "passed": True}
             )
+            check_band_interactions(page, settle, args.out, result)
+            open_snapshot()
+            page.click("#collapse")
+            settle()
             check_cross_layer_controls(page, settle, open_snapshot, choose, args.out, result)
             assert not result["page_errors"], result["page_errors"]
             assert not result["failed_resources"], result["failed_resources"]
@@ -337,5 +348,10 @@ finally:
     (args.out / "result.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n"
     )
-print(json.dumps(result, ensure_ascii=False))
+print(
+    json.dumps(
+        {"passed": result["passed"], "checks": len(result["checks"]), "out": str(args.out)},
+        ensure_ascii=False,
+    )
+)
 raise SystemExit(not result["passed"])

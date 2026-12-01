@@ -1,5 +1,5 @@
 /** Presentation paths only: routing never changes graph endpoints or relation kinds. */
-export const edgeRoutes = ["curve", "straight", "orthogonal", "bus"];
+export const edgeRoutes = ["curve", "straight", "orthogonal", "rounded", "bus"];
 export const cleanRoute = (value) => (edgeRoutes.includes(value) ? value : "curve");
 
 /** Arc-length interpolation keeps particles at constant speed on bent paths. */

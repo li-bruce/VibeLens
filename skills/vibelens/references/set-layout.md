@@ -16,7 +16,8 @@ independent of event collection. A changed graph refreshes set membership and
 envelopes. Arrange recomputes positions; double-click expansion automatically
 arranges visible content while preserving the camera and clicked anchor. Band
 methods also align connected groups across visible layers, protecting local
-order, pins and internal coordinates. Existing
+order, pins and each subtree's internal coordinates. A second bounded pass aligns
+root subtrees inside their group. Existing
 saved views are not rearranged on loading. Exact pins carry their contained
 children; conflicting pins take precedence over ideal spacing. Undo restores
 an explicit layout change together with its method.
@@ -25,10 +26,21 @@ In 2D band layouts, expanded same-layer subtrees use rounded rectangles and
 horizontal rows. Cross-layer containment remains an inspectable relation.
 Multiple network
 memberships form shared sets rather than duplicate nodes. This version does not
-implement the full SetCoLa language, arbitrary predicates, overlapping set hulls,
-or within-set cross-layer refinement. The bounded joint step moves rigid 2D
-groups only; the 3D layout still uses its existing geometry. ELK remains the
+implement the full SetCoLa language, arbitrary predicates or overlapping set hulls.
+The bounded joint step moves rigid 2D groups and root subtrees; the 3D layout still
+uses its existing geometry. ELK remains the
 dependency for local directional layout.
+
+Drag a band's lower separator to resize its height. Lower layers move together;
+the camera and individual node shapes stay fixed. The setting is saved with
+layout preferences and supports Undo. Arrange/expansion recomputes boundaries
+while retaining requested minimum heights. Large independent branches wrap
+horizontally; dependent chains retain their direction.
+
+For dense same-layer connections, use Rounded elbows for readable bends or Bus
+for compatible fan-out/fan-in. Curve retains its bundling switch. Routing choices
+do not merge facts, infer relations or change recording. Expanded scopes use a
+free boundary port; ordinary endpoints stay at icon centres.
 
 Cross-layer lines are hidden at rest by default. The bottom toolbar's
 Cross-layer links switch enables persistent display. While hidden, actual

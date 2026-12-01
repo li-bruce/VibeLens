@@ -5,9 +5,10 @@ import { conceptOrderEdges, unitOrderEdges } from "./concept-flow-layout.js";
 import { layoutSets } from "./set-layout.js";
 import { proximityOrder, proximityNeighbors } from "./proximity-layout.js";
 import { alignLayerSets } from "./cross-layer-layout.js";
+import { sizeBands } from "./band-controls.js";
 
 export const bandAlgorithms = ["cluster", "sets", "sets-align", "sets-grid"];
-const gutter = 38,
+const gutter = 54,
   inset = 26,
   footer = 44;
 
@@ -166,7 +167,66 @@ async function place(elk, items, edges, width, algorithm) {
       children: items.map(({ id, width, height }) => ({ id, width, height })),
       edges: edges.map((e, i) => ({ id: "order:" + i, sources: [e.from], targets: [e.to] })),
     });
-    return new Map(result.children.map((i) => [i.id, { x: i.x, y: i.y }]));
+    // Independent ELK components often stack vertically despite RIGHT. Pack
+    // those components across the available width, retaining each route shape.
+    const owners = new Map(items.map((item) => [item.id, item.id]));
+    const find = (id) => {
+      while (owners.get(id) !== id) id = owners.get(id);
+      return id;
+    };
+    for (const edge of edges) owners.set(find(edge.to), find(edge.from));
+    const components = new Map();
+    for (const item of result.children) {
+      const id = find(item.id);
+      if (!components.has(id)) components.set(id, []);
+      components.get(id).push(item);
+    }
+    const units = [...components].map(([id, members]) => {
+      // A large independent branch rank can use several columns. No edge may
+      // connect members within that rank; cycles and dependent ranks stay ELK-owned.
+      const ranks = new Map();
+      for (const item of members) {
+        const key = Math.round(item.x);
+        if (!ranks.has(key)) ranks.set(key, []);
+        ranks.get(key).push(item);
+      }
+      let extra = 0;
+      for (const [, rank] of [...ranks].sort((a, b) => a[0] - b[0])) {
+        const ids = new Set(rank.map((item) => item.id));
+        const left = Math.min(...rank.map((item) => item.x)),
+          right = Math.max(...rank.map((item) => item.x + item.width));
+        rank.forEach((item) => {
+          item.x += extra;
+        });
+        if (rank.length < 5 || edges.some((edge) => ids.has(edge.from) && ids.has(edge.to)))
+          continue;
+        rank.sort((a, b) => a.y - b.y);
+        const points = shelves(rank, Math.max(right - left, Math.min(width * 0.65, 900)));
+        const bounds = dimensions(rank, points),
+          top = Math.min(...rank.map((item) => item.y));
+        rank.forEach((item) =>
+          Object.assign(item, {
+            x: left + extra + points.get(item.id).x,
+            y: top + points.get(item.id).y,
+          }),
+        );
+        extra += Math.max(0, bounds.w - (right - left));
+      }
+      const bounds = union(members.map((item) => ({ ...item, w: item.width, h: item.height })));
+      return { id, width: bounds.w, height: bounds.h, members, bounds };
+    });
+    const packed = shelves(units, width);
+    return new Map(
+      units.flatMap((unit) =>
+        unit.members.map((item) => [
+          item.id,
+          {
+            x: item.x - unit.bounds.x + packed.get(unit.id).x,
+            y: item.y - unit.bounds.y + packed.get(unit.id).y,
+          },
+        ]),
+      ),
+    );
   }
   return shelves(items, width, algorithm === "sets-align");
 }
@@ -284,7 +344,7 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
           };
       }
     }
-    top += bounds.h + 110;
+    top += Math.max(bounds.h + 190, state.bands?.heights?.[layer] || 0);
   }
   // A tall stack of sparse planes otherwise occupies a narrow central column.
   // Spread centers horizontally toward the available viewport aspect; glyph and
@@ -362,12 +422,32 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
     })),
     { anchor },
   );
-  options.onAlignment?.(aligned.report);
-  return aligned.positions;
+  // Refine individual root subtrees inside their already placed group. This
+  // lets separate representations of a shared value align across several layers
+  // without breaking containment or pulling a member out of its cluster.
+  const fineSets = groups.flatMap((g) => {
+    const ids = g.members.flatMap((unit) => unit.items.map((item) => item.id));
+    const left = Math.min(...ids.map((id) => aligned.positions[id].x)),
+      right = Math.max(...ids.map((id) => aligned.positions[id].x + graph.byId.get(id).w + 52));
+    return g.members.map((unit) => ({
+      id: unit.id,
+      layer: g.layer,
+      ids: unit.items.map((item) => item.id),
+      range: { left, right },
+    }));
+  });
+  const refined = alignLayerSets(graph, aligned.positions, fineSets, { anchor, attempts: 120 });
+  options.onAlignment?.({
+    ...refined.report,
+    before: aligned.report.before,
+    coarse: aligned.report,
+    refinement: refined.report,
+  });
+  return refined.positions;
 }
 
 /** Bands follow visible geometry and survive panning; empty layers consume no row. */
-export function layerBands(graph, presentation) {
+export function layerBands(graph, presentation, settings) {
   const regions = new Map(graph.regions.map((r) => [r.id, r])),
     groups = new Map();
   for (const b of graph.boxes) {
@@ -382,9 +462,5 @@ export function layerBands(graph, presentation) {
   const rows = [...groups]
     .map(([id, parts]) => ({ ...union(parts), id, ...layers.find((l) => l.id === id) }))
     .sort((a, b) => a.y - b.y);
-  return rows.map((r, i) => ({
-    ...r,
-    top: i ? (rows[i - 1].y + rows[i - 1].h + r.y) / 2 : r.y - 44,
-    bottom: i + 1 < rows.length ? (r.y + r.h + rows[i + 1].y) / 2 : r.y + r.h + 44,
-  }));
+  return sizeBands(rows, settings);
 }

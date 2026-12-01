@@ -4,10 +4,12 @@ import {
   simpleRoute,
   freePortal,
   smoothRoute,
+  roundedRoute,
   cleanPoints,
   distance,
 } from "./routing-geometry.js";
 import { stratify } from "./routing-tools.vendor.js";
+import { busGroups } from "./routing-bus.js";
 import { shapedPath } from "./route-shapes.js";
 import { Navigation } from "./routing-navigation.js";
 import { curveBundles, bundledCurve } from "./curve-bundling.js";
@@ -107,7 +109,8 @@ function bundleKeys(scene) {
     owners.get(id) && owners.get(id) !== "__routing_root__"
       ? owners.get(id)
       : `${Math.floor(p.x / 320)},${Math.floor(p.y / 320)}`;
-  return (e) => `${e.type}|${e.a.level}:${cell(e.from, e.a)}>${e.b.level}:${cell(e.to, e.b)}`;
+  return (e) =>
+    `${e.type}|${e.fromLayer || ""}>${e.toLayer || ""}|${Math.sign(e.b.x - e.a.x)}|${e.a.level}:${cell(e.from, e.a)}>${e.b.level}:${cell(e.to, e.b)}`;
 }
 
 /** Yield between small solves so a newer drag/expansion can cancel this epoch. */
@@ -166,20 +169,25 @@ export async function routeScene(
       points = new Navigation(index, edge).find(a, b, edge, index);
       if (points) stats.navigation = (stats.navigation || 0) + 1;
     }
-    return points && (smooth ? smoothRoute(points, index, edge) : points);
+    return (
+      points &&
+      (scene.style === "rounded"
+        ? roundedRoute(points, index, edge)
+        : smooth
+          ? smoothRoute(points, index, edge)
+          : points)
+    );
   };
-  const groups = new Map(),
-    keyFor = bundleKeys(scene);
+  const keyFor = bundleKeys(scene),
+    groups =
+      scene.style === "bus"
+        ? busGroups(scene.edges, keyFor)
+        : new Map(scene.edges.map((e) => [e.id, [e]]));
   const curveGroups = curveBundles(scene, keyFor),
     curveFor = new Map(),
     usedBundles = new Map();
   for (const [key, bundle] of curveGroups)
     for (const edge of bundle.members) curveFor.set(edge.id, { key, bundle });
-  for (const e of scene.edges) {
-    const key = scene.style === "bus" ? keyFor(e) : e.id;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(e);
-  }
   let lastYield = performance.now(),
     chunk = new Map();
   for (const group of groups.values()) {

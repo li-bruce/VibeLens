@@ -2,6 +2,7 @@
 import { edgePorts } from "./layout.js";
 import { regionPort, regionVolume } from "./edge-routing.js";
 import { layerOf } from "./graph-layers.js";
+import { clearScopePorts } from "./routing-ports.js";
 export function planarScene(graph, presentation, style, scale, bundling = false) {
   const obstacles = [];
   for (const id of presentation.glyphs) {
@@ -36,6 +37,8 @@ export function planarScene(graph, presentation, style, scale, bundling = false)
       from: e.from,
       to: e.to,
       type: e.type,
+      sourceRegion: e.sourceRegion,
+      targetRegion: e.targetRegion,
       fromLayer: layerOf(graph.byId.get(e.from).node),
       toLayer: layerOf(graph.byId.get(e.to).node),
       a: { ...start, level: 0 },
@@ -48,7 +51,7 @@ export function planarScene(graph, presentation, style, scale, bundling = false)
     bundling,
     spatial: false,
     obstacles,
-    edges,
+    edges: clearScopePorts(edges, obstacles),
     parents: graph.boxes.map((b) => ({
       id: b.id,
       parent: b.node.parent || null,
@@ -89,6 +92,8 @@ export function spatialScene(model, positions, volumes, style, bundling = false)
         from: e.from,
         to: e.to,
         type: e.type,
+        sourceRegion: e.sourceRegion,
+        targetRegion: e.targetRegion,
         fromLayer: byId.get(e.from)?.layer,
         toLayer: byId.get(e.to)?.layer,
         a: flat(a),
@@ -102,7 +107,7 @@ export function spatialScene(model, positions, volumes, style, bundling = false)
     bundling,
     spatial: true,
     obstacles,
-    edges,
+    edges: clearScopePorts(edges, obstacles),
     parents: model.nodes.map((n) => ({ id: n.id, parent: n.parent || null })),
   };
 }

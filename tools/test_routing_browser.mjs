@@ -96,6 +96,63 @@ try {
       obstacles: [{ ...obstacles[0], kind: "region", w: 70, h: 30, r: 40 }],
     };
     const rectangle = await routeScene(rectangleScene, AvoidLib.getInstance());
+    const rounded = await routeScene(
+      { ...rectangleScene, style: "rounded" },
+      AvoidLib.getInstance(),
+    );
+    const { clearScopePorts } = await import("/routing-ports.js");
+    const portChecks = [];
+    for (const shape of ["rectangle", "circle"]) {
+      const scope = {
+        key: "scope",
+        id: "scope",
+        kind: "region",
+        x: 0,
+        y: 0,
+        r: 100,
+        level: 0,
+        ...(shape === "rectangle" ? { w: 200, h: 200 } : {}),
+      };
+      const portScene = {
+        style: "rounded",
+        parents: [],
+        obstacles: [
+          scope,
+          { key: "child", id: "child", kind: "glyph", x: 85, y: 0, r: 35, level: 0 },
+        ],
+        edges: [
+          {
+            id: "scope-edge",
+            from: "scope",
+            to: "target",
+            sourceRegion: true,
+            type: "call",
+            a: { x: 100, y: 0, level: 0 },
+            b: { x: 300, y: 0, level: 0 },
+          },
+        ],
+      };
+      const blocked = await routeScene(portScene, AvoidLib.getInstance());
+      const fixed = { ...portScene, edges: clearScopePorts(portScene.edges, portScene.obstacles) };
+      const routed = await routeScene(fixed, AvoidLib.getInstance());
+      const port = fixed.edges[0].a;
+      portChecks.push({
+        shape,
+        blocked: blocked.stats,
+        fixed: routed.stats,
+        clear: clear(fixed, routed),
+        original: portScene.edges[0].a,
+        port,
+        target: fixed.edges[0].b,
+        onBoundary:
+          shape === "rectangle"
+            ? Math.abs(Math.max(Math.abs(port.x), Math.abs(port.y)) - 100) < 1e-7
+            : Math.abs(Math.hypot(port.x, port.y) - 100) < 1e-7,
+      });
+      const ordinary = { ...portScene.edges[0], sourceRegion: false };
+      if (clearScopePorts([ordinary], portScene.obstacles)[0] !== ordinary)
+        throw Error("Ordinary icon ports must remain at their exact centres");
+    }
     return {
       initial: initial.stats,
       after: after.stats,
@@ -106,6 +163,12 @@ try {
       bundledPaths: [...bundled.routes],
       cross: [...cross.routes],
       rectangle: { ...rectangle.stats, clear: clear(rectangleScene, rectangle) },
+      portChecks,
+      rounded: {
+        ...rounded.stats,
+        clear: clear(rectangleScene, rounded),
+        points: rounded.routes.get("one"),
+      },
     };
   });
   assert.equal(
@@ -124,6 +187,15 @@ try {
   assert.equal(results.geometry.cross.length, 1);
   assert.equal(results.geometry.rectangle.clear, true);
   assert.ok(results.geometry.rectangle.wasm > 0, "Rectangle uses real Wasm obstacle routing");
+  assert.ok(results.geometry.rounded.clear, "Rounded elbows retain obstacle clearance");
+  assert.ok(results.geometry.rounded.points.length > results.geometry.rectangle.routed + 2);
+  for (const check of results.geometry.portChecks) {
+    assert.equal(check.blocked.unresolved, 1);
+    assert.equal(check.fixed.unresolved, 0);
+    assert.ok(check.clear && check.onBoundary);
+    assert.deepEqual(check.original, { x: 100, y: 0, level: 0 });
+    assert.deepEqual(check.target, { x: 300, y: 0, level: 0 });
+  }
   results.icons = await page.evaluate(async () => {
     const { nodeTypes } = await import("/graph-core.js"),
       { legendGlyph } = await import("/glyphs.js"),

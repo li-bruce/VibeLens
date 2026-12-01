@@ -5,6 +5,7 @@ import { graphBounds, nodeTypes, viewTypes, relationType } from "./graph-core.js
 import { dataRelations, migrateDataFilters } from "./data-layer.js";
 import { codeRelations, migrateCodeFilters } from "./code-layer.js";
 import { layerOf } from "./graph-layers.js";
+import { cleanBands } from "./band-controls.js";
 import { setAlgorithms, setLayoutUnits } from "./set-layout.js";
 import { bandAlgorithms, bandHierarchy, bandRegions, horizontalPositions } from "./band-layout.js";
 import { crossLayerColor, edgeColor } from "./edge-color.js";
@@ -89,6 +90,7 @@ export function emptyLayout() {
     camera: null,
     spatial: { positions: {}, camera: null },
     algorithm: "cluster",
+    bands: cleanBands(),
     annotations: Object.create(null),
     focus: null,
     filters: { ...emptyFilters(), fields: "selected" },
@@ -261,6 +263,7 @@ export function readLayout(storage, key) {
     }
     clean.focus = typeof value.focus === "string" ? value.focus : null;
     clean.filters = cleanFilters(value.filters);
+    clean.bands = cleanBands(value.bands);
     if (["cluster", "layered", "stress", ...setAlgorithms].includes(value.algorithm))
       clean.algorithm = value.algorithm;
     if (

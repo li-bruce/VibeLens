@@ -143,9 +143,39 @@ export function freePortal(preferred, index, edge) {
   return null;
 }
 
-/** Sample D3's bundle spline near corners, then certify the actual drawn segments.
- * Extra collinear points bound corner rounding; failed smoothing keeps the safe
- * polyline rather than silently clipping through an obstacle.
+/** Round certified elbows locally; retain exact ports and every long straight
+ * segment. Reject rounded corners if their sampled path enters an obstacle.
+ */
+export function roundedRoute(points, index, edge, radius = 22) {
+  if (points.length < 3) return points;
+  const result = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const a = points[i - 1],
+      b = points[i],
+      c = points[i + 1];
+    const r = Math.min(radius, distance(a, b) * 0.4, distance(b, c) * 0.4);
+    const near = (p) => ({
+      x: b.x + ((p.x - b.x) * r) / (distance(p, b) || 1),
+      y: b.y + ((p.y - b.y) * r) / (distance(p, b) || 1),
+    });
+    const start = near(a),
+      end = near(c);
+    result.push(start);
+    for (let k = 1; k <= 6; k++) {
+      const t = k / 6,
+        u = 1 - t;
+      result.push({
+        x: u * u * start.x + 2 * u * t * b.x + t * t * end.x,
+        y: u * u * start.y + 2 * u * t * b.y + t * t * end.y,
+      });
+    }
+  }
+  result.push(points.at(-1));
+  return index.clear(result, edge) ? result : points;
+}
+
+/** Sample D3's bundle spline near corners and certify the drawn segments.
+ * Failed smoothing keeps the safe polyline instead of clipping an obstacle.
  */
 export function smoothRoute(points, index, edge) {
   if (points.length < 3 || points.length > 12) return points;

@@ -10,6 +10,14 @@ full-width separator. Empty layers do not receive a band. The arrangement uses
 the drawable viewport's aspect ratio, including space reserved for playback.
 Sparse layers can remain sparse; node and label sizes are not stretched.
 
+Drag a layer's bottom separator vertically to change its available height.
+Lower visible layers, including their saved hidden members and pins, translate
+together; node dimensions and the camera remain unchanged. Undo restores the
+previous geometry. Saved boundary positions apply to the same adjacent layer
+pair; Arrange/expansion recomputes boundaries and retains requested minimum
+heights. Default inter-layer clearance is 190 units (previously 110), and sibling
+gaps are 54 units (previously 38).
+
 Expanded same-layer subtrees use rounded rectangles and wide rows. Cross-layer
 containment remains an original relation rather than an enclosure spanning
 several bands. Declared directional relationships use ELK rightward ordering;
@@ -49,8 +57,34 @@ translations and same-row swaps reduce long diagonals while preserving local
 order, pins, vertical bands and internal geometry. The bounded search rejects
 worse overlap, local span, cross-layer span or pairwise inversions. Arrange and
 expansion apply the optimizer. Existing saved positions remain on load.
-Within-set cross-layer refinement and shared 3D optimization remain future work.
+The second pass now aligns individual root subtrees inside their group's bounds,
+with at most 120 further candidates. Expanded descendants move rigidly with
+their root; existing local order, overlap and span constraints still apply.
+Shared 3D optimization remains future work.
 See [regression evidence](../../review/cross-layer-20261202/README.md).
+
+Disconnected directional components now pack across wide shelves. Independent
+branch ranks with five or more members use several columns; actual dependent
+chains and cycles retain their directed structure. Vertical branching remains
+where it expresses a real dependency or where width is exhausted.
+
+## Routing in horizontal bands
+
+The edge selector offers straight, curve, orthogonal, rounded elbows and bus.
+Rounded elbows preserve certified obstacle clearance. Bus grouping prefers
+actual shared sources/targets, partitions by relation type, semantic layer pair
+and horizontal direction, and retains every edge's identity and playback path.
+Curves also retain the existing separate bundling switch. These routes reuse
+the installed libavoid adapter and bounded navigation, without another library.
+
+At overview zoom, a child icon can cover an expanded scope's preferred exit.
+The shared scene adapter chooses a nearby free point on that scope's boundary;
+ordinary node endpoints stay at icon centres. A fully blocked boundary remains
+an explicit routing failure. Worker completion repaints immediately instead of
+waiting for a pending throttled progress notification.
+
+[Resize, routing and alignment checks](../../review/band-interactions-20261202/README.md)
+include the failed dense-route case and its retest.
 
 ## Work sequence
 
@@ -98,7 +132,10 @@ composed within a layer before layers are stacked vertically in 2D.
 |---|---|
 | `set-layout.js` | Temporary sets, local constraints, composition and visible envelopes |
 | `band-layout.js` | Horizontal 2D subtree packing, layer bands and rectangular bounds |
+| `band-controls.js` | Saved band heights, boundary geometry and rigid lower-layer resizing |
 | `cross-layer-layout.js` | Bounded cross-layer alignment of rigid 2D sets and quality metrics |
+| `routing-bus.js` | Compatible shared-endpoint routing groups; no fact merging |
+| `routing-ports.js` | Free expanded-scope boundary ports in planar/spatial scenes |
 | `edge-visibility.js` | Shared display-only cross-layer switch and triggered-edge reveal |
 | `layout.js` | Geometry selection, placement, exact pins and containment ports |
 | `concept-flow-layout.js` | Typed ordering evidence; no inferred business sequence |

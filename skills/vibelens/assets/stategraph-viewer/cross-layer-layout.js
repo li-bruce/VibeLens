@@ -69,6 +69,7 @@ export function alignLayerSets(graph, positions, sets, { anchor, attempts = 240 
       h: Math.max(...boxes.map((b) => b.y + b.h)) - top + 70,
       shift: 0,
       fixed: ids.some((id) => id === anchor || positions[id].pinned),
+      range: set.range,
     };
     blocks.push(block);
     ids.forEach((id) => owner.set(id, block));
@@ -107,6 +108,14 @@ export function alignLayerSets(graph, positions, sets, { anchor, attempts = 240 
     right = Math.max(...blocks.map((b) => b.x + b.w));
   const widthLimit = (right - left) * 1.1 + 60;
   const valid = () => {
+    if (
+      blocks.some(
+        (b) =>
+          b.range &&
+          (b.x + b.shift < b.range.left - 1e-6 || b.x + b.shift + b.w > b.range.right + 1e-6),
+      )
+    )
+      return false;
     // Preserve every inter-set local ordering, including the chosen orientation
     // of a cycle. Connections wholly inside a set never change at all.
     if (local.some((e) => e.sign && Math.sign(x(e.b) - x(e.a)) !== e.sign)) return false;

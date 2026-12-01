@@ -1,7 +1,7 @@
 # Joint layout across visible layers
 
-Status: the first bounded 2D rigid-set solver is implemented and tested. The
-broader refinement and 3D design below remains staged work. Chinese detail:
+Status: bounded 2D rigid-set and within-set root-subtree alignment are implemented
+and tested. The broader worker and 3D design below remains staged work. Chinese detail:
 [跨层联合布局方案](cross-layer-design.zh-CN.md).
 
 ## Implemented on 2026-12-02
@@ -28,11 +28,13 @@ The same visibility policy is shared by 2D and 3D. Reduced motion reveals the
 connection briefly without moving arrows. Saved coordinates remain until an
 explicit Arrange or expansion; toggling visibility does not rearrange nodes.
 
-This completes the geometry/metric portion of J0 and a bounded 2D version of
-J1, not the whole table below. Within-set refinement, shared local coordinates
-for 3D, an incremental worker and the full J4 benchmark remain open. The real
-recording check reduced total cross-layer horizontal span by about 22%; its
-inversion count stayed at 135. See the [checks and screenshots](../../review/cross-layer-20261202/README.md).
+The second pass now considers root subtrees within each set's horizontal bounds,
+with at most 120 additional candidates. Each expanded subtree stays rigid; the
+same order, overlap, span and pin protections apply. This completes the geometry/
+metric portion of J0 and a bounded 2D version of J1 plus part of J2, not the full
+plan below. Shared local coordinates for 3D, an incremental worker and the full
+J4 benchmark remain open. The updated retained-recording check measures both
+passes separately in the [current evidence](../../review/band-interactions-20261202/README.md).
 
 ## Decision
 

@@ -1,5 +1,6 @@
 // Chinese presentation only. IDs, source, and user-authored labels remain unchanged.
 export default {
+  "Drag to resize layer": "上下拖动调整图层高度",
   "Cross-layer links": "跨层连线",
   "Layout method": "布局方式",
   Clusters: "聚类",
@@ -175,6 +176,7 @@ export default {
   Curved: "曲线",
   Straight: "直线",
   Orthogonal: "折线",
+  "Rounded elbows": "圆角折线",
   Bus: "总线",
   Steps: "步骤",
   "Playback steps": "回放步骤",
