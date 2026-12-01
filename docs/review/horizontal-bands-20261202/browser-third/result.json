@@ -1,0 +1,60 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "algorithm": "sets",
+      "sets": 6,
+      "nodes": 32,
+      "identities_unchanged": true
+    },
+    {
+      "algorithm": "sets-circle",
+      "sets": 6,
+      "nodes": 32,
+      "identities_unchanged": true
+    },
+    {
+      "algorithm": "sets-align",
+      "sets": 6,
+      "nodes": 32,
+      "identities_unchanged": true
+    },
+    {
+      "algorithm": "sets-grid",
+      "sets": 6,
+      "nodes": 32,
+      "identities_unchanged": true
+    },
+    {
+      "case": "undo method and geometry",
+      "exact": true
+    },
+    {
+      "case": "pin and acknowledged reload",
+      "target": "upload",
+      "exact": true
+    },
+    {
+      "case": "expand arrange collapse",
+      "nodes_expanded": 7,
+      "pinned_root_unchanged": true
+    },
+    {
+      "case": "3D undo method and geometry",
+      "exact": true
+    },
+    {
+      "case": "2D/3D switch",
+      "same_graph": true
+    }
+  ],
+  "page_errors": [],
+  "failed_resources": [
+    {
+      "url": "http://127.0.0.1:64105/assets/graph-layers.js",
+      "status": 404
+    }
+  ],
+  "error": "Page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:64105/assets/graph-layers.js",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\tools\\test_set_layout_browser.py\", line 247, in <module>\n    candidate = page.evaluate(\n        \"\"\"async () => {\n    ...<4 lines>...\n        }\"\"\"\n    )\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 8531, in evaluate\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.evaluate(expression=expression, arg=mapping.to_impl(arg))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 467, in evaluate\n    return await self._main_frame.evaluate(expression, arg)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 320, in evaluate\n    await self._channel.send(\n    ...<6 lines>...\n    )\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:64105/assets/graph-layers.js\n"
+}

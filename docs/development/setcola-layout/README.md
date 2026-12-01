@@ -1,6 +1,36 @@
-# Set-based 2D layout — first implementation
+# Set-based 2D layout
 
 Branch: `feat/setcola-group-layout`, based on `8d06a6cb`.
+
+## Horizontal bands update
+
+The default Cluster method and Set groups/rows/grid now use horizontal semantic
+bands in 2D. Each occupied layer has a screen-sized name, a subtle fill and a
+full-width separator. Empty layers do not receive a band. The arrangement uses
+the drawable viewport's aspect ratio, including space reserved for playback.
+Sparse layers can remain sparse; node and label sizes are not stretched.
+
+Expanded same-layer subtrees use rounded rectangles and wide rows. Cross-layer
+containment remains an original relation rather than an enclosure spanning
+several bands. Declared directional relationships use ELK rightward ordering;
+other children use bounded row packing and source proximity. Double-clicking
+an expandable node automatically rearranges the visible layout around its saved
+anchor. The camera stays unchanged. Reordering layers explicitly rearranges the
+2D bands. Existing saved views retain their positions until Arrange or expansion.
+
+Pins retain exact coordinates and carry their contained children. Free groups
+make room horizontally. Conflicting manual pins can override ideal bands and
+spacing; the layout never silently moves them. Undo restores an explicit Arrange.
+Automatic expansion uses the existing expansion preferences, not an undo entry.
+
+`band-layout.js` owns same-plane ancestry, row packing, viewport spacing and
+rectangle bounds. `layout.js` selects this geometry for the 2D band methods;
+rendering, picking, boundary ports and obstacle routing consume the same bounds.
+The 3D renderer retains its existing circular containment, including immediately
+after a renderer switch. Set rings and the older stress/layered methods remain
+explicit alternatives; they do not use the new band solver.
+
+[Horizontal layout checks, failure history and screenshots](../../review/horizontal-bands-20261202/README.md).
 
 ## Work sequence
 
@@ -31,36 +61,37 @@ keep their method and coordinates until explicitly rearranged.
 
 | Method | Within each set |
 |---|---|
-| Set groups | Directional ordering for declared business/state/rule dependencies; compact packing otherwise |
+| Set groups | Directional ordering for declared dependencies; horizontal rows otherwise |
 | Set rings | Circular placement, reserving variable node/subtree footprints |
 | Set rows | One aligned row |
-| Set grid | Compact rows of variable-size footprints |
+| Set grid | Viewport-width rows of variable-size footprints |
 
 Sets partition displayed root footprints by layer, then declared network
 membership, route membership, or node type. Multi-network members form a shared
 membership set; their nodes are never cloned. Source locality breaks ties within
-a set. A complete expanded subtree remains a single coarse layout unit; its
-internal containment uses the existing shared implementation. Root sets are
+a set. A complete same-plane expanded subtree remains a single coarse layout
+unit, using the shared band geometry in 2D. Root sets are
 composed within a layer before layers are stacked vertically in 2D.
 
 | Module | Responsibility |
 |---|---|
 | `set-layout.js` | Temporary sets, local constraints, composition and visible envelopes |
-| `layout.js` | Existing containment templates, exact pins and final collision handling |
+| `band-layout.js` | Horizontal 2D subtree packing, layer bands and rectangular bounds |
+| `layout.js` | Geometry selection, placement, exact pins and containment ports |
 | `concept-flow-layout.js` | Typed ordering evidence; no inferred business sequence |
 | `renderer.js` | Rounded, layer-colored set envelopes behind real nodes and regions |
 | `viewer.js` | Method selection, acknowledged preference persistence and undo |
 | `spatial-model.js` | Existing shared planar seeds for 3D placement |
 
-The first version does not optimize cross-layer alignment. A subtree containing
-several semantic layers is kept intact and grouped by its root's layer. Pins take
+The implementation does not optimize cross-layer alignment. Band geometry splits
+containment at semantic layer boundaries without changing model ancestry. Pins take
 priority over ideal set shapes. Existing drawings are not silently rearranged
 on every data update. New 2D envelopes are visual hints, not expandable model
 nodes or drag targets. 3D reuses planar seeds but has no new set-envelope objects.
 
 ## Evidence and next design
 
-- [Retained checks and failure history](../../review/setcola-layout-20261202/README.md)
+- [Initial version checks and failure history](../../review/setcola-layout-20261202/README.md)
 - [Cross-layer joint layout design](cross-layer-design.md)
 - [中文分析与下一步方案](cross-layer-design.zh-CN.md)
 - [Agent-facing usage reference](../../../skills/vibelens/references/set-layout.md)

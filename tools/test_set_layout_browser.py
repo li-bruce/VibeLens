@@ -213,6 +213,7 @@ try:
             # Reuse the same planar solution when arranging the layered renderer.
             page.click("#layered-toggle")
             settle()
+            assert page.evaluate("graphDebug.graph.banded") is False
             page.click("#arrange")
             settle()
             assert page.evaluate("graphDebug.spatialPositions")
@@ -226,6 +227,7 @@ try:
             page.screenshot(path=str(args.out / "shared-3d-seeds.png"))
             page.click("#layered-toggle")
             settle()
+            assert page.evaluate("graphDebug.graph.banded") is True
             assert signature() == baseline
             result["checks"].append({"case": "2D/3D switch", "same_graph": True})
             page.select_option("#analysis-view", "business")
@@ -236,16 +238,87 @@ try:
             assert page.locator('#layout-method option[value="sets"]').inner_text() == "分组布局"
             choose("sets")
             page.screenshot(path=str(args.out / "grouped-zh-CN.png"))
-            for view in ["business", "states", "rules"]:
+            for view in ["business", "states", "rules", "api", "project", "functions", "database"]:
                 page.select_option("#analysis-view", view)
                 settle()
-                page.click("#expand")
+                page.click("#collapse")
                 settle()
                 choose("sets")
+                page.click("#fit")
+                settle()
+                candidate = page.evaluate(
+                    """async () => {
+                    const {displayChildren}=await import('/graph-layers.js');
+                    const g=graphDebug.displayGraph;
+                    return g.boxes.find(b=>graphDebug.presentation.glyphs.has(b.id)
+                        && displayChildren(g,b.id).length)?.id;
+                    }"""
+                )
+                if candidate:
+                    camera = page.evaluate("graphDebug.camera")
+                    anchor = positions()[candidate]
+                    pointer = page.locator("#semantic [data-node-id]").evaluate_all(
+                        "(els,id)=>{const e=els.find(e=>e.dataset.nodeId===id);return {x:+e.dataset.screenX,y:+e.dataset.screenY}}",
+                        candidate,
+                    )
+                    page.mouse.dblclick(pointer["x"], pointer["y"])
+                    settle()
+                    assert page.evaluate("graphDebug.camera") == camera, "Expansion moved camera"
+                    assert (
+                        positions()[candidate] == anchor
+                    ), f"{view}: expansion anchor {positions()[candidate]} != {anchor}"
+                    regions = page.evaluate("graphDebug.displayGraph.regions")
+                    assert regions, f"{view}: double-click did not open a region"
+                    assert all(r.get("shape") == "rect" for r in regions)
+                    result["checks"].append(
+                        {
+                            "case": "native double-click",
+                            "view": view,
+                            "target": candidate,
+                            "camera_unchanged": True,
+                            "anchor_unchanged": True,
+                            "rectangular_regions": len(regions),
+                        }
+                    )
+                page.click("#expand")
+                settle()
+                bands = page.evaluate("graphDebug.layerBands")
+                assert bands, f"No layer band for {view}"
+                assert all(b["top"] <= b["y"] and b["bottom"] >= b["y"] + b["h"] for b in bands)
                 page.screenshot(path=str(args.out / (view + "-zh-CN.png")))
                 result["checks"].append(
-                    {"case": "conceptual view", "view": view, "nodes": len(positions())}
+                    {
+                        "case": "layer view",
+                        "view": view,
+                        "nodes": len(positions()),
+                        "bands": [b["id"] for b in bands],
+                    }
                 )
+            open_snapshot()
+            page.click("#collapse")
+            settle()
+            choose("sets")
+            for width in [1600, 1920]:
+                page.set_viewport_size({"width": width, "height": 1050})
+                page.click("#arrange")
+                settle()
+                bands = page.evaluate("graphDebug.layerBands")
+                assert len(bands) >= 7, "Missing occupied semantic bands"
+                assert all(b["top"] <= b["y"] and b["bottom"] >= b["y"] + b["h"] for b in bands)
+                page.screenshot(path=str(args.out / f"landscape-{width}.png"))
+                result["checks"].append(
+                    {"case": "landscape bands", "width": width, "bands": len(bands)}
+                )
+            choose("cluster")
+            assert len(page.evaluate("graphDebug.layerBands")) >= 7
+            ruler = page.locator("#layer-controls canvas")
+            ruler.click(position={"x": 60, "y": 89})
+            page.keyboard.press("Alt+ArrowUp")
+            settle()
+            assert page.evaluate("graphDebug.layerBands[0].id") == "state"
+            result["checks"].append(
+                {"case": "default cluster and native layer reordering", "passed": True}
+            )
             assert not result["page_errors"], result["page_errors"]
             assert not result["failed_resources"], result["failed_resources"]
             assert hashlib.sha256(args.recording.read_bytes()).hexdigest() == source_hash

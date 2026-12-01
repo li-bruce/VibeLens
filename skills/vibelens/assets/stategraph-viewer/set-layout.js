@@ -211,7 +211,11 @@ export function setEnvelopes(graph, presentation) {
     const seen = new Set([box.id]);
     let parent = box.node.parent;
     while (parent && !seen.has(parent)) {
-      if (visible.has(parent)) return true;
+      if (
+        visible.has(parent) &&
+        (!graph.banded || layerOf(graph.all.get(parent)) === layerOf(box.node))
+      )
+        return true;
       seen.add(parent);
       parent = graph.all.get(parent)?.parent;
     }

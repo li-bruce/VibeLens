@@ -91,6 +91,11 @@ try {
       edges: [{ ...edges[0], b: { x: 200, y: 0, level: 200 } }],
     };
     const cross = await routeScene(multi, AvoidLib.getInstance());
+    const rectangleScene = {
+      ...scene,
+      obstacles: [{ ...obstacles[0], kind: "region", w: 70, h: 30, r: 40 }],
+    };
+    const rectangle = await routeScene(rectangleScene, AvoidLib.getInstance());
     return {
       initial: initial.stats,
       after: after.stats,
@@ -100,6 +105,7 @@ try {
       bundles: bundled.stats,
       bundledPaths: [...bundled.routes],
       cross: [...cross.routes],
+      rectangle: { ...rectangle.stats, clear: clear(rectangleScene, rectangle) },
     };
   });
   assert.equal(
@@ -116,6 +122,8 @@ try {
     "Different source nodes share a typed trunk without losing edge IDs",
   );
   assert.equal(results.geometry.cross.length, 1);
+  assert.equal(results.geometry.rectangle.clear, true);
+  assert.ok(results.geometry.rectangle.wasm > 0, "Rectangle uses real Wasm obstacle routing");
   results.icons = await page.evaluate(async () => {
     const { nodeTypes } = await import("/graph-core.js"),
       { legendGlyph } = await import("/glyphs.js"),
@@ -167,6 +175,8 @@ try {
       "code-function",
       "code-parameter",
       "code-unresolved",
+      "code-reference",
+      "unknown",
       "business",
       "function",
       "state",
@@ -179,6 +189,8 @@ try {
       "dataset",
       "column",
       "query",
+      "write",
+      "transaction",
       "transform",
     ].sort(),
     "Every semantic and source type has a corresponding planar icon and solid object",

@@ -6,6 +6,7 @@ import { dataRelations, migrateDataFilters } from "./data-layer.js";
 import { codeRelations, migrateCodeFilters } from "./code-layer.js";
 import { layerOf } from "./graph-layers.js";
 import { setAlgorithms, setLayoutUnits } from "./set-layout.js";
+import { bandAlgorithms, bandHierarchy, bandRegions, horizontalPositions } from "./band-layout.js";
 import { crossLayerColor, edgeColor } from "./edge-color.js";
 import { conceptRelations, conceptRelationTypes } from "./concept-relations.js";
 import { enclosingCircle, planarBodyCircle, REGION_PADDING } from "./containment-geometry.js";
@@ -284,6 +285,7 @@ export function writeLayout(storage, key, state) {
 }
 // Containment is independent of calls, state transitions and runtime evidence.
 export function hierarchyOf(graph) {
+  if (graph.banded) return bandHierarchy(graph);
   const parents = new Map(),
     children = new Map(),
     depths = new Map();
@@ -349,6 +351,7 @@ function encloseCircles(circles) {
   return enclosingCircle(circles);
 }
 export function hierarchyRegions(graph, presentation = null) {
+  if (graph.banded) return bandRegions(graph, presentation);
   const tree = hierarchyOf(graph),
     selfOwners = selfRelationOwners(graph),
     regions = [];
@@ -865,8 +868,17 @@ export function edgePorts(graph, edge) {
     length = Math.hypot(dx, dy) || 1;
   // The icon centre is the ordinary node's shared routing/animation coordinate.
   // An expanded compound node is represented by its region circumference.
-  const ar = edge.sourceRegion ? regions.get(edge.from)?.radius || 28 : 0,
-    br = edge.targetRegion ? regions.get(edge.to)?.radius || 28 : 0;
+  const boundaryDistance = (region) =>
+    !dx && !dy
+      ? 0
+      : region?.shape === "rect"
+        ? Math.min(
+            dx ? region.w / 2 / Math.abs(dx / length) : Infinity,
+            dy ? region.h / 2 / Math.abs(dy / length) : Infinity,
+          )
+        : region?.radius || 28;
+  const ar = edge.sourceRegion ? boundaryDistance(source) : 0,
+    br = edge.targetRegion ? boundaryDistance(target) : 0;
   return {
     start: { x: p.x + (dx / length) * ar, y: p.y + (dy / length) * ar },
     end: { x: q.x - (dx / length) * br, y: q.y - (dy / length) * br },
@@ -980,7 +992,9 @@ export function topologyKey(graph) {
 }
 // ELK performs the global layered/stress layout. A constrained merge preserves
 // exact user pins and removes overlaps with those pins. It is not yFiles.
-export async function calculateLayout(elk, graph, state, algorithm = "layered") {
+export async function calculateLayout(elk, graph, state, algorithm = "layered", viewport = {}) {
+  if (viewport.banded && bandAlgorithms.includes(algorithm))
+    return horizontalPositions(elk, graph, { ...state, algorithm }, viewport);
   if (setAlgorithms.includes(algorithm)) return clusteredLayout(elk, graph, state, algorithm);
   if (algorithm === "cluster") return clusteredLayout(elk, graph, state);
   if (!["layered", "stress"].includes(algorithm)) throw Error("Unknown layout algorithm");

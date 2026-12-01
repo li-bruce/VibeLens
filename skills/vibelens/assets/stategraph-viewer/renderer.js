@@ -12,6 +12,7 @@ import { planarScene } from "./routing-scene.js";
 import { fitCaption } from "./caption-layout.js";
 import { setAlgorithms, setEnvelopes } from "./set-layout.js";
 import { layerPalette } from "./layer-style.js";
+import { layerBands } from "./band-layout.js";
 export function short(value, count = 27) {
   const chars = [...String(value)];
   return chars.length > count ? chars.slice(0, count - 1).join("") + "…" : String(value);
@@ -156,10 +157,10 @@ export function createGraphRenderer({
       const highlighted = focusContext.regions.has(r.id),
         dim = focusContext.active && !highlighted;
       const core = annotationFor(preferences, owner.node.referenceOf || r.id).core;
-      const shape = graphic()
-        .circle(r.cx, r.cy, r.radius)
-        .fill({ color: 0xffffff, alpha: 0.88 })
-        .circle(r.cx, r.cy, r.radius)
+      const outline = (g) =>
+        r.shape === "rect" ? g.roundRect(r.x, r.y, r.w, r.h, 18) : g.circle(r.cx, r.cy, r.radius);
+      const shape = outline(graphic()).fill({ color: 0xffffff, alpha: 0.88 });
+      outline(shape)
         .fill({
           color,
           alpha: dim
@@ -179,15 +180,44 @@ export function createGraphRenderer({
         });
       scene.addChild(shape);
       hits.push({
+        ...(r.shape === "rect" ? { x: r.x, y: r.y, w: r.w, h: r.h } : {}),
         cx: r.cx,
         cy: r.cy,
-        radius: r.radius,
+        radius: r.shape === "rect" ? undefined : r.radius,
         region: r.id,
         border: true,
       });
       labels.push({ r, owner, color, dim });
     }
     return labels;
+  }
+  /** Full-width separators explain the semantic plane even when zoomed out.
+   * Labels remain screen-sized and never become draggable model elements.
+   */
+  function drawLayerBands() {
+    if (!graph.banded) return;
+    const left = -pan.x / scale,
+      width = app.screen.width / scale;
+    for (const band of layerBands(graph, presentation)) {
+      if (!visible(left, band.top, width, band.bottom - band.top)) continue;
+      scope("layer-band:" + band.id);
+      const g = graphic()
+        .rect(left, band.top, width, band.bottom - band.top)
+        .fill({ color: band.color, alpha: 0.022 });
+      g.moveTo(left, band.top)
+        .lineTo(left + width, band.top)
+        .stroke({ color: band.color, alpha: 0.4, width: 1 / scale });
+      scene.addChild(g);
+      text(
+        boTranslate(band.label),
+        left + 190 / scale,
+        band.top + 9 / scale,
+        12 / scale,
+        band.color,
+        "left",
+        "600",
+      );
+    }
   }
   /** Layout groups stay behind real containment, links and glyphs. No hit region
    * is added: a grouping envelope must not impersonate a business/parent node.
@@ -242,7 +272,10 @@ export function createGraphRenderer({
       const candidates = [90].map((deg) => {
         const angle = (deg * Math.PI) / 180,
           cx = r.cx + Math.cos(angle) * r.radius,
-          cy = r.cy + Math.sin(angle) * r.radius + h / 2 + 5 / scale;
+          cy =
+            (r.shape === "rect" ? r.y + r.h : r.cy + Math.sin(angle) * r.radius) +
+            h / 2 +
+            5 / scale;
         return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
       });
       const box =
@@ -708,6 +741,7 @@ export function createGraphRenderer({
     hits.length = 0;
     metrics.nodes = metrics.edges = metrics.texts = 0;
     const labelBoxes = [];
+    drawLayerBands();
     drawLayoutSets();
     const regionLabels = drawRegions();
     drawEdges(false, labelBoxes);

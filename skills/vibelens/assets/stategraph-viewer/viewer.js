@@ -61,6 +61,7 @@ import {
 import { iconButton, installIcons, createContextMenu } from "./controls.js";
 import { createGraphRenderer, nodePoint, bezierAt } from "./renderer.js";
 import { setEnvelopes, setAlgorithms } from "./set-layout.js";
+import { bandAlgorithms, layerBands } from "./band-layout.js";
 import { pickRoutes } from "./route-picking.js";
 import { createConversationFocus, discussionContext } from "./conversation.js";
 import {
@@ -458,6 +459,8 @@ const layerRuler = new LayerRuler($("layer-controls"), {
     if (!analysisSettings || !graph) return;
     const visibilityChanged =
       JSON.stringify(config.visible) !== JSON.stringify(analysisSettings.layers.visible);
+    const orderChanged =
+      JSON.stringify(config.order) !== JSON.stringify(analysisSettings.layers.order);
     if (visibilityChanged) customizeLayers(config.visible);
     analysisSettings.layers = cleanLayers(config);
     updateLayerControls();
@@ -465,6 +468,7 @@ const layerRuler = new LayerRuler($("layer-controls"), {
     updateSemantic();
     schedule();
     saveSoon();
+    if (orderChanged && !spatialActive() && graph.banded) void arrange();
   },
   select: (id) => {
     select(null);
@@ -554,6 +558,12 @@ $("layered-toggle").onclick = () => {
     camera: "top",
   };
   if (!analysisSettings.layers.enabled) project();
+  else {
+    // Rectangular planar bands are presentation geometry. The spatial renderer
+    // retains its circular, per-plane containment even before the next Arrange.
+    graph.banded = false;
+    refreshHierarchy(graph);
+  }
   updateLayerControls();
   updatePresentation();
   updateSemantic();
@@ -818,6 +828,7 @@ function project() {
     b.baseHeight = b.h;
     b.h += annotationFor(preferences, b.node.referenceOf || b.id).note ? 22 : 0;
   }
+  graph.banded = !spatialActive() && bandAlgorithms.includes(preferences.algorithm);
   if (spatialActive()) prepareSpatialHierarchy(graph, preferences);
   else placeIncremental(graph, preferences);
   updatePresentation();
@@ -834,6 +845,8 @@ function project() {
 }
 async function arrange(initial = false, previousAlgorithm = preferences?.algorithm || "cluster") {
   if (!graph) return;
+  graph.banded = !spatialActive() && bandAlgorithms.includes(preferences.algorithm);
+  if (!spatialActive()) refreshHierarchy(graph);
   updatePresentation();
   const arrangement = layoutSelection(displayGraph, presentation);
   if (spatialActive()) {
@@ -881,7 +894,11 @@ async function arrange(initial = false, previousAlgorithm = preferences?.algorit
   $("arrange").disabled = true;
   $("layout-status").textContent = boTranslate("Arranging\u2026");
   try {
-    const positions = await calculateLayout(elk, arrangement, preferences, algorithm);
+    const positions = await calculateLayout(elk, arrangement, preferences, algorithm, {
+      ...plotArea(),
+      banded: graph.banded,
+      order: cleanLayers(analysisSettings.layers).order,
+    });
     if (epoch !== layoutEpoch || scope !== storageKey || !graph || key !== topologyKey(graph))
       return;
     undo = { mode: "2D", positions: previous, camera, algorithm: previousAlgorithm };
@@ -1033,7 +1050,21 @@ async function toggle(id) {
       current = graph;
     layoutBusy = true;
     try {
-      const positions = await conceptExpansion(elk, displayGraph, preferences, id, known);
+      const positions =
+        !spatialActive() && graph.banded
+          ? await calculateLayout(
+              elk,
+              layoutSelection(displayGraph, presentation),
+              preferences,
+              preferences.algorithm,
+              {
+                ...plotArea(),
+                banded: true,
+                anchor: id,
+                order: cleanLayers(analysisSettings.layers).order,
+              },
+            )
+          : await conceptExpansion(elk, displayGraph, preferences, id, known);
       if (epoch !== layoutEpoch || graph !== current || key !== topologyKey(graph)) return;
       if (positions && Object.keys(positions).length) {
         applyLayout(graph, preferences, positions);
@@ -1048,9 +1079,12 @@ async function toggle(id) {
       console.error(error);
       layoutError = boTranslate("Layout failed; keeping previous positions");
     } finally {
-      if (epoch === layoutEpoch) layoutBusy = false;
+      if (epoch === layoutEpoch) {
+        layoutBusy = false;
+        updateActions();
+      }
     }
-    if (!spatialActive()) settleExpansion(displayGraph, preferences, id, known);
+    if (!spatialActive() && !graph.banded) settleExpansion(displayGraph, preferences, id, known);
     updatePresentation();
     // Expansion changes contents, never the developer's camera or point of attention.
   }
@@ -1622,7 +1656,7 @@ $("collapse").onclick = () => {
   save();
 };
 $("focus-selection").onclick = focusSelection;
-$("expand").onclick = () => {
+$("expand").onclick = async () => {
   if (!graph) return;
   cancelLayout();
   const known = new Set(Object.keys(preferences.positions));
@@ -1631,6 +1665,10 @@ $("expand").onclick = () => {
     .map((b) => b.id);
   for (const id of roots) expanded.add(id);
   project();
+  if (!spatialActive() && graph.banded) {
+    await arrange();
+    return;
+  }
   if (!spatialActive())
     for (const id of roots) settleExpansion(displayGraph, preferences, id, known);
   fit();
@@ -3396,6 +3434,9 @@ window.graphDebug = {
     return graph && setAlgorithms.includes(preferences.algorithm)
       ? setEnvelopes(displayGraph, presentation)
       : [];
+  },
+  get layerBands() {
+    return graph?.banded ? layerBands(displayGraph, presentation) : [];
   },
   get camera() {
     return { scale, pan: { ...pan } };
