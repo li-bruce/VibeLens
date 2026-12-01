@@ -3,13 +3,16 @@ import { strokePasses } from "./relation-strokes.js";
 import { polylineAt, cleanRoute } from "./edge-routing.js";
 import { t as boTranslate } from "./i18n.js";
 // Graph drawing owns Pixi objects and hit geometry, but no fetching, storage or UI commands.
-import { colors as C } from "./graph-core.js";
+import { colors as C, nodeTypes } from "./graph-core.js";
 import { annotationFor, displayName, relationStyle, relationCaption } from "./layout.js";
 import { drawGlyph, glyphAppearance } from "./glyphs.js";
 import { boKinds } from "./replay-steps.js";
 import { RoutingClient } from "./routing-client.js";
 import { planarScene } from "./routing-scene.js";
 import { fitCaption } from "./caption-layout.js";
+import { setAlgorithms, setEnvelopes } from "./set-layout.js";
+import { layerPalette } from "./layer-style.js";
+import { layerBands } from "./band-layout.js";
 export function short(value, count = 27) {
   const chars = [...String(value)];
   return chars.length > count ? chars.slice(0, count - 1).join("") + "…" : String(value);
@@ -154,10 +157,10 @@ export function createGraphRenderer({
       const highlighted = focusContext.regions.has(r.id),
         dim = focusContext.active && !highlighted;
       const core = annotationFor(preferences, owner.node.referenceOf || r.id).core;
-      const shape = graphic()
-        .circle(r.cx, r.cy, r.radius)
-        .fill({ color: 0xffffff, alpha: 0.88 })
-        .circle(r.cx, r.cy, r.radius)
+      const outline = (g) =>
+        r.shape === "rect" ? g.roundRect(r.x, r.y, r.w, r.h, 18) : g.circle(r.cx, r.cy, r.radius);
+      const shape = outline(graphic()).fill({ color: 0xffffff, alpha: 0.88 });
+      outline(shape)
         .fill({
           color,
           alpha: dim
@@ -177,15 +180,74 @@ export function createGraphRenderer({
         });
       scene.addChild(shape);
       hits.push({
+        ...(r.shape === "rect" ? { x: r.x, y: r.y, w: r.w, h: r.h } : {}),
         cx: r.cx,
         cy: r.cy,
-        radius: r.radius,
+        radius: r.shape === "rect" ? undefined : r.radius,
         region: r.id,
         border: true,
       });
       labels.push({ r, owner, color, dim });
     }
     return labels;
+  }
+  /** Full-width separators explain the semantic plane even when zoomed out.
+   * Labels remain screen-sized and never become draggable model elements.
+   */
+  function drawLayerBands() {
+    if (!graph.banded) return;
+    const left = -pan.x / scale,
+      width = app.screen.width / scale;
+    for (const band of layerBands(graph, presentation)) {
+      if (!visible(left, band.top, width, band.bottom - band.top)) continue;
+      scope("layer-band:" + band.id);
+      const g = graphic()
+        .rect(left, band.top, width, band.bottom - band.top)
+        .fill({ color: band.color, alpha: 0.022 });
+      g.moveTo(left, band.top)
+        .lineTo(left + width, band.top)
+        .stroke({ color: band.color, alpha: 0.4, width: 1 / scale });
+      scene.addChild(g);
+      text(
+        boTranslate(band.label),
+        left + 190 / scale,
+        band.top + 9 / scale,
+        12 / scale,
+        band.color,
+        "left",
+        "600",
+      );
+    }
+  }
+  /** Layout groups stay behind real containment, links and glyphs. No hit region
+   * is added: a grouping envelope must not impersonate a business/parent node.
+   */
+  function drawLayoutSets() {
+    if (!setAlgorithms.includes(preferences.algorithm)) return;
+    for (const group of setEnvelopes(graph, presentation)) {
+      if (!visible(group.x, group.y, group.w, group.h)) continue;
+      scope("layout-set:" + group.id);
+      const color = layerPalette[group.layer] || C.muted;
+      const caption =
+        group.membership[0] === "type"
+          ? nodeTypes[group.membership[1]]?.label || group.label
+          : group.label;
+      const shape = graphic()
+        .roundRect(group.x, group.y, group.w, group.h, 24)
+        .fill({ color, alpha: 0.055 })
+        .stroke({ color, alpha: 0.28, width: 1 });
+      scene.addChild(shape);
+      text(
+        short(caption, 28) + " · " + group.count,
+        group.x + 16,
+        group.y + 9,
+        11,
+        color,
+        "left",
+        "500",
+        { width: group.w - 32, height: 18, lines: 1 },
+      );
+    }
   }
   function drawRegionTitles(labels) {
     // Titles are controls: keep them above enclosure fills and crossing links.
@@ -210,7 +272,10 @@ export function createGraphRenderer({
       const candidates = [90].map((deg) => {
         const angle = (deg * Math.PI) / 180,
           cx = r.cx + Math.cos(angle) * r.radius,
-          cy = r.cy + Math.sin(angle) * r.radius + h / 2 + 5 / scale;
+          cy =
+            (r.shape === "rect" ? r.y + r.h : r.cy + Math.sin(angle) * r.radius) +
+            h / 2 +
+            5 / scale;
         return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
       });
       const box =
@@ -529,7 +594,7 @@ export function createGraphRenderer({
       });
     }
     let detailY = p.y + r * size + 7 / scale;
-    if (scale > 0.24 || b.type === "business" || presentation.glyphs.size <= 30) {
+    {
       const raw = displayName(b.node, preferences),
         font = Math.max(14 / Math.sqrt(Math.min(1, scale)), 10 / scale),
         // Icons retain a minimum screen size while node boxes shrink. Reserve
@@ -543,7 +608,9 @@ export function createGraphRenderer({
           0x2b4658,
           "center",
           b.type === "business" ? "600" : "500",
-          { width: b.w - 12, height: limitBottom - detailY, lines: 2 },
+          // Retain a readable caption at overview scale. Full names stay in
+          // details; shortening a label must never remove an entire node type.
+          { width: Math.max(b.w - 12, 84 / scale), height: limitBottom - detailY, lines: 2 },
         );
       if (label.text && captions.length < 500)
         captions.push({
@@ -676,6 +743,8 @@ export function createGraphRenderer({
     hits.length = 0;
     metrics.nodes = metrics.edges = metrics.texts = 0;
     const labelBoxes = [];
+    drawLayerBands();
+    drawLayoutSets();
     const regionLabels = drawRegions();
     drawEdges(false, labelBoxes);
     // Inter-group links clear region fills, but every node body stays above links.

@@ -25,6 +25,7 @@ import { wheelFactor } from "./viewport-scale.js";
 import { relationStyle, relationCaption, displayName, annotationFor } from "./layout.js";
 import { t } from "./i18n.js";
 import { relationIds } from "./edge-identities.js";
+import { edgeIsVisible } from "./edge-visibility.js";
 
 const vector = (p) => new T.Vector3(p.x, p.y, p.z);
 const cameraDirections = {
@@ -274,10 +275,21 @@ export class SpatialRenderer {
       input.routing,
       input.bundling,
     ]);
+    // Visibility changes replace edge buffers only. They never re-run force
+    // layout or alter the model used for hit identities and event matching.
+    const edgeVisibility = JSON.stringify([
+      input.showCrossLayerLinks,
+      [...(input.activeEdgeIds || [])],
+    ]);
+    const visibilityChanged = edgeVisibility !== this.edgeVisibility;
+    this.edgeVisibility = edgeVisibility;
     if (geometry !== this.geometryKey) {
       this.geometryKey = geometry;
       this.rebuild();
-    } else if (content !== this.content) this.updateEmphasis();
+    } else {
+      if (visibilityChanged) this.refreshEdges();
+      if (content !== this.content) this.updateEmphasis();
+    }
     this.content = content;
   }
 
@@ -787,6 +799,15 @@ export class SpatialRenderer {
       ? spatialProjectionGuides(this.positions, this.visibleVolumes, this.visibleGlyphs)
       : [];
     for (const edge of [...this.model.edges, ...guides]) {
+      if (
+        !edgeIsVisible(
+          edge,
+          this.input.graph.byId,
+          this.input.showCrossLayerLinks,
+          this.input.activeEdgeIds,
+        )
+      )
+        continue;
       let start = edge.fromPosition || this.positions[edge.from],
         end = edge.toPosition || this.positions[edge.to];
       if (!start || !end) continue;
@@ -1309,10 +1330,12 @@ export class SpatialRenderer {
     )
       this.animation.start = now;
     if (!this.animation || this.animation.clock.done) {
+      const finished = !!this.animation;
       this.clearPulses();
       this.animation = null;
       this.transferPoints = [];
       if (this.particles) this.particles.visible = false;
+      if (finished) this.callbacks.onAnimationEnd?.();
       return;
     }
     if (this.animation.start === null) return;

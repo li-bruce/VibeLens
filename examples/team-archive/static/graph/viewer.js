@@ -60,6 +60,9 @@ import {
 } from "./i18n.js";
 import { iconButton, installIcons, createContextMenu } from "./controls.js";
 import { createGraphRenderer, nodePoint, bezierAt } from "./renderer.js";
+import { setEnvelopes, setAlgorithms } from "./set-layout.js";
+import { bandAlgorithms, layerBands } from "./band-layout.js";
+import { visibleConnections } from "./edge-visibility.js";
 import { pickRoutes } from "./route-picking.js";
 import { createConversationFocus, discussionContext } from "./conversation.js";
 import {
@@ -196,6 +199,9 @@ let liveTraceSource = null;
 let animationFrame = null,
   animatedIds = [],
   lastLiveEvent = null;
+const activeEdgeIds = new Set();
+let motionRevealTimer = null;
+let layoutAlignment = null;
 let heldTimer = null,
   selectedLayer = null;
 let boPlan = [],
@@ -317,6 +323,21 @@ const toolObserver = new ResizeObserver((entries) => {
 });
 toolObserver.observe(document.querySelector(".view-tools"));
 toolObserver.observe($("layer-controls"));
+// A maximized timeline starts below the actual replay dock, including its filters.
+// Header wrapping, language changes and returning to live all resize these rows.
+const replayDockObserver = new ResizeObserver(() => {
+  const lastRow = $("replay").hidden ? document.querySelector(".toolbar") : $("replay");
+  $("recording-timeline").style.setProperty(
+    "--trace-maximized-top",
+    `${lastRow.getBoundingClientRect().bottom + 8}px`,
+  );
+});
+for (const row of [
+  document.querySelector("header"),
+  document.querySelector(".toolbar"),
+  $("replay"),
+])
+  replayDockObserver.observe(row);
 const contextMenu = createContextMenu($("graph-menu"));
 $("language").value = locale();
 $("language").addEventListener("change", async (event) => {
@@ -404,6 +425,7 @@ function updateSpatial() {
       },
       onSave: saveSoon,
       onRender: spatialGeometry,
+      onAnimationEnd: stopAnimation,
       onError: (message) => {
         $("layout-status").textContent = message;
       },
@@ -427,6 +449,8 @@ function updateSpatial() {
     boTransfers,
     routing: cleanRoute(analysisSettings.routing),
     bundling: analysisSettings.bundling,
+    showCrossLayerLinks: analysisSettings.showCrossLayerLinks,
+    activeEdgeIds,
   });
 }
 function point(box) {
@@ -442,6 +466,8 @@ const layerRuler = new LayerRuler($("layer-controls"), {
     if (!analysisSettings || !graph) return;
     const visibilityChanged =
       JSON.stringify(config.visible) !== JSON.stringify(analysisSettings.layers.visible);
+    const orderChanged =
+      JSON.stringify(config.order) !== JSON.stringify(analysisSettings.layers.order);
     if (visibilityChanged) customizeLayers(config.visible);
     analysisSettings.layers = cleanLayers(config);
     updateLayerControls();
@@ -449,6 +475,7 @@ const layerRuler = new LayerRuler($("layer-controls"), {
     updateSemantic();
     schedule();
     saveSoon();
+    if (orderChanged && !spatialActive() && graph.banded) void arrange();
   },
   select: (id) => {
     select(null);
@@ -475,6 +502,10 @@ function updateLayerControls() {
   $("edge-routing").value = cleanRoute(analysisSettings?.routing);
   $("edge-bundling").disabled = cleanRoute(analysisSettings?.routing) !== "curve";
   $("edge-bundling").setAttribute("aria-pressed", String(analysisSettings?.bundling === true));
+  $("cross-layer-links").setAttribute(
+    "aria-pressed",
+    String(analysisSettings?.showCrossLayerLinks === true),
+  );
   updateLegendMode();
 }
 function changeLayers(visible) {
@@ -526,6 +557,14 @@ $("edge-bundling").onclick = () => {
   schedule();
   save();
 };
+$("cross-layer-links").onclick = () => {
+  if (!analysisSettings || !graph) return;
+  analysisSettings.showCrossLayerLinks = !analysisSettings.showCrossLayerLinks;
+  updateLayerControls();
+  updateSemantic();
+  schedule();
+  save();
+};
 $("layered-toggle").onclick = () => {
   if (!analysisSettings || !graph) return;
   stopAnimation();
@@ -538,6 +577,12 @@ $("layered-toggle").onclick = () => {
     camera: "top",
   };
   if (!analysisSettings.layers.enabled) project();
+  else {
+    // Rectangular planar bands are presentation geometry. The spatial renderer
+    // retains its circular, per-plane containment even before the next Arrange.
+    graph.banded = false;
+    refreshHierarchy(graph);
+  }
   updateLayerControls();
   updatePresentation();
   updateSemantic();
@@ -637,7 +682,7 @@ function draw() {
   preferences.bundling = analysisSettings.bundling;
   renderer.draw({
     graph: displayGraph,
-    presentation,
+    presentation: paintedPresentation(),
     focusContext,
     preferences,
     selected,
@@ -698,6 +743,7 @@ window.addEventListener("pagehide", (event) => {
   dirty = false;
   if (!event.persisted) {
     toolObserver.disconnect();
+    replayDockObserver.disconnect();
     disposed = true;
     poller.close();
     stopPlayback();
@@ -801,6 +847,7 @@ function project() {
     b.baseHeight = b.h;
     b.h += annotationFor(preferences, b.node.referenceOf || b.id).note ? 22 : 0;
   }
+  graph.banded = !spatialActive() && bandAlgorithms.includes(preferences.algorithm);
   if (spatialActive()) prepareSpatialHierarchy(graph, preferences);
   else placeIncremental(graph, preferences);
   updatePresentation();
@@ -815,14 +862,16 @@ function project() {
   else boUpdateLiveTimeline();
   schedule();
 }
-async function arrange(initial = false) {
+async function arrange(initial = false, previousAlgorithm = preferences?.algorithm || "cluster") {
   if (!graph) return;
+  graph.banded = !spatialActive() && bandAlgorithms.includes(preferences.algorithm);
+  if (!spatialActive()) refreshHierarchy(graph);
   updatePresentation();
   const arrangement = layoutSelection(displayGraph, presentation);
   if (spatialActive()) {
     updateSpatial();
     if (!initial) {
-      undo = { mode: "3D", snapshot: spatial.snapshot() };
+      undo = { mode: "3D", snapshot: spatial.snapshot(), algorithm: previousAlgorithm };
       $("undo-layout").disabled = false;
     }
     const epoch = ++layoutEpoch,
@@ -841,10 +890,15 @@ async function arrange(initial = false) {
       // camera and manually saved 2D positions remain independent preferences.
       spatial.layout(true, planarSeeds(graph, positions));
     } catch (error) {
+      if (epoch === layoutEpoch) preferences.algorithm = previousAlgorithm;
       console.error(error);
       layoutError = boTranslate("Layout failed; keeping previous positions");
     } finally {
-      if (epoch === layoutEpoch) layoutBusy = false;
+      if (epoch === layoutEpoch) {
+        layoutBusy = false;
+        updateActions();
+        save();
+      }
     }
     return;
   }
@@ -859,17 +913,27 @@ async function arrange(initial = false) {
   $("arrange").disabled = true;
   $("layout-status").textContent = boTranslate("Arranging\u2026");
   try {
-    const positions = await calculateLayout(elk, arrangement, preferences, algorithm);
+    let alignment;
+    const positions = await calculateLayout(elk, arrangement, preferences, algorithm, {
+      ...plotArea(),
+      banded: graph.banded,
+      order: cleanLayers(analysisSettings.layers).order,
+      onAlignment: (report) => {
+        alignment = report;
+      },
+    });
     if (epoch !== layoutEpoch || scope !== storageKey || !graph || key !== topologyKey(graph))
       return;
-    undo = { mode: "2D", positions: previous, camera };
+    undo = { mode: "2D", positions: previous, camera, algorithm: previousAlgorithm };
     $("undo-layout").disabled = false;
     applyLayout(graph, preferences, positions);
+    layoutAlignment = alignment || null;
     preferences.algorithm = algorithm;
     fit();
     if (conversation.ids.length) frameDiscussion();
   } catch (error) {
     if (epoch === layoutEpoch) {
+      preferences.algorithm = previousAlgorithm;
       console.error(error);
       layoutError = boTranslate("Layout failed; keeping previous positions");
     }
@@ -1010,10 +1074,29 @@ async function toggle(id) {
       current = graph;
     layoutBusy = true;
     try {
-      const positions = await conceptExpansion(elk, displayGraph, preferences, id, known);
+      let alignment;
+      const positions =
+        !spatialActive() && graph.banded
+          ? await calculateLayout(
+              elk,
+              layoutSelection(displayGraph, presentation),
+              preferences,
+              preferences.algorithm,
+              {
+                ...plotArea(),
+                banded: true,
+                anchor: id,
+                order: cleanLayers(analysisSettings.layers).order,
+                onAlignment: (report) => {
+                  alignment = report;
+                },
+              },
+            )
+          : await conceptExpansion(elk, displayGraph, preferences, id, known);
       if (epoch !== layoutEpoch || graph !== current || key !== topologyKey(graph)) return;
       if (positions && Object.keys(positions).length) {
         applyLayout(graph, preferences, positions);
+        layoutAlignment = alignment || null;
         if (spatialActive())
           spatial.layout(
             false,
@@ -1025,9 +1108,12 @@ async function toggle(id) {
       console.error(error);
       layoutError = boTranslate("Layout failed; keeping previous positions");
     } finally {
-      if (epoch === layoutEpoch) layoutBusy = false;
+      if (epoch === layoutEpoch) {
+        layoutBusy = false;
+        updateActions();
+      }
     }
-    if (!spatialActive()) settleExpansion(displayGraph, preferences, id, known);
+    if (!spatialActive() && !graph.banded) settleExpansion(displayGraph, preferences, id, known);
     updatePresentation();
     // Expansion changes contents, never the developer's camera or point of attention.
   }
@@ -1093,6 +1179,8 @@ function focusSelection() {
   saveSoon();
 }
 function updateActions() {
+  $("layout-method").value = preferences.algorithm || "cluster";
+  $("layout-method").disabled = !graph || layoutBusy;
   const b = graph?.byId.get(selected),
     binding = sourceBinding(view, graph?.all, selected);
   $("code-local").disabled =
@@ -1126,10 +1214,18 @@ function updateActions() {
     : boTranslate("Right-click a node or edge for actions.");
 }
 /** Both rendering modes expose the same keyboard and screen-reader graph. */
+function paintedPresentation() {
+  return visibleConnections(
+    displayGraph,
+    presentation,
+    analysisSettings?.showCrossLayerLinks,
+    activeEdgeIds,
+  );
+}
 function updateSemantic() {
   semanticView.render({
     graph: displayGraph,
-    presentation,
+    presentation: paintedPresentation(),
     preferences,
     selected,
     spatial: spatialActive(),
@@ -1562,9 +1658,16 @@ $("fit").onclick = fit;
 $("zoom-in").onclick = () => zoom(1.2);
 $("zoom-out").onclick = () => zoom(1 / 1.2);
 $("arrange").onclick = () => arrange();
+$("layout-method").onchange = async (event) => {
+  if (!preferences || !graph) return;
+  const previousAlgorithm = preferences.algorithm;
+  preferences.algorithm = event.target.value;
+  await arrange(false, previousAlgorithm);
+};
 $("undo-layout").onclick = () => {
   if (!undo || undo.mode !== (spatialActive() ? "3D" : "2D")) return;
   cancelLayout();
+  if (undo.algorithm) preferences.algorithm = undo.algorithm;
   if (undo.mode === "3D") {
     preferences.spatial = structuredClone(undo.snapshot);
     spatial.restore(undo.snapshot);
@@ -1576,6 +1679,8 @@ $("undo-layout").onclick = () => {
   }
   undo = null;
   $("undo-layout").disabled = true;
+  updateActions();
+  schedule();
   save();
 };
 $("collapse").onclick = () => {
@@ -1588,7 +1693,7 @@ $("collapse").onclick = () => {
   save();
 };
 $("focus-selection").onclick = focusSelection;
-$("expand").onclick = () => {
+$("expand").onclick = async () => {
   if (!graph) return;
   cancelLayout();
   const known = new Set(Object.keys(preferences.positions));
@@ -1597,6 +1702,10 @@ $("expand").onclick = () => {
     .map((b) => b.id);
   for (const id of roots) expanded.add(id);
   project();
+  if (!spatialActive() && graph.banded) {
+    await arrange();
+    return;
+  }
   if (!spatialActive())
     for (const id of roots) settleExpansion(displayGraph, preferences, id, known);
   fit();
@@ -2257,6 +2366,7 @@ function loadAnalysis(baseKey, defaultView = "overview") {
     layerVisibility: cleanLayerVisibility(saved?.layerVisibility, saved?.layers),
     routing: cleanRoute(saved?.routing),
     bundling: saved?.bundling === true,
+    showCrossLayerLinks: saved?.showCrossLayerLinks === true,
     timeline: cleanTimeline(saved?.timeline),
     sourceTreeInitialized: Array.isArray(saved?.sourceTreeInitialized)
       ? saved.sourceTreeInitialized.filter((id) => typeof id === "string").slice(0, 40)
@@ -2867,6 +2977,10 @@ function boCaptureScope() {
   return { mode: "focused", roots };
 }
 function stopAnimation() {
+  clearTimeout(motionRevealTimer);
+  motionRevealTimer = null;
+  const revealed = activeEdgeIds.size > 0;
+  activeEdgeIds.clear();
   cancelAnimationFrame(animationFrame);
   animationFrame = null;
   if (disposed) return;
@@ -2875,11 +2989,22 @@ function stopAnimation() {
   spatial?.stopAnimation();
   $("renderer").dataset.animationActive = "false";
   if (!disposed && !contextLost) app.renderer.render(app.stage);
+  if (revealed && graph) {
+    updateSemantic();
+    schedule();
+  }
 }
 function animateEvent(event) {
   if (analysisPanel.active) return;
   if (!graph || disposed || document.hidden || contextLost) return;
   stopAnimation();
+  // Match against all eligible facts, including connections hidden at rest.
+  // Only matched connections are temporarily painted; unrelated mappings stay hidden.
+  animatedIds = [...boTransfers.keys()];
+  if (!animatedIds.length)
+    animatedIds = transferEdges(event, view.events, renderedEdges, graph.all, graph.configuration);
+  animatedIds.forEach((id) => activeEdgeIds.add(id));
+  updateSemantic();
   // The event projection is synchronous; draw it before reading the accepted
   // routing paths. A queued old frame must not erase the first transfer frame.
   if (drawFrame) cancelAnimationFrame(drawFrame);
@@ -2889,17 +3014,18 @@ function animateEvent(event) {
   $("renderer").dataset.animationEpoch = String(
     Number($("renderer").dataset.animationEpoch || 0) + 1,
   );
-  animatedIds = [...boTransfers.keys()];
-  if (!animatedIds.length)
-    animatedIds = transferEdges(event, view.events, renderedEdges, graph.all, graph.configuration);
   $("renderer").dataset.animatedEdges = JSON.stringify(animatedIds);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Keep the triggering connection readable without moving arrows.
+    motionRevealTimer = setTimeout(stopAnimation, transferDuration);
+    return;
+  }
   if (spatialActive()) {
     updateSpatial();
     $("renderer").dataset.animationActive = "true";
     spatial?.animate(animatedIds, boTransfers, activeNodes);
     return;
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const requested = performance.now(),
     clock = createTransferClock();
   let started = null;
@@ -3357,6 +3483,23 @@ window.graphDebug = {
   },
   get layoutAlgorithm() {
     return preferences.algorithm || "cluster";
+  },
+  get layoutSets() {
+    return graph && setAlgorithms.includes(preferences.algorithm)
+      ? setEnvelopes(displayGraph, presentation)
+      : [];
+  },
+  get layerBands() {
+    return graph?.banded ? layerBands(displayGraph, presentation) : [];
+  },
+  get paintedEdges() {
+    return graph ? paintedPresentation().edges.map((e) => e.id) : [];
+  },
+  get activeEdges() {
+    return [...activeEdgeIds];
+  },
+  get layoutAlignment() {
+    return layoutAlignment;
   },
   get camera() {
     return { scale, pan: { ...pan } };

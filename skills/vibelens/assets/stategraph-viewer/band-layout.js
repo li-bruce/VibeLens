@@ -4,6 +4,7 @@ import { selfRelationOwners } from "./containment-semantics.js";
 import { conceptOrderEdges, unitOrderEdges } from "./concept-flow-layout.js";
 import { layoutSets } from "./set-layout.js";
 import { proximityOrder, proximityNeighbors } from "./proximity-layout.js";
+import { alignLayerSets } from "./cross-layer-layout.js";
 
 export const bandAlgorithms = ["cluster", "sets", "sets-align", "sets-grid"];
 const gutter = 38,
@@ -350,7 +351,19 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
     for (const item of root.items) result[item.id].x += box.x - initialX;
     occupied.push({ ...box, layer });
   }
-  return result;
+  if (options.crossAlign === false) return result;
+  const aligned = alignLayerSets(
+    graph,
+    result,
+    groups.map((g) => ({
+      id: g.id,
+      layer: g.layer,
+      ids: g.members.flatMap((unit) => unit.items.map((item) => item.id)),
+    })),
+    { anchor },
+  );
+  options.onAlignment?.(aligned.report);
+  return aligned.positions;
 }
 
 /** Bands follow visible geometry and survive panning; empty layers consume no row. */

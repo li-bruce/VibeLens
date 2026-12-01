@@ -14,7 +14,9 @@ more orderly picture. Group backgrounds are geometry, not model entities.
 Keep the normal model, binding and runtime verification workflow. Layout is
 independent of event collection. A changed graph refreshes set membership and
 envelopes. Arrange recomputes positions; double-click expansion automatically
-arranges visible content while preserving the camera and clicked anchor. Existing
+arranges visible content while preserving the camera and clicked anchor. Band
+methods also align connected groups across visible layers, protecting local
+order, pins and internal coordinates. Existing
 saved views are not rearranged on loading. Exact pins carry their contained
 children; conflicting pins take precedence over ideal spacing. Undo restores
 an explicit layout change together with its method.
@@ -24,7 +26,16 @@ horizontal rows. Cross-layer containment remains an inspectable relation.
 Multiple network
 memberships form shared sets rather than duplicate nodes. This version does not
 implement the full SetCoLa language, arbitrary predicates, overlapping set hulls,
-or a joint optimizer for cross-layer links. It uses the existing ELK dependency.
+or within-set cross-layer refinement. The bounded joint step moves rigid 2D
+groups only; the 3D layout still uses its existing geometry. ELK remains the
+dependency for local directional layout.
+
+Cross-layer lines are hidden at rest by default. The bottom toolbar's
+Cross-layer links switch enables persistent display. While hidden, actual
+triggered connections appear during live/replay animation and disappear when
+it finishes. This switch applies in 2D and 3D and is saved per project. It only
+changes painting: collection, edge identities, event matching and layout still
+use all eligible relations. Overview captions remain visible, with bounded width.
 
 For implementation and evidence see
 [set layout development](../../../docs/development/setcola-layout/README.md).

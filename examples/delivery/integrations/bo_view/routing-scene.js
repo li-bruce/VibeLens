@@ -23,6 +23,7 @@ export function planarScene(graph, presentation, style, scale, bundling = false)
         key: "r:" + r.id,
         id: r.id,
         kind: "region",
+        ...(r.shape === "rect" ? { w: r.w, h: r.h } : {}),
         x: r.cx,
         y: r.cy,
         r: r.radius,

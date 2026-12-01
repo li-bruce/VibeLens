@@ -16,6 +16,7 @@ import threading
 import traceback
 
 from playwright.sync_api import sync_playwright
+from layout_browser_checks import check_cross_layer_controls
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -319,6 +320,7 @@ try:
             result["checks"].append(
                 {"case": "default cluster and native layer reordering", "passed": True}
             )
+            check_cross_layer_controls(page, settle, open_snapshot, choose, args.out, result)
             assert not result["page_errors"], result["page_errors"]
             assert not result["failed_resources"], result["failed_resources"]
             assert hashlib.sha256(args.recording.read_bytes()).hexdigest() == source_hash

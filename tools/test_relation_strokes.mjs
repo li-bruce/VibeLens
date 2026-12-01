@@ -94,7 +94,9 @@ for (const count of [1000, 20000]) {
   }
   const renderer = {
     model,
-    input: { graph: { byId: nodes } },
+    // Benchmark every requested edge, independently of the viewer's default
+    // hidden cross-layer connections. Keep the full-count buffer assertions.
+    input: { graph: { byId: nodes }, showCrossLayerLinks: true },
     settings: { projections: false },
     positions: { phase: {}, state: {}, value: {} },
     curves: new Map(),

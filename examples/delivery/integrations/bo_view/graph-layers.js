@@ -142,6 +142,7 @@ export function layerHeights(settings, scope = layers) {
 export function layerSlice(graph, settings, exclusions = {}) {
   const config = cleanLayers(settings);
   const key = JSON.stringify([
+    !!graph.banded,
     config.visible,
     config.facets,
     config.projections,

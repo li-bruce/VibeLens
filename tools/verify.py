@@ -142,6 +142,7 @@ def main():
     subprocess.run(["node", "tools/test_shared_layout.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_set_layout.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_band_layout.mjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tools/test_cross_layer_layout.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_proximity_layout.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_replay_owners.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_ruler_controls.mjs"], cwd=ROOT, check=True)

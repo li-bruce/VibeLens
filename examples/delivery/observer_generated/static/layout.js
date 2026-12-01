@@ -5,6 +5,8 @@ import { graphBounds, nodeTypes, viewTypes, relationType } from "./graph-core.js
 import { dataRelations, migrateDataFilters } from "./data-layer.js";
 import { codeRelations, migrateCodeFilters } from "./code-layer.js";
 import { layerOf } from "./graph-layers.js";
+import { setAlgorithms, setLayoutUnits } from "./set-layout.js";
+import { bandAlgorithms, bandHierarchy, bandRegions, horizontalPositions } from "./band-layout.js";
 import { crossLayerColor, edgeColor } from "./edge-color.js";
 import { conceptRelations, conceptRelationTypes } from "./concept-relations.js";
 import { enclosingCircle, planarBodyCircle, REGION_PADDING } from "./containment-geometry.js";
@@ -259,7 +261,7 @@ export function readLayout(storage, key) {
     }
     clean.focus = typeof value.focus === "string" ? value.focus : null;
     clean.filters = cleanFilters(value.filters);
-    if (["cluster", "layered", "stress"].includes(value.algorithm))
+    if (["cluster", "layered", "stress", ...setAlgorithms].includes(value.algorithm))
       clean.algorithm = value.algorithm;
     if (
       coordinate(value.camera?.x) &&
@@ -283,6 +285,7 @@ export function writeLayout(storage, key, state) {
 }
 // Containment is independent of calls, state transitions and runtime evidence.
 export function hierarchyOf(graph) {
+  if (graph.banded) return bandHierarchy(graph);
   const parents = new Map(),
     children = new Map(),
     depths = new Map();
@@ -348,6 +351,7 @@ function encloseCircles(circles) {
   return enclosingCircle(circles);
 }
 export function hierarchyRegions(graph, presentation = null) {
+  if (graph.banded) return bandRegions(graph, presentation);
   const tree = hierarchyOf(graph),
     selfOwners = selfRelationOwners(graph),
     regions = [];
@@ -864,8 +868,17 @@ export function edgePorts(graph, edge) {
     length = Math.hypot(dx, dy) || 1;
   // The icon centre is the ordinary node's shared routing/animation coordinate.
   // An expanded compound node is represented by its region circumference.
-  const ar = edge.sourceRegion ? regions.get(edge.from)?.radius || 28 : 0,
-    br = edge.targetRegion ? regions.get(edge.to)?.radius || 28 : 0;
+  const boundaryDistance = (region) =>
+    !dx && !dy
+      ? 0
+      : region?.shape === "rect"
+        ? Math.min(
+            dx ? region.w / 2 / Math.abs(dx / length) : Infinity,
+            dy ? region.h / 2 / Math.abs(dy / length) : Infinity,
+          )
+        : region?.radius || 28;
+  const ar = edge.sourceRegion ? boundaryDistance(source) : 0,
+    br = edge.targetRegion ? boundaryDistance(target) : 0;
   return {
     start: { x: p.x + (dx / length) * ar, y: p.y + (dy / length) * ar },
     end: { x: q.x - (dx / length) * br, y: q.y - (dy / length) * br },
@@ -979,7 +992,10 @@ export function topologyKey(graph) {
 }
 // ELK performs the global layered/stress layout. A constrained merge preserves
 // exact user pins and removes overlaps with those pins. It is not yFiles.
-export async function calculateLayout(elk, graph, state, algorithm = "layered") {
+export async function calculateLayout(elk, graph, state, algorithm = "layered", viewport = {}) {
+  if (viewport.banded && bandAlgorithms.includes(algorithm))
+    return horizontalPositions(elk, graph, { ...state, algorithm }, viewport);
+  if (setAlgorithms.includes(algorithm)) return clusteredLayout(elk, graph, state, algorithm);
   if (algorithm === "cluster") return clusteredLayout(elk, graph, state);
   if (!["layered", "stress"].includes(algorithm)) throw Error("Unknown layout algorithm");
   const input = {
@@ -1186,7 +1202,7 @@ function circleTemplates(graph, ordered = new Map()) {
 }
 // Pack each visible subtree into a circle, with its own core as the origin.
 // Semantic clusters place only top-level circles and never flatten their contents.
-async function clusteredLayout(elk, graph, state) {
+async function clusteredLayout(elk, graph, state, setAlgorithm = null) {
   const tree = hierarchyOf(graph),
     templates = await conceptTemplates(elk, graph, tree, (ordered) =>
       circleTemplates(graph, ordered),
@@ -1228,73 +1244,85 @@ async function clusteredLayout(elk, graph, state) {
     from: e.sources[0],
     to: e.targets[0],
   }));
-  const solver = await import("./cluster-layout.js");
-  const groups = solver.clusterGroups(units);
-  const groupByUnit = new Map(
-    groups.flatMap((group) => group.members.map((unit) => [unit.id, group.id])),
-  );
-  const groupLinks = new Map();
-  for (const edge of unitEdges) {
-    const source = groupByUnit.get(edge.from),
-      target = groupByUnit.get(edge.to);
-    if (source !== target) groupLinks.set(JSON.stringify([source, target]), { source, target });
-  }
-  // ELK orders a small graph of clusters; the worker solves dense local packing.
-  // This preserves full subtrees and keeps both renderers on the same XY seeds.
-  const coarse = await elk.layout({
-    id: "semantic-clusters",
-    layoutOptions: {
-      "elk.algorithm": "layered",
-      "elk.direction": "RIGHT",
-      "elk.randomSeed": "42",
-      "elk.spacing.nodeNode": "170",
-      "elk.spacing.componentComponent": "200",
-      "elk.layered.spacing.nodeNodeBetweenLayers": "200",
-      "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
-    },
-    children: groups.map((group) => ({
+  let refined;
+  if (setAlgorithm) {
+    refined = await setLayoutUnits(
+      elk,
+      units,
+      unitEdges,
+      conceptOrderEdges(graph),
+      tree.parents,
+      setAlgorithm,
+    );
+  } else {
+    const solver = await import("./cluster-layout.js");
+    const groups = solver.clusterGroups(units);
+    const groupByUnit = new Map(
+      groups.flatMap((group) => group.members.map((unit) => [unit.id, group.id])),
+    );
+    const groupLinks = new Map();
+    for (const edge of unitEdges) {
+      const source = groupByUnit.get(edge.from),
+        target = groupByUnit.get(edge.to);
+      if (source !== target) groupLinks.set(JSON.stringify([source, target]), { source, target });
+    }
+    // ELK orders a small graph of clusters; the worker solves dense local packing.
+    // This preserves full subtrees and keeps both renderers on the same XY seeds.
+    const coarse = await elk.layout({
+      id: "semantic-clusters",
+      layoutOptions: {
+        "elk.algorithm": "layered",
+        "elk.direction": "RIGHT",
+        "elk.randomSeed": "42",
+        "elk.spacing.nodeNode": "170",
+        "elk.spacing.componentComponent": "200",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "200",
+        "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
+      },
+      children: groups.map((group) => ({
+        id: group.id,
+        width: group.radius * 2,
+        height: group.radius * 2,
+      })),
+      edges: [...groupLinks.values()].map((edge, i) => ({
+        id: "cluster-link:" + i,
+        sources: [edge.source],
+        targets: [edge.target],
+      })),
+    });
+    const seeds = coarse.children.map((group) => ({
       id: group.id,
-      width: group.radius * 2,
-      height: group.radius * 2,
-    })),
-    edges: [...groupLinks.values()].map((edge, i) => ({
-      id: "cluster-link:" + i,
-      sources: [edge.source],
-      targets: [edge.target],
-    })),
-  });
-  const seeds = coarse.children.map((group) => ({
-    id: group.id,
-    x: group.x + group.width / 2,
-    y: group.y + group.height / 2,
-  }));
-  // Physics runs away from rendering and input; each request owns its worker.
-  const positions = units.every((unit) => conceptLayer(unit.node))
-    ? units.map((unit) => ({ id: unit.id, x: 0, y: 0 }))
-    : typeof Worker === "undefined" && typeof window === "undefined"
-      ? // Headless/CLI layout checks execute the same solver, with no browser shim.
-        solver.clusterUnits(units, unitEdges, seeds)
-      : await new Promise((resolve, reject) => {
-          const worker = new Worker(new URL("./cluster-worker.js", import.meta.url), {
-            type: "module",
+      x: group.x + group.width / 2,
+      y: group.y + group.height / 2,
+    }));
+    // Physics runs away from rendering and input; each request owns its worker.
+    const positions = units.every((unit) => conceptLayer(unit.node))
+      ? units.map((unit) => ({ id: unit.id, x: 0, y: 0 }))
+      : typeof Worker === "undefined" && typeof window === "undefined"
+        ? // Headless/CLI layout checks execute the same solver, with no browser shim.
+          solver.clusterUnits(units, unitEdges, seeds)
+        : await new Promise((resolve, reject) => {
+            const worker = new Worker(new URL("./cluster-worker.js", import.meta.url), {
+              type: "module",
+            });
+            const timeout = setTimeout(() => {
+              worker.terminate();
+              reject(Error("Cluster layout timed out"));
+            }, 30000);
+            worker.onmessage = ({ data }) => {
+              clearTimeout(timeout);
+              worker.terminate();
+              data.error ? reject(Error(data.error)) : resolve(data.positions);
+            };
+            worker.onerror = (error) => {
+              clearTimeout(timeout);
+              worker.terminate();
+              reject(Error(error.message));
+            };
+            worker.postMessage({ units, edges: unitEdges, seeds });
           });
-          const timeout = setTimeout(() => {
-            worker.terminate();
-            reject(Error("Cluster layout timed out"));
-          }, 30000);
-          worker.onmessage = ({ data }) => {
-            clearTimeout(timeout);
-            worker.terminate();
-            data.error ? reject(Error(data.error)) : resolve(data.positions);
-          };
-          worker.onerror = (error) => {
-            clearTimeout(timeout);
-            worker.terminate();
-            reject(Error(error.message));
-          };
-          worker.postMessage({ units, edges: unitEdges, seeds });
-        });
-  const refined = await conceptPositions(elk, graph, tree, units, positions);
+    refined = await conceptPositions(elk, graph, tree, units, positions);
+  }
   const proposed = new Map(
       refined.map((p) => [
         p.id,

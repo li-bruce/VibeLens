@@ -1,8 +1,38 @@
 # Joint layout across visible layers
 
-Status: design after the first set-layout implementation and targeted regression.
-The joint solver below is not implemented in this branch. Chinese detail:
+Status: the first bounded 2D rigid-set solver is implemented and tested. The
+broader refinement and 3D design below remains staged work. Chinese detail:
 [跨层联合布局方案](cross-layer-design.zh-CN.md).
+
+## Implemented on 2026-12-02
+
+`cross-layer-layout.js` runs after `band-layout.js` packs each layer. It considers
+connections across every visible layer pair, including skipped layers. Up to
+four alternating sweeps propose median horizontal translations and same-row set
+swaps, with at most 240 candidates. Members move together. Pins, the expansion
+anchor, vertical bands, internal coordinates and local connection order stay
+fixed. Candidates may not increase existing overlaps, local total horizontal
+span, cross-layer total horizontal span or straight-link inversion counts.
+Search also bounds the total drawing width.
+
+The comparison deduplicates unordered endpoint pairs as geometric weights; it
+does not remove facts. It does not yet normalize different projected endpoint
+pairs that refer to the same underlying path. Inversions are measured per layer
+pair, not by intersections of the final routed curves. Both measures are layout
+proxies, not claims that every line is straight or that routing is optimal.
+
+The solver receives all eligible graph connections even when cross-layer lines
+are hidden at rest. The new toolbar switch changes painting only. Actual
+triggered edges appear during live/replay animation and disappear on completion.
+The same visibility policy is shared by 2D and 3D. Reduced motion reveals the
+connection briefly without moving arrows. Saved coordinates remain until an
+explicit Arrange or expansion; toggling visibility does not rearrange nodes.
+
+This completes the geometry/metric portion of J0 and a bounded 2D version of
+J1, not the whole table below. Within-set refinement, shared local coordinates
+for 3D, an incremental worker and the full J4 benchmark remain open. The real
+recording check reduced total cross-layer horizontal span by about 22%; its
+inversion count stayed at 135. See the [checks and screenshots](../../review/cross-layer-20261202/README.md).
 
 ## Decision
 

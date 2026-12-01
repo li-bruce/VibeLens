@@ -32,6 +32,26 @@ explicit alternatives; they do not use the new band solver.
 
 [Horizontal layout checks, failure history and screenshots](../../review/horizontal-bands-20261202/README.md).
 
+## Captions, cross-layer links and alignment
+
+Node names remain visible at overview zoom, with a screen-space minimum font
+size and bounded caption width. Long names still truncate; details retain the
+full name. Captions are no longer hidden together below 24% zoom on dense graphs.
+
+Cross-layer links are hidden at rest by default. The bottom toolbar switch shows
+them continuously, and its setting is saved per project. When hidden, only the
+connections matched to the current event appear during live or replay animation.
+They disappear when animation finishes. This applies to 2D and 3D; it does not
+change recording, graph membership, layout input or event matching.
+
+2D band methods now align rigid groups across all visible layer pairs. Median
+translations and same-row swaps reduce long diagonals while preserving local
+order, pins, vertical bands and internal geometry. The bounded search rejects
+worse overlap, local span, cross-layer span or pairwise inversions. Arrange and
+expansion apply the optimizer. Existing saved positions remain on load.
+Within-set cross-layer refinement and shared 3D optimization remain future work.
+See [regression evidence](../../review/cross-layer-20261202/README.md).
+
 ## Work sequence
 
 1. Read SetCoLa and inspect the maintained layout/containment pipeline. Done.
@@ -43,7 +63,8 @@ explicit alternatives; they do not use the new band solver.
 4. Test grouping, cycles, forests, shared membership, pins, expansion, large
    inputs and actual browser controls. Preserve failed and successful results. Done.
 5. After verifying this version, analyze joint intra-/inter-layer optimization,
-   its constraints, measurable tradeoffs and proposed implementation stages. Design recorded.
+   its constraints, measurable tradeoffs and proposed implementation stages. Design recorded;
+   bounded rigid-set alignment implemented for 2D bands.
 
 ## Scope
 
@@ -51,8 +72,8 @@ This is a SetCoLa-inspired subset implemented using the existing ELK layout
 service. It is not the complete SetCoLa expression language or a WebCoLa port.
 No arbitrary JavaScript predicates are evaluated. The implementation creates
 temporary layout sets, not business nodes or model edges. Existing model and
-runtime protocols do not change. Cross-layer joint optimization is a subsequent
-design task; first-version groups retain local shapes and existing edge facts.
+runtime protocols do not change. The first cross-layer optimization moves whole
+groups horizontally while retaining their local shapes and existing edge facts.
 
 ## Use and implementation
 
@@ -77,13 +98,15 @@ composed within a layer before layers are stacked vertically in 2D.
 |---|---|
 | `set-layout.js` | Temporary sets, local constraints, composition and visible envelopes |
 | `band-layout.js` | Horizontal 2D subtree packing, layer bands and rectangular bounds |
+| `cross-layer-layout.js` | Bounded cross-layer alignment of rigid 2D sets and quality metrics |
+| `edge-visibility.js` | Shared display-only cross-layer switch and triggered-edge reveal |
 | `layout.js` | Geometry selection, placement, exact pins and containment ports |
 | `concept-flow-layout.js` | Typed ordering evidence; no inferred business sequence |
 | `renderer.js` | Rounded, layer-colored set envelopes behind real nodes and regions |
 | `viewer.js` | Method selection, acknowledged preference persistence and undo |
 | `spatial-model.js` | Existing shared planar seeds for 3D placement |
 
-The implementation does not optimize cross-layer alignment. Band geometry splits
+The 2D implementation optimizes group-level cross-layer alignment. Band geometry splits
 containment at semantic layer boundaries without changing model ancestry. Pins take
 priority over ideal set shapes. Existing drawings are not silently rearranged
 on every data update. New 2D envelopes are visual hints, not expandable model

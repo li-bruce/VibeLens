@@ -35,15 +35,45 @@ export const bounds = (a, b, margin = 0) => ({
   maxY: Math.max(a.y, b.y) + margin,
 });
 
-/** R-tree queries restrict exact circle tests to obstacles near each segment. */
+/** Rectangular 2D scopes and circular glyph/3D footprints share one predicate. */
+export function obstacleContains(o, p) {
+  return o.w != null
+    ? Math.abs(p.x - o.x) <= o.w / 2 && Math.abs(p.y - o.y) <= o.h / 2
+    : distance(o, p) <= o.r;
+}
+export function obstacleIntersects(o, a, b, margin = 0) {
+  if (o.w == null) return segmentDistance(o, a, b) < o.r + margin - 1e-5;
+  let lo = 0,
+    hi = 1;
+  for (const [axis, size] of [
+    ["x", o.w],
+    ["y", o.h],
+  ]) {
+    const min = o[axis] - size / 2 - margin + 1e-5,
+      max = o[axis] + size / 2 + margin - 1e-5;
+    const d = b[axis] - a[axis];
+    if (Math.abs(d) < 1e-10) {
+      if (a[axis] < min || a[axis] > max) return false;
+    } else {
+      const t0 = (min - a[axis]) / d,
+        t1 = (max - a[axis]) / d;
+      lo = Math.max(lo, Math.min(t0, t1));
+      hi = Math.min(hi, Math.max(t0, t1));
+      if (lo > hi) return false;
+    }
+  }
+  return true;
+}
+
+/** R-tree queries restrict exact shape tests to obstacles near each segment. */
 export class ObstacleIndex {
   constructor(obstacles = []) {
     this.items = obstacles.map((o) => ({
       ...o,
-      minX: o.x - o.r,
-      minY: o.y - o.r,
-      maxX: o.x + o.r,
-      maxY: o.y + o.r,
+      minX: o.x - (o.w != null ? o.w / 2 : o.r),
+      minY: o.y - (o.h != null ? o.h / 2 : o.r),
+      maxX: o.x + (o.w != null ? o.w / 2 : o.r),
+      maxY: o.y + (o.h != null ? o.h / 2 : o.r),
     }));
     this.tree = new RBush().load(this.items);
   }
@@ -51,7 +81,9 @@ export class ObstacleIndex {
     if (o.kind === "glyph") return o.id === edge.from || o.id === edge.to;
     // A region is a scope, rather than a solid object. Edges may leave a scope
     // containing an endpoint, including deliberately overlapping scope circles.
-    return edge.allowed?.includes(o.id) || distance(o, edge.a) <= o.r || distance(o, edge.b) <= o.r;
+    return (
+      edge.allowed?.includes(o.id) || obstacleContains(o, edge.a) || obstacleContains(o, edge.b)
+    );
   }
   collisions(points, edge, margin = 0) {
     const hits = new Map();
@@ -59,8 +91,7 @@ export class ObstacleIndex {
       const a = points[i - 1],
         b = points[i];
       for (const o of this.tree.search(bounds(a, b, margin)))
-        if (!this.excluded(o, edge) && segmentDistance(o, a, b) < o.r + margin - 1e-5)
-          hits.set(o.key, o);
+        if (!this.excluded(o, edge) && obstacleIntersects(o, a, b, margin)) hits.set(o.key, o);
     }
     return [...hits.values()];
   }
@@ -71,14 +102,14 @@ export class ObstacleIndex {
       const a = points[i - 1],
         b = points[i];
       for (const o of this.tree.search(bounds(a, b)))
-        if (!this.excluded(o, edge) && segmentDistance(o, a, b) < o.r - 1e-5) return false;
+        if (!this.excluded(o, edge) && obstacleIntersects(o, a, b)) return false;
     }
     return true;
   }
   free(point, edge) {
     return !this.tree
       .search(bounds(point, point))
-      .some((o) => !this.excluded(o, edge) && distance(o, point) < o.r - 1e-5);
+      .some((o) => !this.excluded(o, edge) && obstacleContains(o, point));
   }
 }
 

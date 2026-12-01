@@ -37,15 +37,26 @@ function wasmRoute(a, b, index, edge, A, stats) {
       for (const o of hits) {
         // Circumscribed polygons follow the actual circles. A bounding square
         // would incorrectly swallow nearby endpoints outside a round region.
-        const polygon = new A.Polygon(16),
+        const corners =
+          o.w != null
+            ? [
+                { x: o.x - o.w / 2, y: o.y - o.h / 2 },
+                { x: o.x + o.w / 2, y: o.y - o.h / 2 },
+                { x: o.x + o.w / 2, y: o.y + o.h / 2 },
+                { x: o.x - o.w / 2, y: o.y + o.h / 2 },
+              ]
+            : null;
+        const polygon = new A.Polygon(corners ? 4 : 16),
           radius = o.r / Math.cos(Math.PI / 16);
-        for (let i = 0; i < 16; i++)
+        for (let i = 0; i < (corners ? 4 : 16); i++)
           polygon.setPoint(
             i,
-            point({
-              x: o.x + Math.cos((i * Math.PI) / 8) * radius,
-              y: o.y + Math.sin((i * Math.PI) / 8) * radius,
-            }),
+            point(
+              corners?.[i] || {
+                x: o.x + Math.cos((i * Math.PI) / 8) * radius,
+                y: o.y + Math.sin((i * Math.PI) / 8) * radius,
+              },
+            ),
           );
         new A.ShapeRef(router, polygon);
         owned.push(polygon);

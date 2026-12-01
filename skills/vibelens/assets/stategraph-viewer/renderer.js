@@ -594,7 +594,7 @@ export function createGraphRenderer({
       });
     }
     let detailY = p.y + r * size + 7 / scale;
-    if (scale > 0.24 || b.type === "business" || presentation.glyphs.size <= 30) {
+    {
       const raw = displayName(b.node, preferences),
         font = Math.max(14 / Math.sqrt(Math.min(1, scale)), 10 / scale),
         // Icons retain a minimum screen size while node boxes shrink. Reserve
@@ -608,7 +608,9 @@ export function createGraphRenderer({
           0x2b4658,
           "center",
           b.type === "business" ? "600" : "500",
-          { width: b.w - 12, height: limitBottom - detailY, lines: 2 },
+          // Retain a readable caption at overview scale. Full names stay in
+          // details; shortening a label must never remove an entire node type.
+          { width: Math.max(b.w - 12, 84 / scale), height: limitBottom - detailY, lines: 2 },
         );
       if (label.text && captions.length < 500)
         captions.push({
