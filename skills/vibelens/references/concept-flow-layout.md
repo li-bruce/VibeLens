@@ -39,3 +39,7 @@ conceptual regions receive directional placement while saved descendants remain
 in place. Exact pins take priority; contradictory pins can retain backward links.
 Dense cycles cannot have every edge forward. Large layouts run through the bundled
 ELK worker; geometry is not recomputed on each replay step.
+
+An optional [set-based layout](set-layout.md) also groups root footprints by
+declared network membership and layer, with directional, ring, row and compact
+forms. It uses the same ordering evidence and preserves the same model IDs.

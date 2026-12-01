@@ -176,6 +176,8 @@ jobs:
           BO_CONCEPT_EVIDENCE: .validation/expansion-relations-browser
       - run: node tools/test_concept_flow_browser.mjs docs/review/2026-11-06-coupling-flow/concept-browser/focused-recording.json .validation/concept-flow-browser
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
+      - run: python tools/test_set_layout_browser.py --out .validation/set-layout-browser
+        if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
       - run: python tools/test_graph_quality_browser.py
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
         env:
@@ -251,6 +253,7 @@ jobs:
             .validation/concept-browser
             .validation/expansion-relations-browser
             .validation/concept-flow-browser
+            .validation/set-layout-browser
             .validation/edge-colors
             .validation/design-browser
             .validation/design-entry-browser

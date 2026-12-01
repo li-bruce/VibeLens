@@ -3,13 +3,15 @@ import { strokePasses } from "./relation-strokes.js";
 import { polylineAt, cleanRoute } from "./edge-routing.js";
 import { t as boTranslate } from "./i18n.js";
 // Graph drawing owns Pixi objects and hit geometry, but no fetching, storage or UI commands.
-import { colors as C } from "./graph-core.js";
+import { colors as C, nodeTypes } from "./graph-core.js";
 import { annotationFor, displayName, relationStyle, relationCaption } from "./layout.js";
 import { drawGlyph, glyphAppearance } from "./glyphs.js";
 import { boKinds } from "./replay-steps.js";
 import { RoutingClient } from "./routing-client.js";
 import { planarScene } from "./routing-scene.js";
 import { fitCaption } from "./caption-layout.js";
+import { setAlgorithms, setEnvelopes } from "./set-layout.js";
+import { layerPalette } from "./layer-style.js";
 export function short(value, count = 27) {
   const chars = [...String(value)];
   return chars.length > count ? chars.slice(0, count - 1).join("") + "…" : String(value);
@@ -186,6 +188,36 @@ export function createGraphRenderer({
       labels.push({ r, owner, color, dim });
     }
     return labels;
+  }
+  /** Layout groups stay behind real containment, links and glyphs. No hit region
+   * is added: a grouping envelope must not impersonate a business/parent node.
+   */
+  function drawLayoutSets() {
+    if (!setAlgorithms.includes(preferences.algorithm)) return;
+    for (const group of setEnvelopes(graph, presentation)) {
+      if (!visible(group.x, group.y, group.w, group.h)) continue;
+      scope("layout-set:" + group.id);
+      const color = layerPalette[group.layer] || C.muted;
+      const caption =
+        group.membership[0] === "type"
+          ? nodeTypes[group.membership[1]]?.label || group.label
+          : group.label;
+      const shape = graphic()
+        .roundRect(group.x, group.y, group.w, group.h, 24)
+        .fill({ color, alpha: 0.055 })
+        .stroke({ color, alpha: 0.28, width: 1 });
+      scene.addChild(shape);
+      text(
+        short(caption, 28) + " · " + group.count,
+        group.x + 16,
+        group.y + 9,
+        11,
+        color,
+        "left",
+        "500",
+        { width: group.w - 32, height: 18, lines: 1 },
+      );
+    }
   }
   function drawRegionTitles(labels) {
     // Titles are controls: keep them above enclosure fills and crossing links.
@@ -676,6 +708,7 @@ export function createGraphRenderer({
     hits.length = 0;
     metrics.nodes = metrics.edges = metrics.texts = 0;
     const labelBoxes = [];
+    drawLayoutSets();
     const regionLabels = drawRegions();
     drawEdges(false, labelBoxes);
     // Inter-group links clear region fills, but every node body stays above links.

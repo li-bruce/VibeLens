@@ -1,5 +1,13 @@
 // Chinese presentation only. IDs, source, and user-authored labels remain unchanged.
 export default {
+  "Layout method": "布局方式",
+  Clusters: "聚类",
+  "Set groups": "分组布局",
+  "Set rings": "分组环形",
+  "Set rows": "分组对齐",
+  "Set grid": "分组紧凑",
+  Directional: "有向布局",
+  "Force layout": "力导布局",
   "Model trace": "模型轨迹",
   Values: "数值",
   "Open model counterexample": "打开模型反例",

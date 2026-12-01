@@ -60,6 +60,7 @@ import {
 } from "./i18n.js";
 import { iconButton, installIcons, createContextMenu } from "./controls.js";
 import { createGraphRenderer, nodePoint, bezierAt } from "./renderer.js";
+import { setEnvelopes, setAlgorithms } from "./set-layout.js";
 import { pickRoutes } from "./route-picking.js";
 import { createConversationFocus, discussionContext } from "./conversation.js";
 import {
@@ -831,14 +832,14 @@ function project() {
   else boUpdateLiveTimeline();
   schedule();
 }
-async function arrange(initial = false) {
+async function arrange(initial = false, previousAlgorithm = preferences?.algorithm || "cluster") {
   if (!graph) return;
   updatePresentation();
   const arrangement = layoutSelection(displayGraph, presentation);
   if (spatialActive()) {
     updateSpatial();
     if (!initial) {
-      undo = { mode: "3D", snapshot: spatial.snapshot() };
+      undo = { mode: "3D", snapshot: spatial.snapshot(), algorithm: previousAlgorithm };
       $("undo-layout").disabled = false;
     }
     const epoch = ++layoutEpoch,
@@ -857,10 +858,15 @@ async function arrange(initial = false) {
       // camera and manually saved 2D positions remain independent preferences.
       spatial.layout(true, planarSeeds(graph, positions));
     } catch (error) {
+      if (epoch === layoutEpoch) preferences.algorithm = previousAlgorithm;
       console.error(error);
       layoutError = boTranslate("Layout failed; keeping previous positions");
     } finally {
-      if (epoch === layoutEpoch) layoutBusy = false;
+      if (epoch === layoutEpoch) {
+        layoutBusy = false;
+        updateActions();
+        save();
+      }
     }
     return;
   }
@@ -878,7 +884,7 @@ async function arrange(initial = false) {
     const positions = await calculateLayout(elk, arrangement, preferences, algorithm);
     if (epoch !== layoutEpoch || scope !== storageKey || !graph || key !== topologyKey(graph))
       return;
-    undo = { mode: "2D", positions: previous, camera };
+    undo = { mode: "2D", positions: previous, camera, algorithm: previousAlgorithm };
     $("undo-layout").disabled = false;
     applyLayout(graph, preferences, positions);
     preferences.algorithm = algorithm;
@@ -886,6 +892,7 @@ async function arrange(initial = false) {
     if (conversation.ids.length) frameDiscussion();
   } catch (error) {
     if (epoch === layoutEpoch) {
+      preferences.algorithm = previousAlgorithm;
       console.error(error);
       layoutError = boTranslate("Layout failed; keeping previous positions");
     }
@@ -1109,6 +1116,8 @@ function focusSelection() {
   saveSoon();
 }
 function updateActions() {
+  $("layout-method").value = preferences.algorithm || "cluster";
+  $("layout-method").disabled = !graph || layoutBusy;
   const b = graph?.byId.get(selected),
     binding = sourceBinding(view, graph?.all, selected);
   $("code-local").disabled =
@@ -1578,9 +1587,16 @@ $("fit").onclick = fit;
 $("zoom-in").onclick = () => zoom(1.2);
 $("zoom-out").onclick = () => zoom(1 / 1.2);
 $("arrange").onclick = () => arrange();
+$("layout-method").onchange = async (event) => {
+  if (!preferences || !graph) return;
+  const previousAlgorithm = preferences.algorithm;
+  preferences.algorithm = event.target.value;
+  await arrange(false, previousAlgorithm);
+};
 $("undo-layout").onclick = () => {
   if (!undo || undo.mode !== (spatialActive() ? "3D" : "2D")) return;
   cancelLayout();
+  if (undo.algorithm) preferences.algorithm = undo.algorithm;
   if (undo.mode === "3D") {
     preferences.spatial = structuredClone(undo.snapshot);
     spatial.restore(undo.snapshot);
@@ -1592,6 +1608,8 @@ $("undo-layout").onclick = () => {
   }
   undo = null;
   $("undo-layout").disabled = true;
+  updateActions();
+  schedule();
   save();
 };
 $("collapse").onclick = () => {
@@ -3373,6 +3391,11 @@ window.graphDebug = {
   },
   get layoutAlgorithm() {
     return preferences.algorithm || "cluster";
+  },
+  get layoutSets() {
+    return graph && setAlgorithms.includes(preferences.algorithm)
+      ? setEnvelopes(displayGraph, presentation)
+      : [];
   },
   get camera() {
     return { scale, pan: { ...pan } };
