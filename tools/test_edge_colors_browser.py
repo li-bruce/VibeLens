@@ -278,6 +278,12 @@ def main():
                 page.click("#expand")
                 page.keyboard.press("Escape")
                 settled(page)
+                # This color test intentionally inspects every cross-layer edge.
+                # Default hiding and transient playback reveal have their own
+                # assertions in test_set_layout_browser.py.
+                if page.locator("#cross-layer-links").get_attribute("aria-pressed") != "true":
+                    page.click("#cross-layer-links")
+                    settled(page)
                 for mode in ("3D", "2D"):
                     if page.locator("#layered-toggle").inner_text() != mode:
                         page.click("#layered-toggle")

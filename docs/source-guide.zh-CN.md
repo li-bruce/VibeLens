@@ -4,7 +4,7 @@
 
 这份导览按实际执行路径介绍源码。维护中的实现位于 [skills/vibelens](../skills/vibelens/)，示例项目中的同名模块是安装副本，用于验证接入真实项目后的行为。
 
-[行为约束开发方案](development/behavior-contracts/README.zh-CN.md)的 P0–P6 已在顺序开发分支完成实现和回归，P7 正在独立试用。[开发工作表](development/behavior-contracts/progress.json)保留各阶段状态与证据。
+[行为约束开发方案](development/behavior-contracts/README.zh-CN.md)与[开发工作表](development/behavior-contracts/progress.json)记录各阶段实现、回归及独立试用的状态和证据。
 
 | 职责 | 源码与说明 |
 |---|---|
@@ -16,6 +16,21 @@
 | 可选的有限模型分析 | `analysis/`、`analysis/tla/`、`workflow/analysis_cli.py`；[分析模块](architecture/behavior-analysis.md) |
 
 验收仍由原有迭代流程统一协调。TLC 分析选定的设计定义；程序状态由项目自身执行，实际采集、映射和业务检查各自提供证据。
+
+## 按修改目标开始阅读
+
+| 修改内容 | 从哪里开始 | 应保留的边界 |
+|---|---|---|
+| Agent 引导与建模问题 | [SKILL.md](../skills/vibelens/SKILL.md) 及各阶段的必读引用 | 显式启用、模型确认及每轮验收 |
+| 状态、规则与实现绑定 | `concepts/`、`behavior/`、`policy/` | 原生执行与独立验证各自负责 |
+| 源码节点和关系遗漏 | `source_scope.py`、`code_graph/`、`graph/` | 只扫描项目源码，区分声明、绑定与实际调用 |
+| 运行事实遗漏或归属错误 | `adapters/`、`observation/`、`data/runtime.py` | 保留实际结果、事件身份和生产者来源 |
+| 布局、标签、连线或回放 | `assets/stategraph-viewer/`，见下文渲染模块 | 共用图语义和坐标，渲染资源由各渲染器管理 |
+| 安装和发布 | `delivery/`、`tools/build_distribution.py` 及发布检查 | 同步主源码，保留严格的冻结验收 |
+
+[架构说明](refactor-multilanguage.md)区分用户项目、框架与查看器的职责。
+本文未标注仓库前缀的后端路径位于 `skills/vibelens/scripts/bo_observer/`，
+查看器文件位于 `skills/vibelens/assets/stategraph-viewer/`。
 
 ## 先找到对应目录
 
@@ -196,6 +211,19 @@ GET 复用 HTTP/1.1 连接，空闲五秒后关闭。JSON、控制、采集及�
 覆盖启动、重载、并发读取、同大小编辑及非法草案。[修复记录](review/behavior-contracts-sequential/p7-trials/repair-23/README.md)
 分别说明回归结果和仍待完成的真实项目验收。
 
+`observation/snapshot_reads.py` 识别同一有效状态版本的再次读取。
+`GraphSession.snapshot` 先核对源码与证据归属，再保存独立回放帧；读取不改变原生
+状态，也不重复生成转换记录。Python 和 JavaScript 探针在 HTTP 请求后检查实际接收
+回执，拒收会计入采集错误并反映在录制结果中。
+
+`observation/snapshot_admission.py` 提供实时采集与离线验收共用的身份、归属和版本校验。`workflow/snapshot_evidence.py` 按提交顺序检查中间快照；开启观测闭合检查时，每个明确携带状态版本的标准事件都必须有对应快照。采集被拒绝与如实采集到非法状态分别报告。
+
+`web/http_close.py` 处理拒绝请求后的连接关闭：先发送错误响应，再限时、限量处理未读数据。丢弃的数据不进入解析和采集；鉴权、大小限制及正常接收仍由 `service.py` 负责。
+
+事件批次的 HTTP 总量上限为 256 KiB，最多包含 64 条原始事件。每条事件和快照仍限制为 24 KiB，公共协议校验器也会检查批次内部的单条事件。源码检查位于整个原子批次的前后，快照顺序、停止前缀及 HTTP 超时保持不变。
+
+`web/bo_design.py` 对字节完全相同的设计文档复用已通过的文档校验。每次轮询仍读取当前文件，并独立检查讨论范围和语言设置。内容修改、缺失或非法时不会沿用旧结论；运行时的源码、转换及绑定检查继续独立执行。
+
 ### 一次点击怎样改变图的显示
 
 | 文件 | 阅读重点 |
@@ -233,13 +261,15 @@ GET 复用 HTTP/1.1 连接，空闲五秒后关闭。JSON、控制、采集及�
 
 完整模型、当前视图、运行证据各自保存。筛选视图保留完整模型，移动节点或回放记录仅改变显示。
 
-## 修改和排版约定
+## 源码与运行证据的共用边界
 
 源码关系由 [code_graph/index.py](../skills/vibelens/scripts/bo_observer/code_graph/index.py) 生成，query.py 提取局部和边界，service.py 管理索引刷新、版本校验和源码读取。用户可以按需打开“局部代码”或“代码结构”。静态连线与实际运行记录分别保留。
 
 [session_lifecycle.py](../skills/vibelens/scripts/bo_observer/session_lifecycle.py) 管理每个请求使用的图版本。切换版本后，旧会话在最后一个请求完成时释放；耗时的源码解析和响应写入不占用全局会话锁。
 
 [data/evidence.py](../skills/vibelens/scripts/bo_observer/data/evidence.py) 统一数据操作和功能映射中的证据校验。它按实际结果检查字段，例如失败时的错误类型、已知行数、事务提交或回滚；普通功能的采集字段检查继续保持严格。
+
+## 修改和排版约定
 
 主要函数用英文说明用途，在容易误读的位置解释顺序、所有权和失败处理。校验、状态修改等操作分行展开。源码可读性调整保持公开名称、协议字段、图 ID 及受保护的验收要求。
 
@@ -268,7 +298,7 @@ JavaScript 比较使用原生适配器开发依赖中的 TypeScript。比较排�
 
 Canvas 图层工具的排序和显隐交互集中在 `layer-ruler.js`，统一间距由底部工具栏调整；坐标和圆周端点计算在 `edge-routing.js`；回放的跳步和循环范围规则在 `replay-selection.js`。这些模块只维护显示和个人设置，录制事实仍由原有记录模块保存。
 
-## Routing and node icons
+## 源码定位、连线和节点图标
 
 [source_documentation.py](../skills/vibelens/scripts/bo_observer/graph/source_documentation.py)
 提取源码注释，检查映射函数、API 处理函数和重要参数的说明。它与代码索引共用处理函数的解析结果。
@@ -286,11 +316,36 @@ API 最小结构独立于完整代码索引，录制开始时冻结保存，运�
 [proximity-layout.js](../skills/vibelens/assets/stategraph-viewer/proximity-layout.js)
 为二维、三维布局提供有上限的源码邻近提示，保留手动位置，不生成语义关系。
 
-The shared viewer pipeline is `routing-scene.js` (renderer adapters), `routing-client.js` / `routing-worker.js` (epochs and lifecycle), `routing-engine.js` (routing and typed bundles), `routing-navigation.js` (reusable A* channels), and `routing-geometry.js` (R-tree checks and certified smoothing). `route-picking.js` resolves shared strokes to original edges. `node-icons.js` is generated from selected Tabler vectors; `glyphs.js` and `spatial-geometry.js` draw the same vocabulary in 2D and 3D. Rebuild pinned dependencies with `tools/routing/build.mjs` and icons with `tools/routing/build-icons.mjs`.
+连线路径由共用模块生成：`routing-scene.js` 适配渲染器；`routing-client.js` 与 `routing-worker.js` 管理计算版本和生命周期；`routing-engine.js` 处理路径和分类绑定；`routing-navigation.js` 复用 A* 通道；`routing-geometry.js` 通过 R-tree 检查避障和曲线平滑。`route-picking.js` 把点击的共用线段还原为原始关系。`node-icons.js` 从选定的 Tabler 图标生成，`glyphs.js` 与 `spatial-geometry.js` 在二维、三维中使用相同的类型含义。固定版本依赖由 `tools/routing/build.mjs` 构建，图标由 `tools/routing/build-icons.mjs` 生成。
 
 二维类型聚集由 [cluster-layout.js](../skills/vibelens/assets/stategraph-viewer/cluster-layout.js) 和其 worker 负责；[route-shapes.js](../skills/vibelens/assets/stategraph-viewer/route-shapes.js) 统一处理直线、曲线和连续虚线；[spatial-geometry.js](../skills/vibelens/assets/stategraph-viewer/spatial-geometry.js) 组合立体对象，供批量绘制和图例共同使用。图层选择在 Canvas2D 中绘制，间距统一由底部调整。
 
-## v0.8.0 模块边界与检查
+## 维护边界与检查
+
+### 渲染模块
+
+| 模块 | 负责内容 | 交给调用方的内容 |
+|---|---|---|
+| [planar-edge-paint.js](../skills/vibelens/assets/stategraph-viewer/planar-edge-paint.js) | 在给定绘图对象上绘制路径、线条与箭头 | 图查询、路径计算、对象池和 DOM 交互 |
+| [spatial-visibility.js](../skills/vibelens/assets/stategraph-viewer/spatial-visibility.js) | 可见边界、包含投影和辅助线的纯计算 | 节点身份、源码坐标与摄像机 |
+| [spatial-playback.js](../skills/vibelens/assets/stategraph-viewer/spatial-playback.js) | 临时脉冲、批量流动箭头、视觉时钟和 GPU 资源释放 | 程序状态、选择和摄像机 |
+| `renderer.js`、`spatial-renderer.js` | 渲染资源、命中判断、交互及绘制协调 | 模型校验与业务执行 |
+
+`spatial-playback.js` 通过明确的回调读取当前模型、坐标和路径，投影、尺寸及绘制调度由渲染器提供。三维模块保留原有导出接口，仍由 `viewer.js` 按需载入。
+
+### 数据采集模块
+
+| 模块 | 负责内容 |
+|---|---|
+| [data/runtime.py](../skills/vibelens/scripts/bo_observer/data/runtime.py) | 操作身份、来源及事务生命周期 |
+| [data/query_shapes.py](../skills/vibelens/scripts/bo_observer/data/query_shapes.py) | 有限的 SQL/Cypher 结构、脱敏和明确的访问目标；按需载入解析器 |
+| [data/driver_listeners.py](../skills/vibelens/scripts/bo_observer/data/driver_listeners.py) | 为指定运行实例和范围接入 SQLAlchemy/PyMongo 官方钩子 |
+
+查询结构处理不依赖运行实例、探针、驱动或 Web 服务。驱动监听器沿用调用方的操作身份。
+原有 `BODataRuntime.attach_sqlalchemy`、`pymongo_listener` 及查询结构入口保持可用。
+[模块边界测试](../tests/test_database_module_boundaries.py)与现有数据库回归一起检查这些约束。
+
+### 会话、面板与发布检查
 
 - `bo_observer/service.py` 负责 HTTP 鉴权、路由和会话借用；[observation/session.py](../skills/vibelens/scripts/bo_observer/observation/session.py) 负责事件接收、版本、因果关系和一致的状态帧。旧的 `service.GraphSession` 导入继续可用。
 - [data/schema_compare.py](../skills/vibelens/scripts/bo_observer/data/schema_compare.py) 独立比较数据库结构；`data/projection.py` 负责把结构投影到图中。
@@ -334,17 +389,4 @@ HTTP 等待测试通过现有检查钩子暂停真实任务，观察到“运行
 
 ## 发布适配模块
 
-`observation/snapshot_reads.py` 识别同一有效状态版本的再次读取。
-`GraphSession.snapshot` 先核对源码与证据归属，再保存独立回放帧；读取不改变原生
-状态，也不重复生成转换记录。Python 和 JavaScript 探针在 HTTP 请求后检查实际接收
-回执，拒收会计入采集错误并反映在录制结果中。
-
 完整 Skill 位于 `skills/vibelens/`。`plugins/deepseek-harness/` 负责宿主注册与当前对话绑定；`distributions/skillhub/` 处理目录平台的文件数限制，在本地校验并解包资源。`tools/build_distribution.py` 打包同一份源码并输出校验信息。`tools/harness-tests/` 检查真实宿主的调用流程，`tests/test_distribution.py` 检查包内容、对话隔离及篡改拒绝。
-
-`observation/snapshot_admission.py` 提供实时采集与离线验收共用的身份、归属和版本校验。`workflow/snapshot_evidence.py` 按提交顺序检查中间快照；开启观测闭合检查时，每个明确携带状态版本的标准事件都必须有对应快照。采集被拒绝与如实采集到非法状态分别报告。
-
-`web/http_close.py` 处理拒绝请求后的连接关闭：先发送错误响应，再限时、限量处理未读数据。丢弃的数据不进入解析和采集；鉴权、大小限制及正常接收仍由 `service.py` 负责。
-
-事件批次的 HTTP 总量上限为 256 KiB，最多包含 64 条原始事件。每条事件和快照仍限制为 24 KiB，公共协议校验器也会检查批次内部的单条事件。源码检查位于整个原子批次的前后，快照顺序、停止前缀及 HTTP 超时保持不变。
-
-`web/bo_design.py` 对字节完全相同的设计文档复用已通过的文档校验。每次轮询仍读取当前文件，并独立检查讨论范围和语言设置。内容修改、缺失或非法时不会沿用旧结论；运行时的源码、转换及绑定检查继续独立执行。

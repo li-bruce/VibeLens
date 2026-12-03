@@ -36,7 +36,9 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     const requests = [];
     page.on("request", (request) => requests.push(request.url()));
-    await page.goto(`${server.url}/demo.html?lang=${language}#build`);
+    // This archive fixture retains the eight-preset/source checks for the earlier
+    // story. The current forest story has its own browser acceptance suite.
+    await page.goto(`${server.url}/demo.html?story=legacy&lang=${language}#build`);
     await page.waitForFunction(() => document.body.dataset.sceneReady === "build");
     assert.equal(await page.locator("#case-graph").getAttribute("src"), "about:blank");
     assert.ok(!requests.some((url) => /case-preview\/v[12]\.json/.test(url)));
@@ -122,8 +124,33 @@ try {
       await child.evaluate(() => graphDebug.view.code_structure.loaded_nodes),
       artifacts[1].code.nodes.length,
     );
+    const captureStarted = Date.now();
     await page.click("#verify [data-capture-action]");
     await page.locator('[data-app-action="download-after"]:enabled').waitFor();
+    // A focused overview retains the complete confirmed business/state model,
+    // including unvisited states and their original containment ancestors.
+    const model = artifacts[1].view.model,
+      byId = new Map(model.nodes.map((node) => [node.id, node])),
+      overviewIds = new Set([
+        ...artifacts[1].story.business,
+        ...model.nodes
+          .filter((node) => node.kind === "state" && model.machine.states.includes(node.value))
+          .map((node) => node.id),
+      ]);
+    for (const id of overviewIds) {
+      const parent = byId.get(id)?.parent;
+      if (parent) overviewIds.add(parent);
+    }
+    assert.deepEqual(
+      await child.evaluate(() =>
+        [
+          ...new Set([...graphDebug.presentation.glyphs, ...graphDebug.presentation.regions]),
+        ].sort(),
+      ),
+      [...overviewIds].sort(),
+      "Overview filtering retains exactly the confirmed graph and its containment",
+    );
+    const captureReadyMs = Date.now() - captureStarted;
     await page.click('[data-app-action="download-after"]');
     await child.waitForFunction(
       (id) => graphDebug.view.replay?.event?.id === id,
@@ -143,6 +170,8 @@ try {
       full_source: true,
       denied_recording: true,
       lazy_inventory: true,
+      captureReadyMs,
+      overviewIds: [...overviewIds].sort(),
     });
     await context.close();
   }

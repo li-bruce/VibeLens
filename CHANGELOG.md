@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.16.0 — 2026-12-03
+
+- Connect guided model construction, behavior contracts, native bindings and
+  iteration checks. Preserve separate definition, mapping, runtime and business
+  results, with optional finite-domain TLA+/TLC analysis.
+- Lay out 2D layers in horizontal bands with grouped calls/parameters, label
+  avoidance, routed channels and cross-layer alignment. Keep manual positions
+  and the current camera when opening details.
+- Improve nested-region contrast and replay transfer metadata. Cross-layer
+  connections can remain hidden until activity reveals them.
+- Extract query analysis, database driver listeners, planar edge painting,
+  spatial visibility and GPU replay into documented modules. Shorten the Skill
+  entrypoint while retaining its required implementation and acceptance rules.
+- Refresh frozen example acceptance through explicit review and verification;
+  extend CI to the current demo, layout readability and module boundaries.
+
+[Release notes](docs/releases/v0.16.0.md) ·
+[Verification](docs/review/release-v0.16.0/README.md)
+
 ## 0.15.0 — 2026-11-12
 
 - Download pinned viewer dependencies from a CDN, falling back to immutable

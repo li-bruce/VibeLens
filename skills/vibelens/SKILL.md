@@ -2,7 +2,7 @@
 name: vibelens
 license: MIT
 metadata:
-  version: "0.15.0"
+  version: "0.16.0"
 description: Develop and inspect Python, Node.js, React, or Vue software through connected business, state and rule models. Preserve confirmed intent while mapping source, selected values and runtime evidence so developers can debug AI implementations.
 ---
 
@@ -60,42 +60,25 @@ fact and repeat the check when persistence code changes.
 
 ## 2. Establish declarations, adapters, and expectations
 
-Read [multilanguage architecture and protocols](references/multilanguage.md). Python provides shared graph validation, source aggregation, recording, querying, export, and the complete viewer. The application keeps native execution and authoritative state; both sides exchange versioned JSON.
-
-Follow [integration ownership](references/integration-boundary.md): new projects use the external installed observer plus managed native adapters. Keep project declarations and probe wiring editable; preserve installed framework code. Use its protocol/control interfaces across hosts, including acknowledged remote capture. Restore the framework integrity result during each coding batch; repair framework gaps in the framework repository.
-
-For standard tracing, follow [telemetry integration](references/telemetry.md). OpenTelemetry may replace task-context propagation and selected technical instrumentation behind existing probes. Preserve business/state declarations, drive/observe guidance, native execution and the independent observer. Keep HTTP request boundaries in the API layer; business nodes name user actions. Persist registrations and selected business/object references, then verify their actual runtime witnesses during every coding batch.
-
-Observe HTTP boundaries before rejecting middleware and parsers. Test actual early
-responses as well as handler results; a request rejected before business execution
-must retain its API response evidence without inventing a business invocation.
-
-When browser recordings supply acceptance evidence, use the canonical evidence
-export and rerun the complete gate after capture. Preserve native snapshots,
-per-producer tracing and current declaration identities as described in
-[recording evidence](references/multilanguage.md#recording-evidence-for-the-coding-gate).
-
-Store the mode decision and complete model in `bo_stategraph/project.json`. Use `bo-project/v2` with pinned discovery and behavior artifacts for this modeling workflow; existing `bo-project/v1` projects retain their original checks until explicitly migrated. `model.machines` registers independent state declarations by stable model ID; drive mode binds each to its selected native executor. Snapshot v2 carries `state_model_id` alongside the actual instance identity. Legacy `model.machine` remains supported. Bind functions through stable source references; do not embed executable function code in JSON. Existing Python projects may retain a v3 graph and a shared `bo_stategraph/machine.json` consumed by their real executor and graph generator. Never edit generated copies independently.
-
-Carry confirmed rule identities into `model.policy`, bind native predicate functions and parameters, and register independent operation cases. `bo_policy.py sync` generates their nodes, shared dependencies and business/source links in the same graph. Drive may use the native evaluator; observe captures the application's actual evaluation. Record each check separately and retain skipped, unknown and error evidence. See the rule reference for the JSON and probe interfaces.
-
-Bind the confirmed definitions through `model.concepts`; compare the full state/rule semantics, object identity, typed links and expectation cases. Check rule applicability against native business targets. For every declared transition effect, bind the actual operation and its completion witness through `transition_effects`, including transaction identity when applicable. See [concept models](references/concept-models.md) for the contract. Adding source or changing labels does not authorize a different guard, transition or rule. Run `bo_concepts.py check --root PROJECT --model bo_stategraph/project.json --acceptance acceptance.json` with the existing declaration, source and runtime gates. Preserve confirmation history and reject pending or unsupported bindings.
+Read the [implementation contract](references/implementation-contract.md) before the first implementation batch and whenever an affected integration changes. It defines the native/observer boundary, versioned declarations, source bindings and independent expectations. Use the installed Skill as the provider and its managed adapters in the application.
 
 - **drive:** a project-local executor consumes the declaration. Reject unsupported semantics or connect a suitable native engine; never silently omit behavior.
 - **observe:** the application's own logic runs. Read its actual state without simulating a second authoritative result.
 - **Both:** inventory source independently, retain the state network, capture required parameters, update mappings during development, and verify actual implementation. Business execution must survive the Python observer being unavailable. Hiding the Web UI must not remove the declaration or executor.
 
-Existing complete Python examples retain hierarchy validation, concurrent activities, waiting, resources, joins, and recovery. Native JS/Python `bo.fsm/1` executors support a strict flat subset. Complete instance queries must expose active activities and resources; advanced analysis can remain collapsed. See [independent module](references/independent-python.md), [model contract](references/behavior-model.md), and [integrated execution](references/integrated-execution.md).
+Keep every registered business/state/rule network and its typed crosslinks. Validate each native engine's supported semantics before binding it. A feature iteration can change one subnet without replacing its peers; require independent per-model mapping witnesses.
 
-During each iteration, restore the complete model/network inventory and the affected crosslinks. Check every registered model and require per-model independent mapping witnesses; a new model must not replace an existing registration.
+Read the applicable implementation details:
 
-For a pinned behavior contract, follow [native behavior bindings](references/native-behavior.md). Bind every variable, action parameter, completion/exit and cross-model boundary to documented source and independent native reads. Preserve model, instance, invocation, attempt and build identity; the existing inspection and verification gates check these alongside native semantics and business cases.
+| Project feature | Required reference |
+|---|---|
+| Shared rules or transition guards | [Shared policy](references/shared-policy.md), [concept bindings](references/concept-models.md) |
+| Pinned behavior contract | [Native behavior bindings](references/native-behavior.md) |
+| HTTP or standard tracing | [Telemetry](references/telemetry.md), including early-response capture |
+| Database access | [Database observation](references/database-observation.md), including native persistence and observer exclusion |
+| Authored API handlers, functions and important parameters | [Source documentation](references/source-documentation.md) |
 
-Before implementation, define independent expectations for confirmed rules: success, rejection, boundaries, and applicable cancellation, recovery, or concurrency cases. Establish the [implementation inventory](references/implementation-coverage.md), [mapping contract](references/mapping-contract.md), and [whitebox expectations](references/validation-rules.md). Link each scenario to actual functions, parameters, reads, effects, and graph fields. Never copy graph values as independent expected results or weaken earlier checks to obtain a pass.
-
-For data access, configure `bo_stategraph/databases.json`, a native ORM/ODM or explicit data model, its JSON exporter, and `BODataRuntime` wiring in an isolated `bo_` module. Map actual reads, writes, commits/rollbacks, and selected data transformations to source and required cases. Distinguish application model rules, database-enforced structure, and observed samples. The observer reads metadata; the application's migration workflow changes the database.
-
-Write concise source docstrings/JSDoc for authored mapped API handlers, functions and important parameters as implementation begins. Extract explanations from verified source bindings and distinguish concrete routes from collection wrappers. Read [source documentation](references/source-documentation.md) for the format and strict check; the coding agent maintains these with the code.
+Establish the [implementation inventory](references/implementation-coverage.md), [mapping contract](references/mapping-contract.md) and [independent validation expectations](references/validation-rules.md) before implementation. Preserve strict checks and actual source/capture witnesses; graph values cannot serve as independent expected answers.
 
 ## 3. Maintain the graph during each coding batch
 
@@ -138,18 +121,6 @@ For each batch, use the changed graph region and its incoming/outgoing dependenc
 
 Report **concept confirmation and binding**, **implementation mapping**, **state constraints**, **business rules**, and **project checks** separately. A graph may accurately expose a business bug: mapping can pass while business checks fail. Missing evidence and unrun tests are not passes. Reject invalid declarations, types, projections, engines, or guard wiring before loading. Preserve actual invalid runtime values with diagnostics; never correct observations to fit the model.
 
-Compare identities and effects at the selected native boundary. A final session or database snapshot cannot establish what was true before authentication, commit, logout or response completion. Keep the independent reader and its timing explicit; test an actual framework error response when API capture is configured.
-
-For a configured policy network, scan/inspect/verify must check its exact projection, independent source signatures, actual per-check evaluations and their matching graph events. Include every configured operation case. Recheck shared dependents after composition, function, parameter or fact-basis changes; keep business expectations independent from recorded predicate truth.
-
-Run the canonical protocol and CLI without replacing their validators or projectors. Project-native data and engine adapters translate actual application structures. A compatibility hook that changes canonical validation or projection is a framework gap: preserve its reproduction and report native-framework checks as blocked until the canonical implementation is repaired. Adapted success is separate evidence.
-
-For exercised drive-mode transitions, compare the native executor's actual event, before/after states and evaluated guards with public queries and recording frames. A complete declaration or final state alone is not path evidence. Report an empty or incomplete journal/trace as a mapping gap; verify a deliberately removed transition witness is detected.
-
-Verify that unsynchronized source changes fail; every feature and required field has actual evidence; key values match independent reads; business effects agree with observation on, off, failing, and queue-limited; viewer/recording controls create no business events; filtered views retain relations; export and Web removal preserve business execution. Run architecture checks, existing gates, and new language cases without weakening prior checks.
-
-For `/vibelens` controls, resolve containment from the canonical model and verify that every requested node is visible before reporting application success. Test switching from a simplified boundary view into nested rules or business steps; a display projection must not replace declaration ancestry.
-
-For configured databases, check a real schema change, actual query targets and selected values, a transformation, commit and applicable rollback/error cases, and observer-query exclusion. Verify source links, data relations, replay, saved layout, and obsolete-recording removal after a build change. Missing drivers or services are unrun checks. Keep mapping results separate from business outcomes and unverified schema details.
+Run the [native-boundary acceptance checks](references/validation-rules.md#acceptance-at-native-boundaries) with the canonical protocol and CLI. They cover timed independent reads, every configured policy operation, actual drive-mode transition paths, observer fault isolation, viewer controls and database effects. A compatibility shim must not replace canonical validation or projection; retain framework gaps as blocked checks until the canonical implementation is repaired.
 
 Keep failures, fixes, retests, and limitations. Deliver an accessible graph, reproducible commands, and usage guidance. Distinguish scripted dialogue, independent AI trials, and human testing. Open or message another conversation only with user authorization.

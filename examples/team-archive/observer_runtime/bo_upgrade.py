@@ -22,7 +22,7 @@ except ImportError:
     from bo_observer.delivery.files import framework_files
     from bo_observer.delivery.dependencies import LOCK_NAME, check_assets
 
-RELEASE = "0.15.0"
+RELEASE = "0.16.0"
 PROTOCOLS = {
     "behavior": 3,
     "event": 3,

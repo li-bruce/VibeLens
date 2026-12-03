@@ -72,6 +72,31 @@ try {
   assert.deepEqual(calls, ["b"]);
   semantic.render({ ...state, selected: "b" });
   assert.deepEqual(calls, ["b"], "A render may restore focus without another selection");
+
+  // Playback reveals can rebuild the accessible graph while retaining the same
+  // event. Every new edge element must receive that event's transfer metadata.
+  const edge = { id: "a-b", from: "a", to: "b", type: "flow", members: [{ id: "a-b" }] };
+  const transfers = new Map([[edge.id, { label: "rows: 3" }]]);
+  const playbackState = {
+    ...state,
+    presentation: { ...state.presentation, edges: [edge] },
+    transfers,
+  };
+  for (const spatial of [false, true]) {
+    semantic.render({ ...playbackState, spatial });
+    assert.equal(edges.children[0].dataset.payload, "rows: 3");
+    const oldElement = edges.children[0];
+    semantic.render({ ...playbackState, spatial });
+    assert.notEqual(edges.children[0], oldElement, "Rebuild replaces edge controls");
+    assert.equal(edges.children[0].dataset.payload, "rows: 3", "Rebuild keeps current transfer");
+    semantic.updateTransfers(new Map());
+    assert.equal(edges.children[0].dataset.payload, "", "Seeking clears stale transfer metadata");
+    assert.equal(
+      edges.children[0].dataset.edgeId,
+      edge.id,
+      "Payload updates retain relation identity",
+    );
+  }
 } finally {
   if (previousDocument === undefined) delete globalThis.document;
   else globalThis.document = previousDocument;

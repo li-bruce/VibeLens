@@ -1,0 +1,44 @@
+# VibeLens v0.16.0 release verification
+
+This candidate includes the sequential behavior-contract implementation, the
+SetCoLa-inspired horizontal layout work and the repository cleanup recorded in
+[the release worksheet](../release-cleanup-20261203/WORKSHEET.md).
+
+## Local verification
+
+| Area | Recorded result |
+| --- | --- |
+| Maintained source | Python/JavaScript syntax, Ruff, Black, ESLint and Prettier passed. The bilingual source guide describes canonical owners and installed copies. |
+| Database boundaries | 107 Python checks plus adapter/dialogue checks; extracted query functions retain their baseline ASTs and public imports. |
+| Frontend | 30 baseline paint traces, playback/disposal tests, 124 readability comparisons, 69 nested-region comparisons, 41 horizontal-layout checks and 12 Timeline scenario groups passed. |
+| Actual demo/browser | Current forest and legacy stories passed in English and Chinese. Legacy overview uses exactly 12 intended identities; capture becomes ready in approximately four seconds on the local test machine. |
+| Bounded formal analysis | 27 TLC-backed tests passed using the verified local toolchain. |
+| Packaging | Four release archives built; the actual Harness package passed five compatibility checks. See the local [package manifest](package-manifest.json). |
+| Managed examples | Delivery and archive accepted the reviewed runtime changes. Archive subsequently gained a missing strict architecture command, with a separate accepted follow-up and tamper-rejection regression. |
+| Independent business core | Exported archive core passed its isolated smoke check and loaded no observer modules. |
+
+Two complete local runs are retained: the first stopped at stale delivery seals;
+the second passed the preceding suites and stopped at the final archive
+architecture check. The repaired archive completed its full verify/accept and
+independent validation; the remaining core-export assertions passed separately.
+This records the actual sequence rather than claiming a single uninterrupted
+local full-run pass. Raw failures, repairs and retests are in
+[the cleanup record](../release-cleanup-20261203/README.md).
+
+The standalone tail command initially lacked the parser environment prepared by
+`tools/verify.py`; a second invocation pointed one directory too high. Both logs
+are retained. Selecting the exact installed JavaScript adapter used by
+`setup_adapters.configure()` passed without modifying code or assertions.
+
+The final clean-export check uses the staged Git contents and the strengthened
+archive gate. GitHub's fresh Linux/Windows matrix is required before publication.
+Its run is linked from the release commit's **Checks** tab; the release workflow
+publishes the authoritative archive checksums as `manifest.json` and `SHA256SUMS`.
+Local and Linux-built archive bytes can differ because of checkout line endings.
+
+No new user dialogue was started for individual repairs.
+
+The cleanup preserves project-owned native execution, the independent observer,
+stable graph identities, declared semantics and the existing strict gates.
+Failures found in the preceding commit are retained alongside their repairs
+and retests in the cleanup record.

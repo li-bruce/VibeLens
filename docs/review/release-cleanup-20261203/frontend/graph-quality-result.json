@@ -1,0 +1,157 @@
+{
+  "fixture": "isolated nested file-sharing geometry",
+  "canonical_assets": "C:\\Users\\Lvi_P\\Documents\\Work\\CF\\\u5e73\u53f0\u8f6f\u8457\\SoftwareStatusObserverSkill\\skills\\vibelens\\assets\\stategraph-viewer",
+  "url": "http://127.0.0.1:63796/graph?lang=en",
+  "initial": {
+    "ids": [
+      "share",
+      "notify",
+      "store",
+      "database",
+      "files",
+      "file_id",
+      "file_name",
+      "shares"
+    ],
+    "regions": [
+      {
+        "x": -122,
+        "y": -68,
+        "w": 598,
+        "h": 275,
+        "id": "database",
+        "ids": [
+          "database",
+          "files",
+          "file_id",
+          "file_name",
+          "shares"
+        ],
+        "root": "database",
+        "self": false,
+        "shape": "rect",
+        "depth": 0,
+        "cx": 177,
+        "cy": 69.5,
+        "radius": 329.1006684891418
+      },
+      {
+        "x": -96,
+        "y": -42,
+        "w": 342,
+        "h": 205,
+        "id": "files",
+        "ids": [
+          "files",
+          "file_id",
+          "file_name"
+        ],
+        "root": "database",
+        "self": false,
+        "shape": "rect",
+        "depth": 1,
+        "cx": 75,
+        "cy": 60.5,
+        "radius": 199.36712366887375
+      }
+    ],
+    "ports": [
+      {
+        "id": "summary:share|notify|flow|false|false|model",
+        "start": {
+          "x": -2575,
+          "y": -2300,
+          "level": 0
+        },
+        "end": {
+          "x": 665,
+          "y": 20,
+          "level": 0
+        },
+        "vertices": 25,
+        "color": 1607275
+      },
+      {
+        "id": "summary:store|shares|data|false|false|model",
+        "start": {
+          "x": 245,
+          "y": -190,
+          "level": 0
+        },
+        "end": {
+          "x": 355,
+          "y": 30,
+          "level": 0
+        },
+        "vertices": 25,
+        "color": 7306637
+      }
+    ],
+    "edges": [
+      {
+        "id": "summary:share|notify|flow|false|false|model",
+        "from": "share",
+        "to": "notify",
+        "members": [
+          "share-notify"
+        ]
+      },
+      {
+        "id": "summary:store|shares|data|false|false|model",
+        "from": "store",
+        "to": "shares",
+        "members": [
+          "store-shares"
+        ]
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "share",
+      "layer": "symbols",
+      "x": 709.2195434570312,
+      "y": 491.7481994628906,
+      "w": 66.140625,
+      "h": 33.796844482421875
+    },
+    {
+      "id": "files",
+      "layer": "data",
+      "x": 700.399169921875,
+      "y": 686.2592163085938,
+      "w": 29.859375,
+      "h": 33.796875
+    },
+    {
+      "id": "database",
+      "layer": "data",
+      "x": 752.2861328125,
+      "y": 764.2594604492188,
+      "w": 59.984375,
+      "h": 33.796875
+    },
+    {
+      "id": "share",
+      "layer": "data",
+      "x": 749.2080078125,
+      "y": 802.2594604492188,
+      "w": 66.140625,
+      "h": 33.796875
+    }
+  ],
+  "drag_delta": {
+    "x": 114.01324881748315,
+    "z": 40.71901738391307
+  },
+  "passed": true,
+  "checks": [
+    "2D circles fit visible children with distant saved owners unchanged",
+    "Nested circle captions do not overlap; exact caption drag moves only its target owner",
+    "Tilted 3D ring drag moves the complete branch by one delta and keeps pins",
+    "Layer hide/restore uses same-ID fallback glyphs and restores child positions",
+    "Explicit node exclusion and native restore retain the same identity",
+    "Saved projection visibility hides projected rings and routes to the same-ID visible glyph"
+  ],
+  "errors": []
+}

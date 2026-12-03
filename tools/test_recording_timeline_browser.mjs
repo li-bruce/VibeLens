@@ -237,6 +237,10 @@ try {
   await page.selectOption("#analysis-view", "data-operations");
   await page.locator("#layers-all").evaluate((button) => button.click());
   await page.click("#expand");
+  // Inspect persistent cross-layer payloads here. Transient hidden-link reveal
+  // is covered separately by the set-layout browser regression.
+  if ((await page.locator("#cross-layer-links").getAttribute("aria-pressed")) !== "true")
+    await page.click("#cross-layer-links");
   const dataRaw = items.findIndex((item) => item.node === "db.read" && item.phase === "return");
   await page.selectOption("#replay-events", String(dataRaw));
   await page.waitForFunction(() => !graphDebug.layoutBusy);

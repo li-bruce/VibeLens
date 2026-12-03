@@ -17,7 +17,6 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/vibelens"
-TRIAL = ROOT / "docs/review/concept-models-20261104/trial"
 
 
 def run_browser(project, evidence):
@@ -103,7 +102,7 @@ def main():
             "-B",
             "-X",
             "utf8",
-            str(TRIAL / "replay.py"),
+            str(ROOT / "tools/concept_browser_fixture.py"),
             "--skill",
             str(SKILL),
             "--out",

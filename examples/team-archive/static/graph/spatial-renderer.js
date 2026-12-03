@@ -1,8 +1,17 @@
-import { createTransferClock, transferDuration } from "./playback-appearance.js";
+import { SpatialPlayback } from "./spatial-playback.js";
+export {
+  visibleSpatialBodies,
+  visibleSpatialPoints,
+  spatialProjectionGuides,
+} from "./spatial-visibility.js";
+import {
+  visibleSpatialBodies,
+  visibleSpatialPoints,
+  spatialProjectionGuides,
+} from "./spatial-visibility.js";
 import { headSegments } from "./relation-appearance.js";
 import { strokeProfile } from "./relation-strokes.js";
 import { relationLineMaterial } from "./spatial-line-material.js";
-import { crossLayerColor } from "./edge-color.js";
 import { strokeSegments } from "./route-shapes.js";
 import { edgeCurve } from "./spatial-paths.js";
 import * as T from "./spatial-three.vendor.js";
@@ -17,9 +26,7 @@ import { cleanLayers, layerHeights, displayChildren } from "./graph-layers.js";
 import { cleanRoute, polylineAt } from "./edge-routing.js";
 import { RoutingClient } from "./routing-client.js";
 import { spatialScene } from "./routing-scene.js";
-import { nodeGeometry, nodeMaterial, transferGeometry } from "./spatial-geometry.js";
-import { transferPose } from "./transfer-glyph.js";
-import { SPATIAL_GLYPH_RADIUS } from "./containment-geometry.js";
+import { nodeGeometry, nodeMaterial } from "./spatial-geometry.js";
 import { regionLabelAnchor, stackRegionCaptions } from "./spatial-labels.js";
 import { wheelFactor } from "./viewport-scale.js";
 import { relationStyle, relationCaption, displayName, annotationFor } from "./layout.js";
@@ -35,76 +42,6 @@ const cameraDirections = {
   side: [2, 0.3, 0.1],
   top: [0, 2, 0.0001],
 };
-
-/** Resolve actual drawn bodies once for meshes, picking, labels and routing.
- * Hiding projection rings leaves a glyph for an owner represented only on
- * other planes. Its canonical identity and saved coordinates stay unchanged.
- */
-export function visibleSpatialBodies(model, volumes, projections = true) {
-  const visibleVolumes = volumes.filter((volume) => projections || !volume.projection),
-    ringOwners = new Set(visibleVolumes.map((volume) => volume.id)),
-    glyphs = new Set(
-      model.nodes
-        .filter((node) => node.glyph || (node.region && !ringOwners.has(node.id)))
-        .map((node) => node.id),
-    );
-  return { volumes: visibleVolumes, glyphs, ringOwners };
-}
-
-/** Camera and plane bounds follow rendered bodies, including ring boundaries.
- * Hidden owner anchors remain useful for saved layouts and group movement, but
- * cannot make a fitted viewport mostly empty. An optional ID set scopes focus.
- */
-export function visibleSpatialPoints(positions, volumes, glyphs, ids = null) {
-  const points = [];
-  for (const id of glyphs) {
-    if (ids && !ids.has(id)) continue;
-    const point = positions[id];
-    if (!point) continue;
-    for (const sign of [-1, 1])
-      points.push({
-        x: point.x + sign * SPATIAL_GLYPH_RADIUS,
-        y: point.y + sign * SPATIAL_GLYPH_RADIUS,
-        z: point.z + sign * SPATIAL_GLYPH_RADIUS,
-      });
-  }
-  for (const volume of volumes) {
-    if (ids && !ids.has(volume.id)) continue;
-    for (const sign of [-1, 1])
-      points.push({
-        x: volume.center.x + sign * volume.radius,
-        y: volume.center.y,
-        z: volume.center.z + sign * volume.radius,
-      });
-  }
-  return points;
-}
-
-/** Connect repeated owner regions through visible bodies, never a hidden anchor.
- * A real self glyph is the source when present. Otherwise the first occupied
- * owner region connects its other projections; it needs no guide to itself.
- */
-export function spatialProjectionGuides(positions, volumes, glyphs) {
-  const primary = new Map();
-  for (const volume of volumes)
-    if (!primary.has(volume.id) || !volume.projection) primary.set(volume.id, volume);
-  return volumes.flatMap((volume) => {
-    if (!volume.projection) return [];
-    const source = glyphs.has(volume.id) ? positions[volume.id] : primary.get(volume.id)?.center;
-    if (!source || source === volume.center) return [];
-    return [
-      {
-        id: `projection:${volume.id}:${volume.layer}`,
-        from: volume.id,
-        to: volume.id,
-        type: "contains",
-        guide: true,
-        fromPosition: source,
-        toPosition: volume.center,
-      },
-    ];
-  });
-}
 
 /** Owns the real WebGL scene and nothing in the business/state model.
  * Nodes and arrows are instanced; curves share one wide-line buffer; labels are
@@ -123,6 +60,20 @@ export class SpatialRenderer {
     });
     this.scene = new T.Scene();
     this.scene.background = new T.Color(0xf6f8fa);
+    this.playback = new SpatialPlayback({
+      scene: this.scene,
+      state: () => ({
+        model: this.model,
+        volumes: this.visibleVolumes,
+        positions: this.positions,
+        labels: this.labelItems,
+        curves: this.curves,
+      }),
+      project: (point) => this.screen(point),
+      glyphScale: (node, point, size) => this.glyphScale(node, point, size),
+      requestFrame: () => this.schedule(),
+      onEnd: () => this.callbacks.onAnimationEnd?.(),
+    });
     const ambient = new T.AmbientLight(0xffffff, 1.3);
     ambient.layers.enable(1);
     this.scene.add(ambient);
@@ -1270,146 +1221,24 @@ export class SpatialRenderer {
     this.lines?.material.resolution.set(w, h);
     this.schedule();
   }
+  /** Keep the viewport API stable while playback owns its transient GPU resources. */
   animate(ids, transfers, owners = new Set()) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    this.animation = {
-      ids,
-      transfers,
-      owners,
-      start: null,
-      clock: createTransferClock(),
-      requested: performance.now(),
-    };
-    this.clearPulses();
-    let geometry;
-    this.pulseRings = [...owners].flatMap((id) => {
-      const node = this.model.byId.get(id);
-      if (!node) return [];
-      const volumes = this.visibleVolumes.filter((volume) => volume.id === id);
-      const bodies = volumes.length
-        ? volumes.map((volume) => ({
-            position: volume.center,
-            radius: volume.radius,
-          }))
-        : [
-            {
-              position: this.positions[id],
-              radius: this.glyphScale(node, this.positions[id], 37),
-            },
-          ];
-      return bodies.map((body) => {
-        geometry ||= new T.RingGeometry(0.94, 1, 48);
-        const ring = new T.Mesh(
-          geometry,
-          new T.MeshBasicMaterial({
-            color: node.color,
-            transparent: true,
-            opacity: 0.9,
-            depthWrite: false,
-            depthTest: false,
-            side: T.DoubleSide,
-          }),
-        );
-        ring.rotation.x = -Math.PI / 2;
-        ring.position.copy(vector(body.position));
-        ring.userData.radius = body.radius;
-        ring.renderOrder = 24;
-        this.scene.add(ring);
-        return ring;
-      });
-    });
-    for (const item of this.labelItems || [])
-      if (owners.has(item.id))
-        item.el.animate?.([{ opacity: 0.4 }, { opacity: 1 }, { opacity: 1 }], {
-          duration: transferDuration,
-        });
-    this.schedule();
-  }
-  clearPulses() {
-    const geometries = new Set();
-    for (const ring of this.pulseRings || []) {
-      this.scene.remove(ring);
-      geometries.add(ring.geometry);
-      ring.material.dispose();
-    }
-    for (const geometry of geometries) geometry.dispose();
-    this.pulseRings = [];
+    this.playback.start(ids, transfers, owners);
   }
   stopAnimation() {
-    this.clearPulses();
-    this.animation = null;
-    this.transferPoints = [];
-    if (this.particles) this.particles.visible = false;
-    this.schedule();
+    this.playback.stop();
   }
-  /** Animate retained transfer facts along the same paths as the visible relations. */
   updateParticles(now) {
-    if (
-      this.animation &&
-      this.animation.start === null &&
-      (!this.animation.ids.length ||
-        this.animation.ids.some((id) => this.curves.has(id)) ||
-        now - this.animation.requested > 1800)
-    )
-      this.animation.start = now;
-    if (!this.animation || this.animation.clock.done) {
-      const finished = !!this.animation;
-      this.clearPulses();
-      this.animation = null;
-      this.transferPoints = [];
-      if (this.particles) this.particles.visible = false;
-      if (finished) this.callbacks.onAnimationEnd?.();
-      return;
-    }
-    if (this.animation.start === null) return;
-    const active = this.animation.ids.filter((id) => this.curves.has(id));
-    if (!this.particles || this.particles.instanceMatrix.count < active.length) {
-      if (this.particles) {
-        this.scene.remove(this.particles);
-        this.particles.geometry.dispose();
-        this.particles.material.dispose();
-      }
-      this.particles = new T.InstancedMesh(
-        transferGeometry(),
-        new T.MeshBasicMaterial({ depthWrite: false, depthTest: false }),
-        Math.max(1, active.length),
-      );
-      this.particles.renderOrder = 25;
-      this.scene.add(this.particles);
-    }
-    this.particles.visible = true;
-    this.particles.count = active.length;
-    const matrix = new T.Object3D(),
-      up = new T.Vector3(0, 1, 0),
-      color = new T.Color(),
-      progress = this.animation.clock.advance(now);
-    for (const ring of this.pulseRings || []) {
-      ring.scale.setScalar(ring.userData.radius * (1 + 0.2 * progress));
-      ring.material.opacity = 0.4 + 0.55 * Math.sin(Math.PI * progress);
-    }
-    this.transferPoints = [];
-    for (const [i, id] of active.entries()) {
-      const curve = this.curves.get(id);
-      const pose = transferPose(
-        (position) => curve.getPoint(position),
-        progress,
-        this.animation.transfers.get(id)?.reverse,
-      );
-      this.transferPoints.push({
-        id,
-        ...this.screen(pose.point),
-        color: curve.boTransferColor,
-      });
-      matrix.position.copy(pose.point);
-      matrix.quaternion.setFromUnitVectors(up, vector(pose.direction));
-      matrix.scale.setScalar((2.1 * this.glyphScale(null, pose.point, 29)) / 29);
-      matrix.updateMatrix();
-      this.particles.setMatrixAt(i, matrix.matrix);
-      this.particles.setColorAt(i, color.setHex(curve.boTransferColor ?? crossLayerColor));
-    }
-    this.particles.instanceMatrix.needsUpdate = true;
-    if (this.particles.instanceColor) this.particles.instanceColor.needsUpdate = true;
-    this.particles.computeBoundingSphere();
+    this.playback.update(now);
+  }
+  get animation() {
+    return this.playback.animation;
+  }
+  get particles() {
+    return this.playback.particles;
+  }
+  get transferPoints() {
+    return this.playback.transferPoints;
   }
 
   /** Coalesce input and worker updates into at most one pending animation frame. */
@@ -1555,7 +1384,7 @@ export class SpatialRenderer {
   }
   /** Release workers, controls, buffers and contexts when the viewport is removed. */
   dispose() {
-    this.clearPulses();
+    this.playback.dispose();
     this.disposed = true;
     this.pause();
     this.worker.terminate();
@@ -1564,10 +1393,6 @@ export class SpatialRenderer {
     this.host.removeEventListener("dblclick", this.onDoubleClick);
     this.labels.removeEventListener("wheel", this.onLabelWheel);
     this.clearScene();
-    if (this.particles) {
-      this.particles.geometry.dispose();
-      this.particles.material.dispose();
-    }
     this.renderer.dispose();
     this.renderer.forceContextLoss();
     document.removeEventListener("visibilitychange", this.onVisibility);

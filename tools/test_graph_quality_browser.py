@@ -17,9 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(
-    os.environ.get(
-        "BO_GRAPH_QUALITY_EVIDENCE", ROOT / ".validation/graph-quality-browser"
-    )
+    os.environ.get("BO_GRAPH_QUALITY_EVIDENCE", ROOT / ".validation/graph-quality-browser")
 ).resolve()
 ASSETS = ROOT / "skills/vibelens/assets/stategraph-viewer"
 KEY = "business-observer.layout.v2:graph-quality-browser"
@@ -155,10 +153,9 @@ preferences = {
     "conflicts": [],
 }
 recording = json.loads(
-    (
-        ROOT
-        / "docs/review/recording-timeline/real-project-completion/v2-recording.json"
-    ).read_text(encoding="utf-8")
+    (ROOT / "docs/review/recording-timeline/real-project-completion/v2-recording.json").read_text(
+        encoding="utf-8"
+    )
 )
 view = {**recording["context"], **recording["final"], "events": []}
 view["model"] = {
@@ -202,9 +199,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({"active": None, "recordings": []})
         if route.startswith("/api/"):
             return self.json({"error": "Not provided by isolated UI fixture"}, 404)
-        target = ASSETS / (
-            "index.html" if route in {"/", "/graph"} else unquote(route).lstrip("/")
-        )
+        target = ASSETS / ("index.html" if route in {"/", "/graph"} else unquote(route).lstrip("/"))
         if not target.resolve().is_relative_to(ASSETS) or not target.is_file():
             return self.json({"error": "Unknown asset"}, 404)
         body = target.read_bytes()
@@ -257,9 +252,7 @@ def main():
             or (str(default_chrome) if default_chrome.is_file() else None),
             args=["--enable-unsafe-swiftshader"],
         )
-        page = browser.new_page(
-            viewport={"width": 1600, "height": 1100}, device_scale_factor=1
-        )
+        page = browser.new_page(viewport={"width": 1600, "height": 1100}, device_scale_factor=1)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on(
             "console",
@@ -289,6 +282,11 @@ def main():
             # geometry rather than a 500 ms network-idle interval it never has.
             page.goto(url, wait_until="domcontentloaded")
             ready()
+            # The containment fixture checks a cross-layer path's actual ports.
+            # Opt into persistent cross-layer visibility for these geometry checks.
+            if page.locator("#cross-layer-links").get_attribute("aria-pressed") != "true":
+                page.click("#cross-layer-links")
+                ready()
             before = page.evaluate(
                 "({ ids:graphDebug.graph.boxes.map(b=>b.id), regions:graphDebug.displayGraph.regions, ports:graphDebug.planarPorts, edges:graphDebug.presentation.edges.map(e=>({id:e.id,from:e.from,to:e.to,members:e.members?.map(m=>m.id)})) })"
             )
@@ -303,9 +301,7 @@ def main():
             )
             assert any(port["id"] == route_id for port in before["ports"])
             page.screenshot(path=str(OUT / "01-tight-planar.png"))
-            checks.append(
-                "2D circles fit visible children with distant saved owners unchanged"
-            )
+            checks.append("2D circles fit visible children with distant saved owners unchanged")
             page.click("#layered-toggle")
             ready()
             page.click("#fit")
@@ -373,9 +369,7 @@ def main():
                         or caption["y"] + caption["h"] <= other["y"]
                         or other["y"] + other["h"] <= caption["y"]
                     ), ("Caption overlap", caption, other)
-            label = page.locator(
-                '[data-spatial-region="database"][data-region-layer="data"]'
-            )
+            label = page.locator('[data-spatial-region="database"][data-region-layer="data"]')
             label.hover()
             caption = label.bounding_box()
             hit = page.evaluate(
@@ -446,14 +440,12 @@ def main():
             ready()
             assert not page.evaluate("graphDebug.presentation.glyphs.has('shares')")
             page.click("#filter-toggle")
-            page.locator("#hidden-elements > div").filter(
-                has_text="Shares"
-            ).get_by_role("button", name="Show again").click()
+            page.locator("#hidden-elements > div").filter(has_text="Shares").get_by_role(
+                "button", name="Show again"
+            ).click()
             ready()
             assert page.evaluate("graphDebug.presentation.glyphs.has('shares')")
-            checks.append(
-                "Explicit node exclusion and native restore retain the same identity"
-            )
+            checks.append("Explicit node exclusion and native restore retain the same identity")
             page.wait_for_timeout(600)
             page.goto("about:blank")
             time.sleep(0.2)
@@ -471,14 +463,9 @@ def main():
             route_id = page.evaluate(
                 "graphDebug.presentation.edges.find(e => e.id === 'share-notify' || e.members?.some(m=>m.id==='share-notify')).id"
             )
-            route = next(
-                port for port in after["spatial"]["edgePorts"] if port["id"] == route_id
-            )
+            route = next(port for port in after["spatial"]["edgePorts"] if port["id"] == route_id)
             point = after["positions"]["share"]
-            assert all(
-                abs(route["start"][axis] - point[axis]) < 1e-6
-                for axis in ["x", "y", "z"]
-            )
+            assert all(abs(route["start"][axis] - point[axis]) < 1e-6 for axis in ["x", "y", "z"])
             page.screenshot(path=str(OUT / "05-projections-hidden.png"))
             checks.append(
                 "Saved projection visibility hides projected rings and routes to the same-ID visible glyph"
@@ -494,15 +481,11 @@ def main():
             raise
         finally:
             result.update(checks=checks, errors=errors)
-            (OUT / "results.json").write_text(
-                json.dumps(result, indent=2), encoding="utf-8"
-            )
+            (OUT / "results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
             (OUT / "preferences.json").write_text(
                 json.dumps(preferences, indent=2), encoding="utf-8"
             )
-            (OUT / "requests.json").write_text(
-                json.dumps(requests, indent=2), encoding="utf-8"
-            )
+            (OUT / "requests.json").write_text(json.dumps(requests, indent=2), encoding="utf-8")
             browser.close()
             server.shutdown()
     print(json.dumps(result, indent=2))

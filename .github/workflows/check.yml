@@ -30,6 +30,8 @@ jobs:
         if: ${{ !cancelled() && steps.demo-ready.conclusion == 'success' }}
       - run: node tools/test_case_browser.mjs
         if: ${{ !cancelled() && steps.demo-ready.conclusion == 'success' }}
+      - run: node tools/test_forest_story_browser.mjs
+        if: ${{ !cancelled() && steps.demo-ready.conclusion == 'success' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,6 +42,7 @@ jobs:
             .validation/demo-loading
             .validation/demo-startup
             .validation/file-story/browser
+            .validation/forest-browser
   harness:
     runs-on: ubuntu-latest
     steps:
@@ -57,7 +60,8 @@ jobs:
         env:
           DSH_HOME: ${{ runner.temp }}/vibelens-harness
         run: |
-          dsh plugin --profile trial add "$PWD/.validation/distribution/dsh-vibelens-0.15.0.tgz"
+          version=$(node -p "require('./plugins/deepseek-harness/package.json').version")
+          dsh plugin --profile trial add "$PWD/.validation/distribution/dsh-vibelens-${version}.tgz"
           dsh --profile trial --dump-config > .validation/harness-config.yml
           grep -q 'name: dsh-vibelens' .validation/harness-config.yml
           VIBELENS_PLUGIN="$DSH_HOME/profiles/trial/node_modules/dsh-vibelens" node tools/harness-tests/test.mjs
@@ -178,6 +182,10 @@ jobs:
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
       - run: python tools/test_set_layout_browser.py --out .validation/set-layout-browser
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
+      - run: python tools/test_readability_browser.py --out .validation/readability-browser
+        if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
+      - run: python tools/test_region_readability_browser.py --out .validation/region-readability-browser
+        if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
       - run: python tools/test_graph_quality_browser.py
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
         env:
@@ -254,6 +262,8 @@ jobs:
             .validation/expansion-relations-browser
             .validation/concept-flow-browser
             .validation/set-layout-browser
+            .validation/readability-browser
+            .validation/region-readability-browser
             .validation/edge-colors
             .validation/design-browser
             .validation/design-entry-browser

@@ -1,0 +1,275 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@deepseek-ai/dsh-agent": {
+      "name": "@deepseek-ai/dsh-agent",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-session",
+        "@deepseek-ai/dsh-session-projection",
+        "@deepseek-ai/dsh-system-prompt",
+        "zod"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-agent"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-fs": {
+      "name": "@deepseek-ai/dsh-fs",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-sandbox"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-fs"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "name": "@deepseek-ai/dsh-llm",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "zod"
+      ],
+      "effects": [
+        "@deepseek-ai/dsh-fs",
+        "@deepseek-ai/dsh-sandbox",
+        "@deepseek-ai/dsh-session",
+        "@deepseek-ai/dsh-skill",
+        "@deepseek-ai/dsh-system-prompt",
+        "@deepseek-ai/dsh-tool-skill",
+        "@deepseek-ai/dsh-tools",
+        "@deepseek-ai/dsh-working-directory"
+      ],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-llm"
+      ],
+      "fixAvailable": {
+        "name": "@deepseek-ai/dsh-tool-skill",
+        "version": "0.2.2-rc.5",
+        "isSemVerMajor": false
+      }
+    },
+    "@deepseek-ai/dsh-sandbox": {
+      "name": "@deepseek-ai/dsh-sandbox",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-session"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-sandbox"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-session": {
+      "name": "@deepseek-ai/dsh-session",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-llm"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-session"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-session-projection": {
+      "name": "@deepseek-ai/dsh-session-projection",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-session",
+        "zod"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-session-projection"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-skill": {
+      "name": "@deepseek-ai/dsh-skill",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@deepseek-ai/dsh-llm"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-skill"
+      ],
+      "fixAvailable": {
+        "name": "@deepseek-ai/dsh-skill",
+        "version": "0.2.2-rc.5",
+        "isSemVerMajor": false
+      }
+    },
+    "@deepseek-ai/dsh-system-prompt": {
+      "name": "@deepseek-ai/dsh-system-prompt",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-llm"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-system-prompt"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-tool-skill": {
+      "name": "@deepseek-ai/dsh-tool-skill",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@deepseek-ai/dsh-agent",
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-skill",
+        "@deepseek-ai/dsh-tools",
+        "@deepseek-ai/dsh-working-directory"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-tool-skill"
+      ],
+      "fixAvailable": {
+        "name": "@deepseek-ai/dsh-tool-skill",
+        "version": "0.2.2-rc.5",
+        "isSemVerMajor": false
+      }
+    },
+    "@deepseek-ai/dsh-tools": {
+      "name": "@deepseek-ai/dsh-tools",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-agent",
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-session",
+        "@deepseek-ai/dsh-system-prompt",
+        "@deepseek-ai/dsh-user-approval"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-tools"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-user-approval": {
+      "name": "@deepseek-ai/dsh-user-approval",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-agent",
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-session",
+        "@deepseek-ai/dsh-session-projection",
+        "@deepseek-ai/dsh-system-prompt",
+        "zod"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-user-approval"
+      ],
+      "fixAvailable": true
+    },
+    "@deepseek-ai/dsh-working-directory": {
+      "name": "@deepseek-ai/dsh-working-directory",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@deepseek-ai/dsh-agent",
+        "@deepseek-ai/dsh-fs",
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-session",
+        "@deepseek-ai/dsh-session-projection",
+        "@deepseek-ai/dsh-system-prompt"
+      ],
+      "effects": [],
+      "range": "<=0.2.2-rc.1",
+      "nodes": [
+        "node_modules/@deepseek-ai/dsh-working-directory"
+      ],
+      "fixAvailable": true
+    },
+    "zod": {
+      "name": "zod",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243066,
+          "name": "zod",
+          "dependency": "zod",
+          "title": "Zod can exhaust memory while validating oversized constrained collections",
+          "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<4.6.6"
+        }
+      ],
+      "effects": [
+        "@deepseek-ai/dsh-agent",
+        "@deepseek-ai/dsh-llm",
+        "@deepseek-ai/dsh-session-projection",
+        "@deepseek-ai/dsh-user-approval"
+      ],
+      "range": "<4.6.6",
+      "nodes": [
+        "node_modules/zod"
+      ],
+      "fixAvailable": {
+        "name": "@deepseek-ai/dsh-tool-skill",
+        "version": "0.2.2-rc.5",
+        "isSemVerMajor": false
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 13,
+      "critical": 0,
+      "total": 13
+    },
+    "dependencies": {
+      "prod": 8,
+      "dev": 0,
+      "optional": 0,
+      "peer": 17,
+      "peerOptional": 0,
+      "total": 24
+    }
+  }
+}

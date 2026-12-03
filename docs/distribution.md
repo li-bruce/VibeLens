@@ -28,7 +28,7 @@ Source installation also supports `tools/install_skill.py --defer-dependencies`
 and `--offline`. See [setup and recovery](../skills/vibelens/references/dependency-distribution.md).
 
 `SHA256SUMS` identifies the archives. `manifest.json` records their source files.
-[v0.15.0 release verification](review/release-v0.15.0/README.md) records the
+[v0.16.0 release verification](review/release-v0.16.0/README.md) records the
 published archives. [Catalog updates](review/catalog-v0.15.0/README.md) distinguish
 prepared material, submissions and publicly available versions.
 

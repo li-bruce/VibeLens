@@ -1,0 +1,172 @@
+Failed to find real location of C:\Users\Lvi_P\miniforge3\python.exe
+Failed to find real location of C:\Users\Lvi_P\miniforge3\python.exe
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.898s
+
+OK
+Failed to find real location of C:\Users\Lvi_P\miniforge3\python.exe
+E..E.F.EE.F.F
+======================================================================
+ERROR: test_alias_is_removed_on_success_and_failure_without_copying_data (__main__.AtomicSnapshotTests.test_alias_is_removed_on_success_and_failure_without_copying_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 98, in test_alias_is_removed_on_success_and_failure_without_copying_data
+    self.collect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 51, in collect
+    return catalog.collect(self.store, root=self.root)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\skills\vibelens\scripts\bo_observer\data\catalog.py", line 93, in collect
+    raise CatalogError(
+        f"{engine} metadata collection failed ({type(error).__name__})."
+    ) from None
+bo_observer.data.catalog.CatalogError: sqlalchemy metadata collection failed (PermissionError).
+
+======================================================================
+ERROR: test_file_read_handle_allows_atomic_publication (__main__.AtomicSnapshotTests.test_file_read_handle_allows_atomic_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\skills\vibelens\scripts\bo_observer\data\sqlite_snapshot.py", line 100, in open_published_image
+    raise SnapshotError(
+        "Atomic SQLite snapshots require a writable same-volume temporary directory with hard-link support."
+    ) from None
+bo_observer.data.sqlite_snapshot.SnapshotError: Atomic SQLite snapshots require a writable same-volume temporary directory with hard-link support.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\miniforge3\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Lvi_P\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3931b0e3-84db-4f54-9a1d-426aefe874f3}\\Temp\\vibelens-sqlite-vgbmu663'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 80, in test_file_read_handle_allows_atomic_publication
+    with open_published_image(self.path) as stream:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\skills\vibelens\scripts\bo_observer\data\sqlite_snapshot.py", line 95, in open_published_image
+    with tempfile.TemporaryDirectory(prefix="vibelens-sqlite-") as directory:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\tempfile.py", line 951, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\Lvi_P\miniforge3\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\tempfile.py", line 907, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\tempfile.py", line 283, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\miniforge3\Lib\tempfile.py", line 272, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Lvi_P\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3931b0e3-84db-4f54-9a1d-426aefe874f3}\\Temp\\vibelens-sqlite-vgbmu663'
+
+======================================================================
+ERROR: test_replacement_during_reflection_is_safe_and_next_poll_sees_new_schema (__main__.AtomicSnapshotTests.test_replacement_during_reflection_is_safe_and_next_poll_sees_new_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 64, in test_replacement_during_reflection_is_safe_and_next_poll_sees_new_schema
+    before = self.collect()
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 51, in collect
+    return catalog.collect(self.store, root=self.root)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\skills\vibelens\scripts\bo_observer\data\catalog.py", line 93, in collect
+    raise CatalogError(
+        f"{engine} metadata collection failed ({type(error).__name__})."
+    ) from None
+bo_observer.data.catalog.CatalogError: sqlalchemy metadata collection failed (PermissionError).
+
+======================================================================
+ERROR: test_snapshot_engine_is_memory_only_and_query_only (__main__.AtomicSnapshotTests.test_snapshot_engine_is_memory_only_and_query_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 138, in test_snapshot_engine_is_memory_only_and_query_only
+    self.collect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 51, in collect
+    return catalog.collect(self.store, root=self.root)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\skills\vibelens\scripts\bo_observer\data\catalog.py", line 93, in collect
+    raise CatalogError(
+        f"{engine} metadata collection failed ({type(error).__name__})."
+    ) from None
+bo_observer.data.catalog.CatalogError: sqlalchemy metadata collection failed (PermissionError).
+
+======================================================================
+FAIL: test_link_failure_does_not_open_the_original_file (__main__.AtomicSnapshotTests.test_link_failure_does_not_open_the_original_file)
+----------------------------------------------------------------------
+bo_observer.data.catalog.CatalogError: sqlalchemy metadata collection failed (PermissionError).
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 116, in test_link_failure_does_not_open_the_original_file
+    with self.assertRaisesRegex(catalog.CatalogError, "same-volume"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "same-volume" does not match "sqlalchemy metadata collection failed (PermissionError)."
+
+======================================================================
+FAIL: test_snapshot_size_is_bounded_and_does_not_fall_back_to_live_connection (__main__.AtomicSnapshotTests.test_snapshot_size_is_bounded_and_does_not_fall_back_to_live_connection)
+----------------------------------------------------------------------
+bo_observer.data.catalog.CatalogError: sqlalchemy metadata collection failed (PermissionError).
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 162, in test_snapshot_size_is_bounded_and_does_not_fall_back_to_live_connection
+    with self.assertRaisesRegex(catalog.CatalogError, "size limit"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "size limit" does not match "sqlalchemy metadata collection failed (PermissionError)."
+
+======================================================================
+FAIL: test_wal_and_journal_are_rejected_without_touching_source (__main__.AtomicSnapshotTests.test_wal_and_journal_are_rejected_without_touching_source)
+----------------------------------------------------------------------
+bo_observer.data.catalog.CatalogError: sqlalchemy metadata collection failed (PermissionError).
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tests\test_database_atomic_snapshot.py", line 155, in test_wal_and_journal_are_rejected_without_touching_source
+    with self.assertRaisesRegex(catalog.CatalogError, "standalone"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "standalone" does not match "sqlalchemy metadata collection failed (PermissionError)."
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.757s
+
+FAILED (failures=3, errors=4)
+Traceback (most recent call last):
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tools\verify_databases.py", line 117, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Lvi_P\Documents\Work\CF\平台软著\SoftwareStatusObserverSkill\tools\verify_databases.py", line 34, in main
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        [sys.executable, "-B", "-X", "utf8", f"tests/test_database_{name}.py"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cwd=ROOT,
+        ^^^^^^^^^
+        check=True,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lvi_P\miniforge3\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\Lvi_P\\Documents\\Work\\CF\\平台软著\\SoftwareStatusObserverSkill\\.venv\\Scripts\\python.exe', '-B', '-X', 'utf8', 'tests/test_database_atomic_snapshot.py']' returned non-zero exit status 1.

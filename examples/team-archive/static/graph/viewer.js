@@ -1261,6 +1261,7 @@ function updateSemantic() {
     preferences,
     selected,
     spatial: spatialActive(),
+    transfers: boTransfers,
   });
 }
 function updateSemanticGeometry() {
@@ -2931,8 +2932,7 @@ function boSetTransfers(events) {
       });
     }
   }
-  for (const el of $("semantic-edges").children)
-    el.dataset.payload = boTransfers.get(el.dataset.edgeId)?.label || "";
+  semanticView.updateTransfers(boTransfers);
 }
 function boUpdateReplay() {
   if (!recording || !graph) return;

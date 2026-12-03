@@ -1,0 +1,595 @@
+{
+  "valid": true,
+  "errors": [],
+  "candidate_id": "d73f36e7a532f2a7d1e66b54fbb98c3d4c834f5b169bb1264900794a13609a96",
+  "reports": {
+    "mapping": {
+      "status": "passed",
+      "errors": [],
+      "database": {
+        "configured": true,
+        "valid": true,
+        "errors": [],
+        "changed": false,
+        "source_id": "07faea3cbd187a78152dc96fe62d08f787343cb91ed39d16069d266cb10cc65b",
+        "catalog_id": "adf8e25a513decab9be8f43e689dcb00aaed40b25dce774ceeeb801d26483422",
+        "stores": [
+          {
+            "id": "files",
+            "coverage": "complete",
+            "limitations": [
+              "Coverage is limited to tables in the configured/default schema and dialect-supported constraints; triggers and stored routines are not inspected."
+            ]
+          }
+        ]
+      },
+      "code_structure": {
+        "enabled": false,
+        "valid": true,
+        "status": "not_enabled",
+        "errors": []
+      },
+      "api_observation": {
+        "configured": true,
+        "valid": true,
+        "status": "passed",
+        "issues": [],
+        "errors": [],
+        "coverage": "complete",
+        "strict": false,
+        "observed_routes": [
+          "code:endpoint:43b2043bda8d5c3c89a4d8bc",
+          "code:endpoint:a7b02ce1099441eaedf11342",
+          "code:endpoint:d75a64a39e86cdd7033e90e3",
+          "code:endpoint:81ea93d1601078137dc29352",
+          "code:endpoint:eeac761459e6208e1ec62861",
+          "code:endpoint:179a8ee56fbc7816ec075ec4"
+        ],
+        "unobserved_routes": [],
+        "incomplete_methods": [],
+        "missing_routes": [],
+        "revision": "306fe75e0bb854944f2c8edc80c85a3b327b50463275ad8f0c5ac729e682b62c"
+      },
+      "scope": "Inventoried source, classified symbols, loaded declaration, required probes and actual value witnesses",
+      "producer_health": {
+        "valid": true,
+        "checked_runs": 5,
+        "required": true,
+        "errors": []
+      },
+      "invocation_closure": {
+        "valid": true,
+        "closed_calls": 335,
+        "legacy_events": 0,
+        "errors": []
+      },
+      "layers": {
+        "business": {
+          "declared_nodes": 5,
+          "direct_observations": [
+            "list",
+            "read",
+            "revoke",
+            "share",
+            "upload"
+          ],
+          "required_cases": 10,
+          "boundary_observations": [],
+          "basis": "actual invocation and selected result"
+        },
+        "state": {
+          "declared_nodes": 2,
+          "direct_observations": [],
+          "required_cases": 0,
+          "boundary_observations": [],
+          "basis": "actual transitions, residence and activity evidence"
+        },
+        "rules": {
+          "declared_nodes": 8,
+          "direct_observations": [
+            "policy:active",
+            "policy:actor",
+            "policy:is_owner",
+            "policy:is_recipient",
+            "policy:may_read",
+            "policy:owner",
+            "policy:recipient"
+          ],
+          "required_cases": 7,
+          "boundary_observations": [],
+          "basis": "evaluated/skipped conditions and actual enclosing invocation"
+        },
+        "implementation": {
+          "declared_nodes": 57,
+          "direct_observations": [
+            "db.facts",
+            "db.list",
+            "db.revoke",
+            "db.share",
+            "db.upload",
+            "facts",
+            "http.download",
+            "http.home",
+            "http.received",
+            "http.revoke",
+            "http.share",
+            "http.upload"
+          ],
+          "required_cases": 24,
+          "boundary_observations": [],
+          "basis": "actual calls, responses, selected values and native transaction boundaries; unobserved declarations remain static"
+        },
+        "data": {
+          "declared_nodes": 10,
+          "direct_observations": [],
+          "required_cases": 0,
+          "boundary_observations": [],
+          "basis": "operation-linked structural projection"
+        },
+        "unknown": {
+          "declared_nodes": 0,
+          "direct_observations": [],
+          "required_cases": 0,
+          "boundary_observations": [],
+          "basis": "no inferred evidence"
+        }
+      },
+      "snapshot_admission": {
+        "valid": true,
+        "required": true,
+        "status": "checked",
+        "checks": [
+          {
+            "case": "roundtrip",
+            "position": 0,
+            "evidence_id": "74a967353c74442182fda183c4bad45e:ad4f747bc2714126bb09adb93f551ca8:24",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ac474da9d6774599b92c687fe03c9b29\",\"Bob\"]",
+            "revision": 0
+          },
+          {
+            "case": "roundtrip",
+            "position": 1,
+            "evidence_id": "74a967353c74442182fda183c4bad45e:ad4f747bc2714126bb09adb93f551ca8:44",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ac474da9d6774599b92c687fe03c9b29\",\"Bob\"]",
+            "revision": 1
+          },
+          {
+            "case": "roundtrip",
+            "position": 2,
+            "evidence_id": "74a967353c74442182fda183c4bad45e:ad4f747bc2714126bb09adb93f551ca8:52",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ac474da9d6774599b92c687fe03c9b29\",\"Carol\"]",
+            "revision": 0
+          },
+          {
+            "case": "roundtrip",
+            "position": 3,
+            "evidence_id": "74a967353c74442182fda183c4bad45e:ad4f747bc2714126bb09adb93f551ca8:61",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ac474da9d6774599b92c687fe03c9b29\",\"Carol\"]",
+            "revision": 1
+          },
+          {
+            "case": "roundtrip",
+            "position": 4,
+            "evidence_id": "74a967353c74442182fda183c4bad45e:ad4f747bc2714126bb09adb93f551ca8:103",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ac474da9d6774599b92c687fe03c9b29\",\"Bob\"]",
+            "revision": 2
+          },
+          {
+            "case": "roundtrip",
+            "position": 5,
+            "evidence_id": "74a967353c74442182fda183c4bad45e:ad4f747bc2714126bb09adb93f551ca8:147",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ac474da9d6774599b92c687fe03c9b29\",\"Bob\"]",
+            "revision": 3
+          },
+          {
+            "case": "owner-only",
+            "position": 0,
+            "evidence_id": "aa09a958d6dc4c1f86a4d44f2190829a:1571daf214ab4f87aad9fe8f01f9c1b7:24",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"d752a2d3dbdd4bc1a96bea37b06a79a3\",\"Bob\"]",
+            "revision": 0
+          },
+          {
+            "case": "owner-only",
+            "position": 1,
+            "evidence_id": "aa09a958d6dc4c1f86a4d44f2190829a:1571daf214ab4f87aad9fe8f01f9c1b7:44",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"d752a2d3dbdd4bc1a96bea37b06a79a3\",\"Bob\"]",
+            "revision": 1
+          },
+          {
+            "case": "owner-only",
+            "position": 2,
+            "evidence_id": "aa09a958d6dc4c1f86a4d44f2190829a:1571daf214ab4f87aad9fe8f01f9c1b7:52",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"d752a2d3dbdd4bc1a96bea37b06a79a3\",\"Carol\"]",
+            "revision": 0
+          },
+          {
+            "case": "owner-only",
+            "position": 3,
+            "evidence_id": "aa09a958d6dc4c1f86a4d44f2190829a:1571daf214ab4f87aad9fe8f01f9c1b7:61",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"d752a2d3dbdd4bc1a96bea37b06a79a3\",\"Carol\"]",
+            "revision": 1
+          },
+          {
+            "case": "owner-only",
+            "position": 4,
+            "evidence_id": "aa09a958d6dc4c1f86a4d44f2190829a:1571daf214ab4f87aad9fe8f01f9c1b7:103",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"d752a2d3dbdd4bc1a96bea37b06a79a3\",\"Bob\"]",
+            "revision": 2
+          },
+          {
+            "case": "owner-only",
+            "position": 5,
+            "evidence_id": "aa09a958d6dc4c1f86a4d44f2190829a:1571daf214ab4f87aad9fe8f01f9c1b7:147",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"d752a2d3dbdd4bc1a96bea37b06a79a3\",\"Bob\"]",
+            "revision": 3
+          },
+          {
+            "case": "allowed-download",
+            "position": 0,
+            "evidence_id": "788da7e301734fdaa9d1392056b5dd46:5d6d750b33a247b4a1518deacabea182:24",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"23fa1ede95d541d48e5cb943921a48e5\",\"Bob\"]",
+            "revision": 0
+          },
+          {
+            "case": "allowed-download",
+            "position": 1,
+            "evidence_id": "788da7e301734fdaa9d1392056b5dd46:5d6d750b33a247b4a1518deacabea182:44",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"23fa1ede95d541d48e5cb943921a48e5\",\"Bob\"]",
+            "revision": 1
+          },
+          {
+            "case": "allowed-download",
+            "position": 2,
+            "evidence_id": "788da7e301734fdaa9d1392056b5dd46:5d6d750b33a247b4a1518deacabea182:52",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"23fa1ede95d541d48e5cb943921a48e5\",\"Carol\"]",
+            "revision": 0
+          },
+          {
+            "case": "allowed-download",
+            "position": 3,
+            "evidence_id": "788da7e301734fdaa9d1392056b5dd46:5d6d750b33a247b4a1518deacabea182:61",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"23fa1ede95d541d48e5cb943921a48e5\",\"Carol\"]",
+            "revision": 1
+          },
+          {
+            "case": "allowed-download",
+            "position": 4,
+            "evidence_id": "788da7e301734fdaa9d1392056b5dd46:5d6d750b33a247b4a1518deacabea182:103",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"23fa1ede95d541d48e5cb943921a48e5\",\"Bob\"]",
+            "revision": 2
+          },
+          {
+            "case": "allowed-download",
+            "position": 5,
+            "evidence_id": "788da7e301734fdaa9d1392056b5dd46:5d6d750b33a247b4a1518deacabea182:147",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"23fa1ede95d541d48e5cb943921a48e5\",\"Bob\"]",
+            "revision": 3
+          },
+          {
+            "case": "revoke-denies-old-link",
+            "position": 0,
+            "evidence_id": "3cfafe63b7de4f6fb41c7d1a6feab393:0f76e398ce8c4097990a1f144c99eca9:24",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ce86cb0530fd40e5ab303a1508b2e123\",\"Bob\"]",
+            "revision": 0
+          },
+          {
+            "case": "revoke-denies-old-link",
+            "position": 1,
+            "evidence_id": "3cfafe63b7de4f6fb41c7d1a6feab393:0f76e398ce8c4097990a1f144c99eca9:44",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ce86cb0530fd40e5ab303a1508b2e123\",\"Bob\"]",
+            "revision": 1
+          },
+          {
+            "case": "revoke-denies-old-link",
+            "position": 2,
+            "evidence_id": "3cfafe63b7de4f6fb41c7d1a6feab393:0f76e398ce8c4097990a1f144c99eca9:52",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ce86cb0530fd40e5ab303a1508b2e123\",\"Carol\"]",
+            "revision": 0
+          },
+          {
+            "case": "revoke-denies-old-link",
+            "position": 3,
+            "evidence_id": "3cfafe63b7de4f6fb41c7d1a6feab393:0f76e398ce8c4097990a1f144c99eca9:61",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ce86cb0530fd40e5ab303a1508b2e123\",\"Carol\"]",
+            "revision": 1
+          },
+          {
+            "case": "revoke-denies-old-link",
+            "position": 4,
+            "evidence_id": "3cfafe63b7de4f6fb41c7d1a6feab393:0f76e398ce8c4097990a1f144c99eca9:103",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ce86cb0530fd40e5ab303a1508b2e123\",\"Bob\"]",
+            "revision": 2
+          },
+          {
+            "case": "revoke-denies-old-link",
+            "position": 5,
+            "evidence_id": "3cfafe63b7de4f6fb41c7d1a6feab393:0f76e398ce8c4097990a1f144c99eca9:147",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"ce86cb0530fd40e5ab303a1508b2e123\",\"Bob\"]",
+            "revision": 3
+          },
+          {
+            "case": "other-recipient-retained",
+            "position": 0,
+            "evidence_id": "67ac317a700f460791f4ed6d03ab987d:cf5f12a9debf41df8f58aaa9aa225bdd:24",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"cbdf82361b8b4b2fbf4011d44de488cd\",\"Bob\"]",
+            "revision": 0
+          },
+          {
+            "case": "other-recipient-retained",
+            "position": 1,
+            "evidence_id": "67ac317a700f460791f4ed6d03ab987d:cf5f12a9debf41df8f58aaa9aa225bdd:44",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"cbdf82361b8b4b2fbf4011d44de488cd\",\"Bob\"]",
+            "revision": 1
+          },
+          {
+            "case": "other-recipient-retained",
+            "position": 2,
+            "evidence_id": "67ac317a700f460791f4ed6d03ab987d:cf5f12a9debf41df8f58aaa9aa225bdd:52",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"cbdf82361b8b4b2fbf4011d44de488cd\",\"Carol\"]",
+            "revision": 0
+          },
+          {
+            "case": "other-recipient-retained",
+            "position": 3,
+            "evidence_id": "67ac317a700f460791f4ed6d03ab987d:cf5f12a9debf41df8f58aaa9aa225bdd:61",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"cbdf82361b8b4b2fbf4011d44de488cd\",\"Carol\"]",
+            "revision": 1
+          },
+          {
+            "case": "other-recipient-retained",
+            "position": 4,
+            "evidence_id": "67ac317a700f460791f4ed6d03ab987d:cf5f12a9debf41df8f58aaa9aa225bdd:103",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"cbdf82361b8b4b2fbf4011d44de488cd\",\"Bob\"]",
+            "revision": 2
+          },
+          {
+            "case": "other-recipient-retained",
+            "position": 5,
+            "evidence_id": "67ac317a700f460791f4ed6d03ab987d:cf5f12a9debf41df8f58aaa9aa225bdd:147",
+            "accepted": true,
+            "state_model_id": null,
+            "instance_id": "[\"cbdf82361b8b4b2fbf4011d44de488cd\",\"Bob\"]",
+            "revision": 3
+          }
+        ],
+        "errors": [],
+        "state_errors": [],
+        "scope": "Canonical captured snapshot admission; transport and native value witnesses remain separate"
+      },
+      "policy": {
+        "valid": true,
+        "errors": []
+      },
+      "concept_associations": {
+        "valid": true,
+        "errors": []
+      },
+      "stategraph_export": "checked",
+      "witnesses": 105,
+      "projection_checks": 105,
+      "implementation": {
+        "errors": [],
+        "events_checked": 180,
+        "features": 1
+      }
+    },
+    "state_rules": {
+      "status": "passed",
+      "errors": []
+    },
+    "project_checks": {
+      "status": "passed",
+      "errors": [],
+      "semantic_names": {
+        "configured": false,
+        "valid": true,
+        "status": "not_configured",
+        "missing": [],
+        "stale": []
+      },
+      "scope": "Configured project tests, architecture and viewer checks"
+    },
+    "business": {
+      "status": "passed",
+      "errors": [],
+      "assertions": {
+        "required": 27,
+        "executed": 27
+      },
+      "scope": "Authored business and whitebox expectations; this does not prove all user intent"
+    },
+    "concepts": {
+      "status": "passed",
+      "errors": [],
+      "blocked": [],
+      "semantic_revision": "5c180e9dc2234365538223b96b2787c2bd35aaad45b8b228302b5805cc47aa17",
+      "binding": {
+        "valid": true,
+        "errors": [],
+        "semantic_revision": "5c180e9dc2234365538223b96b2787c2bd35aaad45b8b228302b5805cc47aa17",
+        "bound_state_models": [
+          "grant"
+        ],
+        "scope": [
+          "applicability:list",
+          "applicability:read",
+          "applicability:revoke",
+          "applicability:share",
+          "applicability:upload",
+          "business-contains:sharing:list",
+          "business-contains:sharing:read",
+          "business-contains:sharing:revoke",
+          "business-contains:sharing:share",
+          "business-contains:sharing:upload",
+          "business-network:sharing",
+          "event-trigger:grant:grant-replace",
+          "event-trigger:grant:grant-revoke",
+          "event-trigger:grant:grant-share",
+          "event:grant:revoke",
+          "event:grant:share",
+          "expectation:allowed-download",
+          "expectation:other-recipient-retained",
+          "expectation:owner-only",
+          "expectation:revoke-denies-old-link",
+          "fact:active-grant",
+          "fact:actor-id",
+          "fact:owner-id",
+          "fact:recipient-id",
+          "guard-decision:guard%3Agrant%3Amay_manage",
+          "guard:grant:may_manage",
+          "list",
+          "list-read",
+          "object-fact:active-grant",
+          "object-fact:actor-id",
+          "object-fact:owner-id",
+          "object-fact:recipient-id",
+          "object:actor",
+          "object:grant",
+          "operation-rule:list:read",
+          "operation-rule:read:read",
+          "operation-rule:revoke:manage",
+          "operation-rule:share:manage",
+          "operation-state:list:grant",
+          "operation-state:read:grant",
+          "operation-state:revoke:grant",
+          "operation-state:share:grant",
+          "policy-dependency:is_owner:0",
+          "policy-dependency:is_owner:1",
+          "policy-dependency:is_owner:2",
+          "policy-dependency:is_recipient:0",
+          "policy-dependency:is_recipient:1",
+          "policy-dependency:is_recipient:2",
+          "policy-dependency:may_read:0",
+          "policy-dependency:may_read:1",
+          "policy-operation:manage",
+          "policy-operation:read",
+          "policy-predicate:same_identity",
+          "policy-result:manage",
+          "policy-result:read",
+          "policy:active",
+          "policy:actor",
+          "policy:is_owner",
+          "policy:is_recipient",
+          "policy:may_read",
+          "policy:owner",
+          "policy:recipient",
+          "read",
+          "read-active-grant",
+          "read-actor-id",
+          "read-owner-id",
+          "read-recipient-id",
+          "replace-guard",
+          "revoke",
+          "revoke-guard",
+          "revoke-requests-event",
+          "share",
+          "share-guard",
+          "share-list",
+          "share-requests-event",
+          "share-revoke",
+          "state-contains:grant:active",
+          "state-contains:grant:inactive",
+          "state-event:grant:revoke",
+          "state-event:grant:share",
+          "state-guard:grant:may_manage",
+          "state-model:grant",
+          "state-subject:grant",
+          "state-transition:grant:grant-replace:active",
+          "state-transition:grant:grant-revoke:active",
+          "state-transition:grant:grant-share:inactive",
+          "state:grant:active",
+          "state:grant:inactive",
+          "transition-guard:grant:grant-replace:may_manage",
+          "transition-guard:grant:grant-revoke:may_manage",
+          "transition-guard:grant:grant-share:may_manage",
+          "transition-target:grant:grant-replace",
+          "transition-target:grant:grant-revoke",
+          "transition-target:grant:grant-share",
+          "transition:grant:grant-replace",
+          "transition:grant:grant-revoke",
+          "transition:grant:grant-share",
+          "upload",
+          "upload-share"
+        ],
+        "limits": [
+          "Source/case/runtime evidence must also pass the existing independent gates."
+        ]
+      },
+      "scope": "Recorded semantic confirmation and actual declaration bindings"
+    }
+  },
+  "review_hash": "85d10f7d9dfb04038e5ff9d023539e8875f8a5e023f6732690ec0ac4f7d4f174",
+  "observations_hash": "a2715113f7d13abc9bd5cc7b8cc7cd3b3d8460fe704e238bb1d1c5e304ccb0c1",
+  "tests": [
+    {
+      "argv": [
+        "{python}",
+        "-B",
+        "-X",
+        "utf8",
+        "bo_checks.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "checked_at": "2026-12-03T05:06:11.414407+00:00",
+  "meaning": "Selected structural consistency and explicit observed requirements; not arbitrary semantic equivalence."
+}

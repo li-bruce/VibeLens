@@ -23,7 +23,7 @@ export class SemanticView {
     this.onEdge = onEdge;
   }
 
-  render({ graph, presentation, preferences, selected, spatial }) {
+  render({ graph, presentation, preferences, selected, spatial, transfers }) {
     this.selected = selected;
     const focused = document.activeElement?.dataset.nodeId;
     this.nodes.replaceChildren();
@@ -93,7 +93,14 @@ export class SemanticView {
       this.edges.append(el);
       this.edgeElements.set(edge.id, { el, edge });
     }
+    this.updateTransfers(transfers);
     this.nodeElements.get(focused)?.focus({ preventScroll: true });
+  }
+
+  /** Rebuilding controls for a reveal keeps the current event's edge payloads. */
+  updateTransfers(transfers) {
+    for (const [id, { el }] of this.edgeElements || [])
+      this.data(el, { payload: transfers?.get(id)?.label || "" });
   }
 
   /** Selection feedback is immediate, independent of throttled camera geometry. */

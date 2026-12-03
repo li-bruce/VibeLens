@@ -53,13 +53,13 @@ Switch between **2D and 3D**, expand a region, filter relationships, and keep yo
 ## Install for DeepSeek Harness
 
 ```sh
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/dsh-vibelens-0.15.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/dsh-vibelens-0.16.0.tgz
 ```
 
 Tested host: DeepSeek Harness **0.2.2-rc.1**, Node.js **24.9+**. Python **3.11+** runs the shared observer.
 
 Start with `/vibelens` followed by your project idea. The plugin registers a user-invoked skill with complete resources. [Setup, compatibility and checks](https://github.com/li-bruce/VibeLens/blob/main/docs/deepseek-harness.md).
 
-The **v0.15.0** plugin is about **0.74 MB**. First use downloads verified viewer resources from a CDN, with GitHub as a fallback. Later launches reuse the local cache. Viewer libraries stay in the local debugging tool; your application keeps its native state and probe adapters.
+The **v0.16.0** plugin includes the Skill and its host integration. First use downloads verified viewer resources from a CDN, with GitHub as a fallback. Later launches reuse the local cache. Viewer libraries stay in the local debugging tool; your application keeps its native state and probe adapters.
 
 [MIT](https://github.com/li-bruce/VibeLens/blob/main/LICENSE) · [Third-party licenses](https://github.com/li-bruce/VibeLens/blob/main/THIRD_PARTY_NOTICES.md)

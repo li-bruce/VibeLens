@@ -137,7 +137,13 @@ export function scenePlayer({ artifact, setDesign, locale, post }) {
     // Use the shared layer action before narrowing the custom view. Presets
     // already restore their own filters and must retain their selected layers.
     $("layers-all").click();
-    filterGroup("nodes", story.focus.node_types || focusTypes);
+    // The overview needs only the confirmed business/state neighborhood. Apply
+    // that scope before automatic layout rather than unfold the entire archive
+    // and individually hide its implementation nodes afterward.
+    filterGroup(
+      "nodes",
+      preset === "overview" ? ["business", "state"] : story.focus.node_types || focusTypes,
+    );
     // Keep the diagram flat at this scale. Exact code mappings connect the
     // business operation, observed deletion and its implementing function.
     filterGroup("regions", ["decision"]);

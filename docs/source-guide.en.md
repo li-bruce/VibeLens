@@ -4,10 +4,9 @@
 
 Read this guide when you want to change the Skill, inspect a recorded value, or find the code behind a graph interaction. The maintained implementation lives in [skills/vibelens](../skills/vibelens/). Example projects contain installed copies to test real project integration.
 
-The [behavior-contract plan](development/behavior-contracts/README.md) is tracked
-by its [phase ledger](development/behavior-contracts/progress.json). P0–P6 are
-implemented and regressed on the sequential branch; independent P7 trials are
-in progress. The main ownership boundaries are:
+The [behavior-contract plan](development/behavior-contracts/README.md) and its
+[phase ledger](development/behavior-contracts/progress.json) record implementation
+status, regressions and independent trials. The main ownership boundaries are:
 
 | Responsibility | Source and guide |
 |---|---|
@@ -21,6 +20,22 @@ in progress. The main ownership boundaries are:
 The existing iteration coordinator owns acceptance. Analysis reads selected
 definitions and executes a bounded, optional TLC process; it does not replace
 native state execution, runtime capture or independent business checks.
+
+## Start with the change you need
+
+| Change | Start here | Keep this boundary |
+|---|---|---|
+| Agent guidance or modeling questions | [SKILL.md](../skills/vibelens/SKILL.md), then its required phase references | Preserve explicit activation, model agreement and per-iteration acceptance |
+| A state, rule or its implementation binding | `concepts/`, `behavior/`, `policy/` | Native execution and independent verification remain separate |
+| Missing source nodes or relationships | `source_scope.py`, `code_graph/`, `graph/` | Scan owned project code; distinguish declarations, bindings and observed calls |
+| Missing runtime facts or wrong event ownership | `adapters/`, `observation/`, `data/runtime.py` | Preserve original results, event identities and producer provenance |
+| Layout, labels, routes or playback | `assets/stategraph-viewer/`; see the renderer boundaries below | Share graph semantics and coordinates; keep renderer resources local |
+| Installation or a release | `delivery/`, `tools/build_distribution.py`, release checks below | Synchronize canonical bytes and retain strict frozen acceptance |
+
+The [architecture overview](refactor-multilanguage.md) describes application,
+framework and viewer ownership. Paths without a repository prefix in this guide
+are relative to `skills/vibelens/scripts/bo_observer/`; viewer filenames are
+relative to `skills/vibelens/assets/stategraph-viewer/`.
 
 ## Repository map
 
@@ -324,6 +339,26 @@ preserving edit detection. `tests/test_design_polling.py` covers startup, reload
 concurrent reads, same-size edits and invalid drafts. The [repair receipt](review/behavior-contracts-sequential/p7-trials/repair-23/README.md)
 separates regression results from the remaining native trial acceptance.
 
+`observation/snapshot_reads.py` recognizes an exact read of the current validated
+native version. `GraphSession.snapshot` checks source and evidence ownership first,
+retains a distinct replay frame, and leaves the state engine unchanged. Python
+and JavaScript probes validate application-level acceptance receipts after HTTP
+delivery; recording settlement continues to report actual capture errors.
+
+`observation/snapshot_admission.py` shares identity, ownership and version admission between the live collector and `workflow/snapshot_evidence.py`. Verification checks every submitted intermediate snapshot in order, and requires snapshots for canonical revision-bearing events when observation closure is enabled. Rejected capture and accepted but invalid native states remain separate results.
+
+`web/http_close.py` handles rejected unread HTTP bodies with a bounded staged close. It sends the error first and never parses or admits the discarded bytes. Normal observation admission, authentication and size limits remain in `service.py`.
+
+Event groups have a separate 256 KiB HTTP budget, with at most 64 original events.
+Each event and snapshot still has its 24 KiB limit, checked by the shared protocol
+validator, including events nested in a group. Source checks bracket the complete
+atomic group; snapshot order, flush prefixes and HTTP deadlines are unchanged.
+
+`web/bo_design.py` reuses successful document-only validation for identical input
+bytes. Discussion polling still reads the current file and independently checks
+focus and locale. Changed, missing or invalid inputs never reuse an old approval;
+runtime source, transition and binding checks remain on their original paths.
+
 ### 3. A click changes the view
 
 | Viewer module | Responsibility |
@@ -428,7 +463,7 @@ owns source refresh, revision-bound file access and independent export checks.
 loads this optional projection without changing the authored model or claiming
 runtime execution. Read [the design](development/code-vis.md) for scope and limits.
 
-## Comment and formatting conventions
+## Shared source and rendering boundaries
 
 [graph/source_documentation.py](../skills/vibelens/scripts/bo_observer/graph/source_documentation.py)
 extracts concise source explanations and checks documented mapped functions,
@@ -462,6 +497,35 @@ from canvas-bound dragging in
 [change-panel-position.js](../skills/vibelens/assets/stategraph-viewer/change-panel-position.js).
 The compact preview and expanded list share the same recorded rows. Moving or
 minimizing the panel has no effect on graph geometry or capture.
+
+### Small rendering modules and their owners
+
+| Module | Owns | Leaves to its caller |
+|---|---|---|
+| [planar-edge-paint.js](../skills/vibelens/assets/stategraph-viewer/planar-edge-paint.js) | Drawing a supplied route, stroke and arrow on a graphics surface | Graph lookup, route generation, display pools and DOM interaction |
+| [spatial-visibility.js](../skills/vibelens/assets/stategraph-viewer/spatial-visibility.js) | Pure visible bounds, containment projections and guides | Node identities, source positions and camera changes |
+| [spatial-playback.js](../skills/vibelens/assets/stategraph-viewer/spatial-playback.js) | Transient pulses, instanced transfer arrows, visual clock and GPU cleanup | Application state, selection and camera ownership |
+| `renderer.js`, `spatial-renderer.js` | Renderer resources, picking, interaction and render coordination | Model validation and native execution |
+
+`spatial-playback.js` reads a current model/position/route snapshot through an
+explicit callback. Projection, scale and frame scheduling come from the renderer.
+The 3D renderer retains its public exports and remains lazily loaded by `viewer.js`.
+
+### Database capture modules and their owners
+
+| Module | Responsibility |
+|---|---|
+| [data/runtime.py](../skills/vibelens/scripts/bo_observer/data/runtime.py) | Operation identities, provenance and transaction lifecycle |
+| [data/query_shapes.py](../skills/vibelens/scripts/bo_observer/data/query_shapes.py) | Bounded SQL/Cypher shapes, redaction and explicit access targets; optional parsing loads on demand |
+| [data/driver_listeners.py](../skills/vibelens/scripts/bo_observer/data/driver_listeners.py) | Official SQLAlchemy/PyMongo hooks attached to an explicitly supplied runtime and scope |
+
+Query shaping has no runtime, probe, driver or Web dependency. Driver listeners
+reuse the caller's operation identity; they do not create another capture owner.
+The public `BODataRuntime.attach_sqlalchemy`, `pymongo_listener` and query-shaping
+entry points remain available. [Boundary tests](../tests/test_database_module_boundaries.py)
+cover these dependencies alongside the existing database regressions.
+
+## Comment and formatting conventions
 
 - Describe purpose at public function boundaries; explain ordering, ownership, and failure handling where they are less obvious.
 - Use explicit blocks for validation and state changes. Keep each operation readable on its own line.
@@ -516,24 +580,4 @@ The older delivery example’s [HTTP adapter](../examples/delivery/integrations/
 
 ## Distribution adapters
 
-`observation/snapshot_reads.py` recognizes an exact read of the current validated
-native version. `GraphSession.snapshot` checks source and evidence ownership first,
-retains a distinct replay frame, and leaves the state engine unchanged. Python
-and JavaScript probes validate application-level acceptance receipts after HTTP
-delivery; recording settlement continues to report actual capture errors.
-
 The canonical Skill lives in `skills/vibelens/`. `plugins/deepseek-harness/` registers it with the pinned host and binds explicit invocation to the real conversation. `distributions/skillhub/` contains the local archive bootstrap for that catalog's file limit. `tools/build_distribution.py` packages the same canonical bytes and emits checksums. `tools/harness-tests/` tests the actual host registry and invocation pipeline; `tests/test_distribution.py` verifies archive parity, isolation and tamper rejection.
-
-`observation/snapshot_admission.py` shares identity, ownership and version admission between the live collector and `workflow/snapshot_evidence.py`. Verification checks every submitted intermediate snapshot in order, and requires snapshots for canonical revision-bearing events when observation closure is enabled. Rejected capture and accepted but invalid native states remain separate results.
-
-`web/http_close.py` handles rejected unread HTTP bodies with a bounded staged close. It sends the error first and never parses or admits the discarded bytes. Normal observation admission, authentication and size limits remain in `service.py`.
-
-Event groups have a separate 256 KiB HTTP budget, with at most 64 original events.
-Each event and snapshot still has its 24 KiB limit, checked by the shared protocol
-validator, including events nested in a group. Source checks bracket the complete
-atomic group; snapshot order, flush prefixes and HTTP deadlines are unchanged.
-
-`web/bo_design.py` reuses successful document-only validation for identical input
-bytes. Discussion polling still reads the current file and independently checks
-focus and locale. Changed, missing or invalid inputs never reuse an old approval;
-runtime source, transition and binding checks remain on their original paths.

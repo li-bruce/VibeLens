@@ -60,7 +60,7 @@ Install the complete skill into your project:
 npx skills add li-bruce/VibeLens --skill vibelens
 ```
 
-The **v0.15.0** Skill ZIP is about **0.92 MB**. First use downloads the viewer resources, then reuses them locally. An [offline package](https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/vibelens-offline-v0.15.0.zip) is also available.
+The **v0.16.0** Skill ZIP includes the maintained runtime and viewer source. First use downloads the viewer resources, then reuses them locally. An [offline package](https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/vibelens-offline-v0.16.0.zip) is also available.
 
 Start a project conversation with:
 
@@ -71,10 +71,10 @@ Show the business, state and rule graphs before we implement it.
 
 ### DeepSeek Harness
 
-Install the packaged plugin from the [v0.15.0 release](https://github.com/li-bruce/VibeLens/releases/tag/v0.15.0):
+Install the packaged plugin from the [v0.16.0 release](https://github.com/li-bruce/VibeLens/releases/tag/v0.16.0):
 
 ```bash
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/dsh-vibelens-0.15.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/dsh-vibelens-0.16.0.tgz
 ```
 
 Open that profile and start a conversation with `/vibelens` followed by your project idea. [Harness setup and tested compatibility](docs/deepseek-harness.md).
@@ -87,7 +87,7 @@ Also available through [SkillHub](https://skillhub.cn/skills/indiv-skii/vibelens
 
 The source is open. Reproducible examples and retained checks let you inspect the implementation as well as the interface.
 
-[Architecture & source guide](docs/source-guide.en.md) · [Supported capabilities](docs/capabilities.md) · [Validation records](docs/review/release-v0.15.0/README.md) · [Release notes](docs/releases/v0.15.0.md) · [Distribution](docs/distribution.md)
+[Architecture & source guide](docs/source-guide.en.md) · [Supported capabilities](docs/capabilities.md) · [Validation records](docs/review/release-v0.16.0/README.md) · [Release notes](docs/releases/v0.16.0.md) · [Distribution](docs/distribution.md)
 
 [MIT](LICENSE) · [Third-party licenses](THIRD_PARTY_NOTICES.md)
 

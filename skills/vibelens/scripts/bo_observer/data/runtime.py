@@ -9,140 +9,22 @@ Only configured fields enter the existing BOProbe event stream.
 from contextlib import asynccontextmanager, contextmanager, nullcontext
 from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
-import re
 import time
 import uuid
 
 from ..adapters.python.bo_probe import _bo_internal as _transport_internal
 from ..adapters.python.bo_probe import bo_selected
 from ..observation.observation_scope import bo_internal, bo_is_internal
+from .driver_listeners import attach_sqlalchemy as _attach_sqlalchemy
+from .driver_listeners import pymongo_listener as _pymongo_listener
+
+# Preserve existing runtime imports while query analysis remains independently usable.
+from .query_shapes import bo_query_shape, _bo_sql_access
 
 
 _bo_scope = ContextVar("bo_database_operation", default=None)
 _bo_transaction = ContextVar("bo_database_transaction", default=None)
 _bo_capturing = ContextVar("bo_database_capture", default=False)
-_UNKNOWN_QUERY = "[query shape unavailable]"
-
-
-def bo_query_shape(statement, language="sql", dialect=None):
-    """Return a bounded, literal-free query and proven table references.
-
-    Unsupported SQL is withheld, rather than falling back to raw SQL. Parser
-    diagnostic context is disabled because errors can otherwise contain literals.
-    Cypher uses Pygments only for redaction, not for semantic target inference.
-    """
-    if not isinstance(statement, str) or len(statement) > 32768:
-        return _UNKNOWN_QUERY, [], ["query_not_parsed"]
-    if language == "command":
-        if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", statement):
-            return statement, [], []
-        return _UNKNOWN_QUERY, [], ["query_not_parsed"]
-    try:
-        if language == "cypher":
-            from pygments.lexers import get_lexer_by_name
-            from pygments.token import Comment, Error, Number, String
-
-            tokens = list(get_lexer_by_name("cypher").get_tokens(statement))
-            if any(kind in Error for kind, _ in tokens):
-                return _UNKNOWN_QUERY, [], ["query_not_parsed"]
-            clean = "".join(
-                (" " if kind in Comment else "?" if kind in String or kind in Number else text)
-                for kind, text in tokens
-            )
-            return " ".join(clean.split())[:256], [], ["cypher_targets_not_inferred"]
-        if language != "sql":
-            return _UNKNOWN_QUERY, [], ["query_not_parsed"]
-        import sqlglot
-        from sqlglot import exp
-
-        # Native quoted/encoded values are separate SQLGlot expression classes,
-        # not Literal subclasses. Redact the entire value before rendering it.
-        literal_types = (
-            exp.Literal,
-            exp.RawString,
-            exp.ByteString,
-            exp.UnicodeString,
-            exp.National,
-            exp.HexString,
-            exp.BitString,
-            exp.Boolean,
-            exp.Null,
-        )
-        dialect = {"postgresql": "postgres", "mssql": "tsql", "mariadb": "mysql"}.get(
-            dialect, dialect
-        )
-        trees = sqlglot.parse(statement, read=dialect, error_message_context=0)
-        if not trees or any(tree is None or tree.find(exp.Command) for tree in trees):
-            return _UNKNOWN_QUERY, [], ["query_not_parsed"]
-        targets = set()
-        rendered = []
-        for tree in trees:
-            aliases = {cte.alias_or_name for cte in tree.find_all(exp.CTE)}
-            for table in tree.find_all(exp.Table):
-                if not isinstance(table.this, exp.Identifier):
-                    continue
-                if table.name in aliases and not table.db and not table.catalog:
-                    continue
-                targets.add(
-                    "table:" + ".".join(p for p in (table.catalog, table.db, table.name) if p)
-                )
-            for item in tree.walk():
-                item.comments = None
-            tree = tree.transform(
-                lambda item: (exp.Placeholder() if isinstance(item, literal_types) else item)
-            )
-            rendered.append(tree.sql(dialect=dialect, comments=False))
-        return " ".join("; ".join(rendered).split())[:256], sorted(targets), []
-    except Exception:
-        return _UNKNOWN_QUERY, [], ["query_not_parsed"]
-
-
-def _bo_sql_access(statement, dialect=None):
-    """Identify table reads and DML destinations, without claiming column lineage.
-
-    Reads use explicit table references. INSERT/UPDATE/DELETE destinations are
-    writes; implicit reads within an UPDATE are not separate data-flow claims.
-    Unresolved aliases and other statement families remain unknown.
-    """
-    try:
-        import sqlglot
-        from sqlglot import exp
-
-        dialect = {"postgresql": "postgres", "mssql": "tsql", "mariadb": "mysql"}.get(
-            dialect, dialect
-        )
-        trees = sqlglot.parse(statement, read=dialect, error_message_context=0)
-        access = set()
-        for tree in trees:
-            if not isinstance(tree, (exp.Query, exp.Insert, exp.Update, exp.Delete)):
-                return [], ["target_access_not_inferred"]
-            aliases = {cte.alias_or_name for cte in tree.find_all(exp.CTE)}
-            tables = list(tree.find_all(exp.Table))
-            destinations = set()
-            for command in tree.find_all(exp.Insert, exp.Update, exp.Delete):
-                destination = command.this
-                if isinstance(destination, exp.Schema):
-                    destination = destination.this
-                if not isinstance(destination, exp.Table):
-                    return [], ["target_access_not_inferred"]
-                if any(
-                    table is not destination
-                    and table.alias == destination.name
-                    and table.name != destination.name
-                    for table in tables
-                ):
-                    return [], ["target_access_not_inferred"]
-                destinations.add(id(destination))
-            for table in tables:
-                if not isinstance(table.this, exp.Identifier):
-                    return [], ["target_access_not_inferred"]
-                if table.name in aliases and not table.db and not table.catalog:
-                    continue
-                key = "table:" + ".".join(p for p in (table.catalog, table.db, table.name) if p)
-                access.add((key, "write" if id(table) in destinations else "read"))
-        return [{"target": key, "action": action} for key, action in sorted(access)], []
-    except Exception:
-        return [], ["target_access_not_inferred"]
 
 
 @dataclass
@@ -702,56 +584,7 @@ class BODataRuntime:
         are attributed. Observer connections and metadata/transport scopes are
         excluded. Cursor result streams are never read by these listeners.
         """
-        from sqlalchemy import event
-
-        engine = getattr(engine, "sync_engine", engine)
-        pending = {}
-
-        def before(connection, cursor, statement, parameters, execution_context, many):
-            try:
-                scope = _bo_scope.get()
-                if (
-                    scope is None
-                    or scope.runtime is not self
-                    or not self._allowed(connection, scope.node)
-                ):
-                    return
-                pending[id(execution_context)] = self._begin(
-                    scope, statement, "sql", dialect=connection.dialect.name
-                )
-            except Exception:
-                self.bo_errors += 1
-
-        def after(connection, cursor, statement, parameters, execution_context, many):
-            try:
-                call = pending.pop(id(execution_context), None)
-                self._finish(call, "executed", {"rows": cursor.rowcount})
-            except Exception:
-                self.bo_errors += 1
-
-        def failed(exception_context):
-            try:
-                call = pending.pop(id(exception_context.execution_context), None)
-                self._finish(call, "failed", error=exception_context.original_exception)
-            except Exception:
-                self.bo_errors += 1
-
-        listeners = [
-            ("before_cursor_execute", before),
-            ("after_cursor_execute", after),
-            ("handle_error", failed),
-        ]
-        for name, callback in listeners:
-            event.listen(engine, name, callback)
-
-        def detach():
-            for name, callback in listeners:
-                if event.contains(engine, name, callback):
-                    event.remove(engine, name, callback)
-            pending.clear()
-
-        self.bo_listeners.append(detach)
-        return detach
+        return _attach_sqlalchemy(self, engine, _bo_scope)
 
     def pymongo_listener(self, connection=None):
         """Create an official CommandListener for actual MongoDB network commands.
@@ -760,84 +593,7 @@ class BODataRuntime:
         ``listener.bo_connection = client`` afterwards for exact exclusion. Lazy
         cursors only produce events when the application sends find/getMore.
         """
-        from pymongo.monitoring import CommandListener
-
-        runtime = self
-
-        class BOCommands(CommandListener):
-            def __init__(self):
-                self.bo_connection = connection
-                self.bo_pending = {}
-
-            def started(self, event):
-                try:
-                    scope = _bo_scope.get()
-                    if (
-                        scope is None
-                        or scope.runtime is not runtime
-                        or not runtime._allowed(self.bo_connection, scope.node)
-                    ):
-                        return
-                    collection = event.command.get(event.command_name)
-                    if event.command_name == "getMore":
-                        collection = event.command.get("collection")
-                    targets = ["collection:" + collection] if isinstance(collection, str) else []
-                    self.bo_pending[(event.connection_id, event.request_id)] = runtime._begin(
-                        scope,
-                        event.command_name,
-                        "command",
-                        targets,
-                        target_source="driver" if targets else "unresolved",
-                    )
-                except Exception:
-                    runtime.bo_errors += 1
-
-            def succeeded(self, event):
-                try:
-                    call = self.bo_pending.pop((event.connection_id, event.request_id), None)
-                    # MongoDB may acknowledge a command with ok=1 but include
-                    # writeErrors. The driver raises those after commandSucceeded.
-                    write_errors = event.reply.get("writeErrors")
-                    concern_error = event.reply.get("writeConcernError")
-                    if call and (write_errors or concern_error):
-                        rows = event.reply.get("n")
-                        known = type(rows) is int and rows >= 0
-                        runtime._emit(
-                            call,
-                            "error",
-                            {
-                                "status": (
-                                    "acknowledgement_failed"
-                                    if concern_error
-                                    else ("partial_failure" if known and rows > 0 else "failed")
-                                ),
-                                "error_type": (
-                                    "DatabaseWriteConcernError"
-                                    if concern_error
-                                    else "DatabaseWriteError"
-                                ),
-                                "rows_known": known,
-                                **({"rows": rows} if known else {}),
-                            },
-                        )
-                    else:
-                        runtime._finish(call, "executed", {"rows": event.reply.get("n")})
-                except Exception:
-                    runtime.bo_errors += 1
-
-            def failed(self, event):
-                try:
-                    call = self.bo_pending.pop((event.connection_id, event.request_id), None)
-                    if call:
-                        runtime._emit(
-                            call,
-                            "error",
-                            {"status": "failed", "error_type": "DatabaseCommandError"},
-                        )
-                except Exception:
-                    runtime.bo_errors += 1
-
-        return BOCommands()
+        return _pymongo_listener(self, connection, _bo_scope)
 
     def close(self):
         """Detach listeners owned by this observer without closing application clients."""

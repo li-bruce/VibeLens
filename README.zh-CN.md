@@ -60,7 +60,7 @@ VibeLens 通过对话构建相互关联的**业务网、状态网和规则网**�
 npx skills add li-bruce/VibeLens --skill vibelens
 ```
 
-**v0.15.0** 的 Skill ZIP 约 **0.92 MB**。首次使用时下载查看器资源，后续直接复用；离线环境可使用[完整安装包](https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/vibelens-offline-v0.15.0.zip)。
+**v0.16.0** 的 Skill ZIP 包含维护中的运行模块和查看器源码。首次使用时下载查看器资源，后续直接复用；离线环境可使用[完整安装包](https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/vibelens-offline-v0.16.0.zip)。
 
 在项目对话中输入：
 
@@ -71,10 +71,10 @@ npx skills add li-bruce/VibeLens --skill vibelens
 
 ### DeepSeek Harness
 
-安装 [v0.15.0 中的插件包](https://github.com/li-bruce/VibeLens/releases/tag/v0.15.0)：
+安装 [v0.16.0 中的插件包](https://github.com/li-bruce/VibeLens/releases/tag/v0.16.0)：
 
 ```bash
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/dsh-vibelens-0.15.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/dsh-vibelens-0.16.0.tgz
 ```
 
 打开该 profile，在对话中以 `/vibelens` 开头描述项目。[Harness 安装与已测试兼容范围](docs/deepseek-harness.md)。
@@ -87,7 +87,7 @@ dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/downl
 
 完整源码、可运行示例和保留的检查材料，帮助你了解工具本身的实现与验证情况。
 
-[源码结构](docs/source-guide.zh-CN.md) · [功能支持](docs/capabilities.md) · [验收记录](docs/review/release-v0.15.0/README.md) · [更新说明](docs/releases/v0.15.0.md) · [发布渠道](docs/distribution.md)
+[源码结构](docs/source-guide.zh-CN.md) · [功能支持](docs/capabilities.md) · [验收记录](docs/review/release-v0.16.0/README.md) · [更新说明](docs/releases/v0.16.0.md) · [发布渠道](docs/distribution.md)
 
 [MIT 开源协议](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 

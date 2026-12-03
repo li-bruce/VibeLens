@@ -1,0 +1,520 @@
+﻿2026-12-03T04:22:47.6134038Z Current runner version: '2.338.2'
+2026-12-03T04:22:47.6156781Z ##[group]Runner Image Provisioner
+2026-12-03T04:22:47.6157750Z Hosted Compute Agent
+2026-12-03T04:22:47.6158872Z Version: 20261111.635
+2026-12-03T04:22:47.6159675Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T04:22:47.6160686Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T04:22:47.6161578Z Worker ID: {388654fe-7b6e-4c86-ac83-a226a9973d91}
+2026-12-03T04:22:47.6162462Z Region: eastus2
+2026-12-03T04:22:47.6163293Z Cloud: Azure
+2026-12-03T04:22:47.6163947Z ##[endgroup]
+2026-12-03T04:22:47.6165396Z ##[group]Operating System
+2026-12-03T04:22:47.6166262Z Ubuntu
+2026-12-03T04:22:47.6166849Z 26.04.1
+2026-12-03T04:22:47.6167581Z LTS
+2026-12-03T04:22:47.6168195Z ##[endgroup]
+2026-12-03T04:22:47.6168949Z ##[group]Runner Image
+2026-12-03T04:22:47.6169956Z Image: ubuntu-26.04
+2026-12-03T04:22:47.6170430Z Version: 20261122.9.1
+2026-12-03T04:22:47.6171550Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T04:22:47.6172887Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T04:22:47.6173745Z ##[endgroup]
+2026-12-03T04:22:47.6174677Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T04:22:47.6176542Z Contents: read
+2026-12-03T04:22:47.6177027Z Metadata: read
+2026-12-03T04:22:47.6177540Z ##[endgroup]
+2026-12-03T04:22:47.6179714Z Secret source: Actions
+2026-12-03T04:22:47.6180569Z Cache mode: write
+2026-12-03T04:22:47.6181392Z Prepare workflow directory
+2026-12-03T04:22:47.6464239Z Prepare all required actions
+2026-12-03T04:22:47.6524356Z Getting action download info
+2026-12-03T04:22:47.9066614Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T04:22:48.0191245Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T04:22:48.1061644Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T04:22:48.3073372Z Complete job name: test (ubuntu-latest, 3.13)
+2026-12-03T04:22:48.3827432Z ##[group]Run actions/checkout@v4
+2026-12-03T04:22:48.3828104Z with:
+2026-12-03T04:22:48.3828644Z   repository: li-bruce/VibeLens
+2026-12-03T04:22:48.3831755Z   token: ***
+2026-12-03T04:22:48.3832109Z   ssh-strict: true
+2026-12-03T04:22:48.3832460Z   ssh-user: git
+2026-12-03T04:22:48.3832819Z   persist-credentials: true
+2026-12-03T04:22:48.3833201Z   clean: true
+2026-12-03T04:22:48.3833558Z   sparse-checkout-cone-mode: true
+2026-12-03T04:22:48.3833980Z   fetch-depth: 1
+2026-12-03T04:22:48.3834342Z   fetch-tags: false
+2026-12-03T04:22:48.3834702Z   show-progress: true
+2026-12-03T04:22:48.3835063Z   lfs: false
+2026-12-03T04:22:48.3835393Z   submodules: false
+2026-12-03T04:22:48.3835800Z   set-safe-directory: true
+2026-12-03T04:22:48.3836228Z   allow-unsafe-pr-checkout: false
+2026-12-03T04:22:48.3836804Z ##[endgroup]
+2026-12-03T04:22:48.6035587Z Syncing repository: li-bruce/VibeLens
+2026-12-03T04:22:48.6038612Z ##[group]Getting Git version info
+2026-12-03T04:22:48.6039448Z Working directory is '/home/runner/work/VibeLens/VibeLens'
+2026-12-03T04:22:48.6040404Z [command]/usr/bin/git version
+2026-12-03T04:22:48.6063683Z git version 2.56.1
+2026-12-03T04:22:48.6086358Z ##[endgroup]
+2026-12-03T04:22:48.6106749Z Temporarily overriding HOME='/home/runner/work/_temp/6450ac3c-6e1b-4176-b27d-b29e3d183f30' before making global git config changes
+2026-12-03T04:22:48.6109144Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T04:22:48.6113260Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VibeLens/VibeLens
+2026-12-03T04:22:48.6177645Z Deleting the contents of '/home/runner/work/VibeLens/VibeLens'
+2026-12-03T04:22:48.6182833Z ##[group]Initializing the repository
+2026-12-03T04:22:48.6187716Z [command]/usr/bin/git init /home/runner/work/VibeLens/VibeLens
+2026-12-03T04:22:48.6277422Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T04:22:48.6279618Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T04:22:48.6281478Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T04:22:48.6282635Z hint: call:
+2026-12-03T04:22:48.6283715Z hint:
+2026-12-03T04:22:48.6284611Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T04:22:48.6285783Z hint:
+2026-12-03T04:22:48.6290834Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T04:22:48.6292579Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T04:22:48.6293753Z hint:
+2026-12-03T04:22:48.6294497Z hint: 	git branch -m <name>
+2026-12-03T04:22:48.6295272Z hint:
+2026-12-03T04:22:48.6296267Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T04:22:48.6298114Z Initialized empty Git repository in /home/runner/work/VibeLens/VibeLens/.git/
+2026-12-03T04:22:48.6307174Z [command]/usr/bin/git remote add origin https://github.com/li-bruce/VibeLens
+2026-12-03T04:22:48.6383730Z ##[endgroup]
+2026-12-03T04:22:48.6385082Z ##[group]Disabling automatic garbage collection
+2026-12-03T04:22:48.6386481Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T04:22:48.6431636Z ##[endgroup]
+2026-12-03T04:22:48.6432778Z ##[group]Setting up auth
+2026-12-03T04:22:48.6439691Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:22:48.6502862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:22:48.6989703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:22:48.7023335Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:22:48.7280313Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T04:22:48.7311877Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T04:22:48.7560918Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T04:22:48.7597321Z ##[endgroup]
+2026-12-03T04:22:48.7598556Z ##[group]Fetching the repository
+2026-12-03T04:22:48.7604690Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fcf4b4f923bac99d640e30202ff321ee77a2fb00:refs/remotes/origin/feat/setcola-group-layout
+2026-12-03T04:23:30.8092499Z From https://github.com/li-bruce/VibeLens
+2026-12-03T04:23:30.8093140Z  * [new ref]           fcf4b4f923bac99d640e30202ff321ee77a2fb00 -> origin/feat/setcola-group-layout
+2026-12-03T04:23:30.8098869Z ##[endgroup]
+2026-12-03T04:23:30.8099578Z ##[group]Determining the checkout info
+2026-12-03T04:23:30.8100300Z ##[endgroup]
+2026-12-03T04:23:30.8104905Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T04:23:30.8277613Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T04:23:30.8310658Z ##[group]Checking out the ref
+2026-12-03T04:23:30.8311263Z [command]/usr/bin/git checkout --progress --force -B feat/setcola-group-layout refs/remotes/origin/feat/setcola-group-layout
+2026-12-03T04:23:31.8687351Z Updating files:  12% (3257/25607)
+2026-12-03T04:23:31.8929735Z Updating files:  13% (3329/25607)
+2026-12-03T04:23:31.9379310Z Updating files:  14% (3585/25607)
+2026-12-03T04:23:32.0268701Z Updating files:  15% (3842/25607)
+2026-12-03T04:23:32.0750557Z Updating files:  16% (4098/25607)
+2026-12-03T04:23:32.1175275Z Updating files:  17% (4354/25607)
+2026-12-03T04:23:32.1737075Z Updating files:  18% (4610/25607)
+2026-12-03T04:23:32.2672399Z Updating files:  19% (4866/25607)
+2026-12-03T04:23:32.4217502Z Updating files:  20% (5122/25607)
+2026-12-03T04:23:32.4757474Z Updating files:  21% (5378/25607)
+2026-12-03T04:23:32.5370441Z Updating files:  22% (5634/25607)
+2026-12-03T04:23:32.6313032Z Updating files:  23% (5890/25607)
+2026-12-03T04:23:32.6774814Z Updating files:  24% (6146/25607)
+2026-12-03T04:23:32.7645143Z Updating files:  25% (6402/25607)
+2026-12-03T04:23:32.8650533Z Updating files:  26% (6658/25607)
+2026-12-03T04:23:32.8989998Z Updating files:  26% (6819/25607)
+2026-12-03T04:23:32.9935899Z Updating files:  27% (6914/25607)
+2026-12-03T04:23:33.0975185Z Updating files:  28% (7170/25607)
+2026-12-03T04:23:33.3022337Z Updating files:  29% (7427/25607)
+2026-12-03T04:23:33.4538062Z Updating files:  30% (7683/25607)
+2026-12-03T04:23:33.5008116Z Updating files:  31% (7939/25607)
+2026-12-03T04:23:33.5423401Z Updating files:  32% (8195/25607)
+2026-12-03T04:23:33.5725636Z Updating files:  33% (8451/25607)
+2026-12-03T04:23:33.6175041Z Updating files:  34% (8707/25607)
+2026-12-03T04:23:33.6722533Z Updating files:  35% (8963/25607)
+2026-12-03T04:23:33.7655329Z Updating files:  36% (9219/25607)
+2026-12-03T04:23:33.8283063Z Updating files:  37% (9475/25607)
+2026-12-03T04:23:33.8856468Z Updating files:  38% (9731/25607)
+2026-12-03T04:23:33.8970504Z Updating files:  38% (9921/25607)
+2026-12-03T04:23:33.9557885Z Updating files:  39% (9987/25607)
+2026-12-03T04:23:33.9829433Z Updating files:  40% (10243/25607)
+2026-12-03T04:23:33.9935999Z Updating files:  41% (10499/25607)
+2026-12-03T04:23:34.0114820Z Updating files:  42% (10755/25607)
+2026-12-03T04:23:34.0664333Z Updating files:  43% (11012/25607)
+2026-12-03T04:23:34.1094611Z Updating files:  44% (11268/25607)
+2026-12-03T04:23:34.1464877Z Updating files:  45% (11524/25607)
+2026-12-03T04:23:34.1900699Z Updating files:  46% (11780/25607)
+2026-12-03T04:23:34.3734022Z Updating files:  47% (12036/25607)
+2026-12-03T04:23:34.4889348Z Updating files:  48% (12292/25607)
+2026-12-03T04:23:34.5204039Z Updating files:  49% (12548/25607)
+2026-12-03T04:23:34.5984347Z Updating files:  50% (12804/25607)
+2026-12-03T04:23:34.7024879Z Updating files:  51% (13060/25607)
+2026-12-03T04:23:34.7541737Z Updating files:  52% (13316/25607)
+2026-12-03T04:23:34.8619323Z Updating files:  53% (13572/25607)
+2026-12-03T04:23:34.8959507Z Updating files:  53% (13784/25607)
+2026-12-03T04:23:34.9430847Z Updating files:  54% (13828/25607)
+2026-12-03T04:23:35.0197488Z Updating files:  55% (14084/25607)
+2026-12-03T04:23:35.0706412Z Updating files:  56% (14340/25607)
+2026-12-03T04:23:35.1342777Z Updating files:  57% (14596/25607)
+2026-12-03T04:23:35.1708610Z Updating files:  58% (14853/25607)
+2026-12-03T04:23:35.2273832Z Updating files:  59% (15109/25607)
+2026-12-03T04:23:35.3039876Z Updating files:  60% (15365/25607)
+2026-12-03T04:23:35.3926288Z Updating files:  61% (15621/25607)
+2026-12-03T04:23:35.5368527Z Updating files:  62% (15877/25607)
+2026-12-03T04:23:35.5790175Z Updating files:  63% (16133/25607)
+2026-12-03T04:23:35.6337703Z Updating files:  64% (16389/25607)
+2026-12-03T04:23:35.7009635Z Updating files:  65% (16645/25607)
+2026-12-03T04:23:35.7669809Z Updating files:  66% (16901/25607)
+2026-12-03T04:23:35.8105513Z Updating files:  67% (17157/25607)
+2026-12-03T04:23:35.8594723Z Updating files:  68% (17413/25607)
+2026-12-03T04:23:35.8743567Z Updating files:  68% (17608/25607)
+2026-12-03T04:23:35.9087405Z Updating files:  69% (17669/25607)
+2026-12-03T04:23:35.9989797Z Updating files:  70% (17925/25607)
+2026-12-03T04:23:36.1091909Z Updating files:  71% (18181/25607)
+2026-12-03T04:23:36.2179940Z Updating files:  72% (18438/25607)
+2026-12-03T04:23:36.3527218Z Updating files:  73% (18694/25607)
+2026-12-03T04:23:36.4739208Z Updating files:  74% (18950/25607)
+2026-12-03T04:23:36.5684712Z Updating files:  75% (19206/25607)
+2026-12-03T04:23:36.6676748Z Updating files:  76% (19462/25607)
+2026-12-03T04:23:36.8652731Z Updating files:  77% (19718/25607)
+2026-12-03T04:23:36.8674348Z Updating files:  77% (19961/25607)
+2026-12-03T04:23:37.0759041Z Updating files:  78% (19974/25607)
+2026-12-03T04:23:37.2973402Z Updating files:  79% (20230/25607)
+2026-12-03T04:23:37.5081875Z Updating files:  80% (20486/25607)
+2026-12-03T04:23:37.7358686Z Updating files:  81% (20742/25607)
+2026-12-03T04:23:37.7903015Z Updating files:  82% (20998/25607)
+2026-12-03T04:23:37.8029658Z Updating files:  83% (21254/25607)
+2026-12-03T04:23:37.8259113Z Updating files:  84% (21510/25607)
+2026-12-03T04:23:37.8602044Z Updating files:  85% (21766/25607)
+2026-12-03T04:23:38.5566164Z Updating files:  85% (21777/25607)
+2026-12-03T04:23:38.8677087Z Updating files:  86% (22023/25607)
+2026-12-03T04:23:39.3322437Z Updating files:  86% (22119/25607)
+2026-12-03T04:23:39.8657777Z Updating files:  87% (22279/25607)
+2026-12-03T04:23:40.0474461Z Updating files:  87% (22480/25607)
+2026-12-03T04:23:40.7371417Z Updating files:  88% (22535/25607)
+2026-12-03T04:23:40.8616244Z Updating files:  89% (22791/25607)
+2026-12-03T04:23:41.4359376Z Updating files:  89% (22832/25607)
+2026-12-03T04:23:41.8763347Z Updating files:  90% (23047/25607)
+2026-12-03T04:23:42.1295836Z Updating files:  90% (23198/25607)
+2026-12-03T04:23:42.8369755Z Updating files:  91% (23303/25607)
+2026-12-03T04:23:42.8786349Z Updating files:  92% (23559/25607)
+2026-12-03T04:23:43.6136581Z Updating files:  92% (23573/25607)
+2026-12-03T04:23:43.8753824Z Updating files:  93% (23815/25607)
+2026-12-03T04:23:44.0675847Z Updating files:  93% (23899/25607)
+2026-12-03T04:23:44.0902902Z Updating files:  94% (24071/25607)
+2026-12-03T04:23:44.1669513Z Updating files:  95% (24327/25607)
+2026-12-03T04:23:44.1809810Z Updating files:  96% (24583/25607)
+2026-12-03T04:23:44.1957310Z Updating files:  97% (24839/25607)
+2026-12-03T04:23:44.2109964Z Updating files:  98% (25095/25607)
+2026-12-03T04:23:44.2264121Z Updating files:  99% (25351/25607)
+2026-12-03T04:23:44.2264539Z Updating files: 100% (25607/25607)
+2026-12-03T04:23:44.2264882Z Updating files: 100% (25607/25607), done.
+2026-12-03T04:23:44.3050376Z Switched to a new branch 'feat/setcola-group-layout'
+2026-12-03T04:23:44.3131513Z branch 'feat/setcola-group-layout' set up to track 'origin/feat/setcola-group-layout'.
+2026-12-03T04:23:44.3366324Z ##[endgroup]
+2026-12-03T04:23:44.3413330Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T04:23:44.3438395Z fcf4b4f923bac99d640e30202ff321ee77a2fb00
+2026-12-03T04:23:44.5032022Z ##[group]Run actions/setup-python@v5
+2026-12-03T04:23:44.5032272Z with:
+2026-12-03T04:23:44.5032449Z   python-version: 3.13
+2026-12-03T04:23:44.5032639Z   check-latest: false
+2026-12-03T04:23:44.5034519Z   token: ***
+2026-12-03T04:23:44.5034696Z   update-environment: true
+2026-12-03T04:23:44.5034897Z   allow-prereleases: false
+2026-12-03T04:23:44.5035082Z   freethreaded: false
+2026-12-03T04:23:44.5035262Z ##[endgroup]
+2026-12-03T04:23:44.7188689Z ##[group]Installed versions
+2026-12-03T04:23:44.7269447Z (node:2214) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T04:23:44.7270142Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T04:23:44.7270675Z Successfully set up CPython (3.13.18)
+2026-12-03T04:23:44.7285178Z ##[endgroup]
+2026-12-03T04:23:44.7586828Z ##[group]Run actions/setup-node@v4
+2026-12-03T04:23:44.7587170Z with:
+2026-12-03T04:23:44.7587396Z   node-version: 22
+2026-12-03T04:23:44.7587636Z   always-auth: false
+2026-12-03T04:23:44.7587865Z   check-latest: false
+2026-12-03T04:23:44.7591851Z   token: ***
+2026-12-03T04:23:44.7592100Z env:
+2026-12-03T04:23:44.7592424Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:44.7592994Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:23:44.7593545Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:44.7594018Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:44.7594493Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:44.7594984Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:23:44.7595394Z ##[endgroup]
+2026-12-03T04:23:44.8911108Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-03T04:23:44.8914247Z (node:2222) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T04:23:44.8915114Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T04:23:44.8916699Z ##[group]Environment details
+2026-12-03T04:23:45.3065823Z node: v22.23.5
+2026-12-03T04:23:45.3066164Z npm: 10.9.9
+2026-12-03T04:23:45.3069004Z yarn: 1.22.22
+2026-12-03T04:23:45.3070501Z ##[endgroup]
+2026-12-03T04:23:45.3569618Z ##[group]Run python -m pip install -r examples/delivery/requirements.txt
+2026-12-03T04:23:45.3570104Z [36;1mpython -m pip install -r examples/delivery/requirements.txt[0m
+2026-12-03T04:23:45.3823279Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:23:45.3823537Z env:
+2026-12-03T04:23:45.3823775Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:45.3824134Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:23:45.3824475Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:45.3824804Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:45.3825112Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:45.3825408Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:23:45.3825666Z ##[endgroup]
+2026-12-03T04:23:48.8481635Z Collecting transitions==0.9.3 (from -r examples/delivery/requirements.txt (line 1))
+2026-12-03T04:23:49.0349000Z   Downloading transitions-0.9.3-py2.py3-none-any.whl.metadata (97 kB)
+2026-12-03T04:23:49.4023682Z Collecting six==1.17.0 (from -r examples/delivery/requirements.txt (line 2))
+2026-12-03T04:23:49.4623110Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-12-03T04:23:49.5803517Z Downloading transitions-0.9.3-py2.py3-none-any.whl (112 kB)
+2026-12-03T04:23:49.7823112Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-12-03T04:23:50.0363710Z Installing collected packages: six, transitions
+2026-12-03T04:23:50.2434150Z 
+2026-12-03T04:23:50.2445626Z Successfully installed six-1.17.0 transitions-0.9.3
+2026-12-03T04:23:50.2956426Z ##[group]Run python -m pip install -r examples/file-sharing/requirements.txt
+2026-12-03T04:23:50.2956899Z [36;1mpython -m pip install -r examples/file-sharing/requirements.txt[0m
+2026-12-03T04:23:50.2988767Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:23:50.2988981Z env:
+2026-12-03T04:23:50.2989204Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:50.2989554Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:23:50.2989902Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:50.2990214Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:50.2990530Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:50.2990830Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:23:50.2991080Z ##[endgroup]
+2026-12-03T04:23:50.8409127Z Collecting Flask==3.1.2 (from -r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:50.9241971Z   Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+2026-12-03T04:23:51.4413804Z Collecting SQLAlchemy==2.0.44 (from -r examples/file-sharing/requirements.txt (line 2))
+2026-12-03T04:23:51.4679688Z   Downloading sqlalchemy-2.0.44-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.5 kB)
+2026-12-03T04:23:51.5119785Z Collecting blinker>=1.9.0 (from Flask==3.1.2->-r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:51.5360601Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-03T04:23:51.5689645Z Collecting click>=8.1.3 (from Flask==3.1.2->-r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:51.5937833Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-03T04:23:51.6193134Z Collecting itsdangerous>=2.2.0 (from Flask==3.1.2->-r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:51.6433390Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-03T04:23:51.6683688Z Collecting jinja2>=3.1.2 (from Flask==3.1.2->-r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:51.6923135Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-03T04:23:51.7479592Z Collecting markupsafe>=2.1.1 (from Flask==3.1.2->-r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:51.7733130Z   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-03T04:23:51.8008584Z Collecting werkzeug>=3.1.0 (from Flask==3.1.2->-r examples/file-sharing/requirements.txt (line 1))
+2026-12-03T04:23:51.8257538Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-03T04:23:51.9522707Z Collecting greenlet>=1 (from SQLAlchemy==2.0.44->-r examples/file-sharing/requirements.txt (line 2))
+2026-12-03T04:23:51.9773379Z   Downloading greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-03T04:23:52.0036108Z Collecting typing-extensions>=4.6.0 (from SQLAlchemy==2.0.44->-r examples/file-sharing/requirements.txt (line 2))
+2026-12-03T04:23:52.0275553Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T04:23:52.0587196Z Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+2026-12-03T04:23:52.1360020Z Downloading sqlalchemy-2.0.44-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+2026-12-03T04:23:52.2546324Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 33.5 MB/s  0:00:00
+2026-12-03T04:23:52.2784597Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-03T04:23:52.3041075Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-03T04:23:52.3313839Z Downloading greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+2026-12-03T04:23:52.3365033Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 623.8/623.8 kB 133.1 MB/s  0:00:00
+2026-12-03T04:23:52.3608984Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-03T04:23:52.4520342Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-03T04:23:52.4776250Z Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-03T04:23:52.5035726Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T04:23:52.5294757Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-03T04:23:52.5992115Z Installing collected packages: typing-extensions, markupsafe, itsdangerous, greenlet, click, blinker, werkzeug, SQLAlchemy, jinja2, Flask
+2026-12-03T04:23:53.9777248Z 
+2026-12-03T04:23:53.9792483Z Successfully installed Flask-3.1.2 SQLAlchemy-2.0.44 blinker-1.9.0 click-8.5.1 greenlet-3.5.6 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 typing-extensions-4.16.0 werkzeug-3.1.9
+2026-12-03T04:23:54.0469978Z ##[group]Run python -m pip install -r skills/vibelens/requirements.txt -r skills/vibelens/requirements-database.txt -r skills/vibelens/requirements-telemetry-test.txt
+2026-12-03T04:23:54.0470912Z [36;1mpython -m pip install -r skills/vibelens/requirements.txt -r skills/vibelens/requirements-database.txt -r skills/vibelens/requirements-telemetry-test.txt[0m
+2026-12-03T04:23:54.0501339Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:23:54.0501550Z env:
+2026-12-03T04:23:54.0501774Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:54.0502121Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:23:54.0502452Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:54.0502764Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:54.0503062Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:23:54.0503422Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:23:54.0503675Z ##[endgroup]
+2026-12-03T04:23:54.3624747Z Collecting jsonschema==4.25.1 (from -r skills/vibelens/requirements.txt (line 2))
+2026-12-03T04:23:54.4184867Z   Downloading jsonschema-4.25.1-py3-none-any.whl.metadata (7.6 kB)
+2026-12-03T04:23:54.5345778Z Collecting jsonschema-rs==0.60.1 (from -r skills/vibelens/requirements.txt (line 4))
+2026-12-03T04:23:54.5520148Z   Downloading jsonschema_rs-0.60.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (32 kB)
+2026-12-03T04:23:54.7637859Z Collecting SQLAlchemy==2.0.55 (from -r skills/vibelens/requirements-database.txt (line 2))
+2026-12-03T04:23:54.7808984Z   Downloading sqlalchemy-2.0.55-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+2026-12-03T04:23:54.9956882Z Collecting pymongo==4.19.0 (from -r skills/vibelens/requirements-database.txt (line 3))
+2026-12-03T04:23:55.0116208Z   Downloading pymongo-4.19.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+2026-12-03T04:23:55.0296708Z Collecting neo4j==6.4.1 (from -r skills/vibelens/requirements-database.txt (line 4))
+2026-12-03T04:23:55.0444775Z   Downloading neo4j-6.4.1-py3-none-any.whl.metadata (5.5 kB)
+2026-12-03T04:23:55.0650957Z Collecting redis==7.4.1 (from -r skills/vibelens/requirements-database.txt (line 5))
+2026-12-03T04:23:55.0799662Z   Downloading redis-7.4.1-py3-none-any.whl.metadata (12 kB)
+2026-12-03T04:23:55.1345521Z Collecting sqlglot==28.10.1 (from -r skills/vibelens/requirements-database.txt (line 6))
+2026-12-03T04:23:55.1498872Z   Downloading sqlglot-28.10.1-py3-none-any.whl.metadata (22 kB)
+2026-12-03T04:23:55.1696765Z Collecting pg8000==1.31.5 (from -r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T04:23:55.1847249Z   Downloading pg8000-1.31.5-py3-none-any.whl.metadata (88 kB)
+2026-12-03T04:23:55.2178105Z Collecting Pygments==2.21.0 (from -r skills/vibelens/requirements-database.txt (line 8))
+2026-12-03T04:23:55.2326285Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T04:23:55.2500365Z Collecting opentelemetry-api==1.45.2 (from -r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 2))
+2026-12-03T04:23:55.2649014Z   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+2026-12-03T04:23:55.2818166Z Collecting opentelemetry-sdk==1.45.2 (from -r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 3))
+2026-12-03T04:23:55.2967706Z   Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-03T04:23:55.3136549Z Collecting opentelemetry-instrumentation==0.66b2 (from -r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 4))
+2026-12-03T04:23:55.3284154Z   Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl.metadata (7.2 kB)
+2026-12-03T04:23:55.3451232Z Collecting opentelemetry-instrumentation-flask==0.66b2 (from -r skills/vibelens/requirements-telemetry-test.txt (line 3))
+2026-12-03T04:23:55.3608784Z   Downloading opentelemetry_instrumentation_flask-0.66b2-py3-none-any.whl.metadata (2.2 kB)
+2026-12-03T04:23:55.3942334Z Collecting opentelemetry-instrumentation-urllib==0.66b2 (from -r skills/vibelens/requirements-telemetry-test.txt (line 4))
+2026-12-03T04:23:55.4092811Z   Downloading opentelemetry_instrumentation_urllib-0.66b2-py3-none-any.whl.metadata (3.4 kB)
+2026-12-03T04:23:55.4239116Z Collecting attrs>=22.2.0 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T04:23:55.4390649Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-03T04:23:55.4599430Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T04:23:55.4750204Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-12-03T04:23:55.4930109Z Collecting referencing>=0.28.4 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T04:23:55.5078128Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-12-03T04:23:55.6891886Z Collecting rpds-py>=0.7.1 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T04:23:55.7043294Z   Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-12-03T04:23:55.7086869Z Requirement already satisfied: greenlet>=1 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from SQLAlchemy==2.0.55->-r skills/vibelens/requirements-database.txt (line 2)) (3.5.6)
+2026-12-03T04:23:55.7090730Z Requirement already satisfied: typing-extensions>=4.6.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from SQLAlchemy==2.0.55->-r skills/vibelens/requirements-database.txt (line 2)) (4.16.0)
+2026-12-03T04:23:55.7206720Z Collecting dnspython<3.0.0,>=2.7.0 (from pymongo==4.19.0->-r skills/vibelens/requirements-database.txt (line 3))
+2026-12-03T04:23:55.7354211Z   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+2026-12-03T04:23:55.7832720Z Collecting pytz (from neo4j==6.4.1->-r skills/vibelens/requirements-database.txt (line 4))
+2026-12-03T04:23:55.7983696Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-03T04:23:55.8142201Z Collecting python-dateutil>=2.8.2 (from pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T04:23:55.8292080Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-03T04:23:55.8434368Z Collecting scramp>=1.4.5 (from pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T04:23:55.8586214Z   Downloading scramp-1.5.0-py3-none-any.whl.metadata (34 kB)
+2026-12-03T04:23:55.8866160Z Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-sdk==1.45.2->-r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 3))
+2026-12-03T04:23:55.9014834Z   Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+2026-12-03T04:23:55.9179072Z Collecting packaging>=18.0 (from opentelemetry-instrumentation==0.66b2->-r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 4))
+2026-12-03T04:23:55.9335659Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-03T04:23:56.2186663Z Collecting wrapt<3.0.0,>=1.0.0 (from opentelemetry-instrumentation==0.66b2->-r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 4))
+2026-12-03T04:23:56.2339648Z   Downloading wrapt-2.5.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+2026-12-03T04:23:56.2529554Z Collecting opentelemetry-instrumentation-wsgi==0.66b2 (from opentelemetry-instrumentation-flask==0.66b2->-r skills/vibelens/requirements-telemetry-test.txt (line 3))
+2026-12-03T04:23:56.2683332Z   Downloading opentelemetry_instrumentation_wsgi-0.66b2-py3-none-any.whl.metadata (2.1 kB)
+2026-12-03T04:23:56.2856118Z Collecting opentelemetry-util-http==0.66b2 (from opentelemetry-instrumentation-flask==0.66b2->-r skills/vibelens/requirements-telemetry-test.txt (line 3))
+2026-12-03T04:23:56.3009678Z   Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl.metadata (2.6 kB)
+2026-12-03T04:23:56.9154443Z Collecting tzdata (from python-dateutil>=2.8.2->pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T04:23:56.9304832Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-03T04:23:57.2775834Z Collecting asn1crypto>=1.5.1 (from scramp>=1.4.5->pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T04:23:57.2925445Z   Downloading asn1crypto-1.5.1-py2.py3-none-any.whl.metadata (13 kB)
+2026-12-03T04:23:57.5536636Z Downloading jsonschema-4.25.1-py3-none-any.whl (90 kB)
+2026-12-03T04:23:57.7951150Z Downloading jsonschema_rs-0.60.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.2 MB)
+2026-12-03T04:23:58.1566614Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 17.1 MB/s  0:00:00
+2026-12-03T04:23:58.1721866Z Downloading sqlalchemy-2.0.55-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+2026-12-03T04:23:58.5244759Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 9.0 MB/s  0:00:00
+2026-12-03T04:23:58.5403504Z Downloading pymongo-4.19.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.1 MB)
+2026-12-03T04:23:58.9005708Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 2.2 MB/s  0:00:00
+2026-12-03T04:23:58.9159434Z Downloading neo4j-6.4.1-py3-none-any.whl (390 kB)
+2026-12-03T04:23:59.2831462Z Downloading redis-7.4.1-py3-none-any.whl (410 kB)
+2026-12-03T04:23:59.6624664Z Downloading sqlglot-28.10.1-py3-none-any.whl (597 kB)
+2026-12-03T04:23:59.9821981Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 597.1/597.1 kB 1.1 MB/s  0:00:00
+2026-12-03T04:23:59.9973637Z Downloading pg8000-1.31.5-py3-none-any.whl (57 kB)
+2026-12-03T04:24:00.2055533Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-03T04:24:00.5469081Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 2.9 MB/s  0:00:00
+2026-12-03T04:24:00.5622472Z Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+2026-12-03T04:24:00.7821594Z Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+2026-12-03T04:24:01.1241930Z Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl (36 kB)
+2026-12-03T04:24:01.2523977Z Downloading opentelemetry_instrumentation_flask-0.66b2-py3-none-any.whl (14 kB)
+2026-12-03T04:24:01.2689783Z Downloading opentelemetry_instrumentation_urllib-0.66b2-py3-none-any.whl (13 kB)
+2026-12-03T04:24:01.2857824Z Downloading opentelemetry_instrumentation_wsgi-0.66b2-py3-none-any.whl (13 kB)
+2026-12-03T04:24:01.3024947Z Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+2026-12-03T04:24:01.3204155Z Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl (8.4 kB)
+2026-12-03T04:24:01.3377173Z Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+2026-12-03T04:24:01.3598608Z Downloading wrapt-2.5.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (248 kB)
+2026-12-03T04:24:01.3770647Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-03T04:24:01.3939101Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-12-03T04:24:01.4109619Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-03T04:24:01.4293712Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-03T04:24:01.4468558Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-12-03T04:24:01.4639454Z Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (370 kB)
+2026-12-03T04:24:01.4818889Z Downloading scramp-1.5.0-py3-none-any.whl (20 kB)
+2026-12-03T04:24:01.4989880Z Downloading asn1crypto-1.5.1-py2.py3-none-any.whl (105 kB)
+2026-12-03T04:24:01.5161486Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-03T04:24:01.5360628Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-03T04:24:01.6714106Z Installing collected packages: pytz, asn1crypto, wrapt, tzdata, sqlglot, SQLAlchemy, scramp, rpds-py, redis, Pygments, packaging, opentelemetry-util-http, opentelemetry-api, neo4j, jsonschema-rs, dnspython, attrs, referencing, python-dateutil, pymongo, opentelemetry-semantic-conventions, pg8000, opentelemetry-sdk, opentelemetry-instrumentation, jsonschema-specifications, opentelemetry-instrumentation-wsgi, opentelemetry-instrumentation-urllib, jsonschema, opentelemetry-instrumentation-flask
+2026-12-03T04:24:02.3360775Z   Attempting uninstall: SQLAlchemy
+2026-12-03T04:24:02.3386690Z     Found existing installation: SQLAlchemy 2.0.44
+2026-12-03T04:24:02.3525782Z     Uninstalling SQLAlchemy-2.0.44:
+2026-12-03T04:24:02.3549989Z       Successfully uninstalled SQLAlchemy-2.0.44
+2026-12-03T04:24:05.6298909Z 
+2026-12-03T04:24:05.6331337Z Successfully installed Pygments-2.21.0 SQLAlchemy-2.0.55 asn1crypto-1.5.1 attrs-26.1.0 dnspython-2.9.2 jsonschema-4.25.1 jsonschema-rs-0.60.1 jsonschema-specifications-2025.9.1 neo4j-6.4.1 opentelemetry-api-1.45.2 opentelemetry-instrumentation-0.66b2 opentelemetry-instrumentation-flask-0.66b2 opentelemetry-instrumentation-urllib-0.66b2 opentelemetry-instrumentation-wsgi-0.66b2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 opentelemetry-util-http-0.66b2 packaging-26.4 pg8000-1.31.5 pymongo-4.19.0 python-dateutil-4.0.0 pytz-2026.6 redis-7.4.1 referencing-0.37.0 rpds-py-2026.9.1 scramp-1.5.0 sqlglot-28.10.1 tzdata-2026.6 wrapt-2.5.2
+2026-12-03T04:24:05.7876589Z ##[group]Run python tools/setup_adapters.py
+2026-12-03T04:24:05.7876891Z [36;1mpython tools/setup_adapters.py[0m
+2026-12-03T04:24:05.7907564Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:24:05.7907777Z env:
+2026-12-03T04:24:05.7907998Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:05.7908436Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:24:05.7908788Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:05.7909092Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:05.7909381Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:05.7909695Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:24:05.7909953Z ##[endgroup]
+2026-12-03T04:24:07.1491338Z 
+2026-12-03T04:24:07.1491793Z added 24 packages in 1s
+2026-12-03T04:24:07.1837736Z Installed locked source adapter: /home/runner/work/VibeLens/VibeLens/skills/vibelens/scripts/bo_observer/adapters/javascript
+2026-12-03T04:24:07.1838661Z Repository demos and checks share this parser; no application dependency was changed.
+2026-12-03T04:24:07.1918569Z ##[group]Run python tools/setup_viewer.py
+2026-12-03T04:24:07.1918874Z [36;1mpython tools/setup_viewer.py[0m
+2026-12-03T04:24:07.1948075Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:24:07.1948390Z env:
+2026-12-03T04:24:07.1948668Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.1949054Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:24:07.1949394Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.1949692Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.1950000Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.1950301Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:24:07.1950560Z ##[endgroup]
+2026-12-03T04:24:07.6812675Z Pinned viewer assets are ready.
+2026-12-03T04:24:07.6973095Z ##[group]Run npm ci --prefix examples/multilanguage
+2026-12-03T04:24:07.6973443Z [36;1mnpm ci --prefix examples/multilanguage[0m
+2026-12-03T04:24:07.7002914Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:24:07.7003121Z env:
+2026-12-03T04:24:07.7003346Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.7003691Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:24:07.7004026Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.7004339Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.7004633Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:07.7004951Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:24:07.7005210Z ##[endgroup]
+2026-12-03T04:24:08.3786209Z npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+2026-12-03T04:24:09.4577468Z 
+2026-12-03T04:24:09.4578350Z added 119 packages, and audited 120 packages in 2s
+2026-12-03T04:24:09.4578692Z 
+2026-12-03T04:24:09.4578885Z 17 packages are looking for funding
+2026-12-03T04:24:09.4579255Z   run `npm fund` for details
+2026-12-03T04:24:09.4596098Z 
+2026-12-03T04:24:09.4596327Z 1 high severity vulnerability
+2026-12-03T04:24:09.4596552Z 
+2026-12-03T04:24:09.4596693Z To address all issues, run:
+2026-12-03T04:24:09.4596986Z   npm audit fix
+2026-12-03T04:24:09.4597140Z 
+2026-12-03T04:24:09.4597284Z Run `npm audit` for details.
+2026-12-03T04:24:09.4780749Z ##[group]Run python tools/check_release_export.py
+2026-12-03T04:24:09.4781246Z [36;1mpython tools/check_release_export.py[0m
+2026-12-03T04:24:09.4811794Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:24:09.4812007Z env:
+2026-12-03T04:24:09.4812230Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:09.4812578Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T04:24:09.4812932Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:09.4813237Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:09.4813533Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T04:24:09.4813827Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T04:24:09.4814082Z ##[endgroup]
+2026-12-03T04:24:43.8186876Z {
+2026-12-03T04:24:43.8187114Z   "valid": false,
+2026-12-03T04:24:43.8187528Z   "revision": "fcf4b4f923bac99d640e30202ff321ee77a2fb00",
+2026-12-03T04:24:43.8188183Z   "scope": "Clean Git export plus frozen approvals; no regeneration or reapproval",
+2026-12-03T04:24:43.8188757Z   "examples": [
+2026-12-03T04:24:43.8189004Z     {
+2026-12-03T04:24:43.8189235Z       "example": "delivery",
+2026-12-03T04:24:43.8189496Z       "exit_code": 1,
+2026-12-03T04:24:43.8190993Z       "output": "{\n  \"valid\": false,\n  \"status\": \"needs_sync\",\n  \"errors\": [\n    \"review belongs to an older candidate\",\n    \"verification is failed or stale\",\n    \"change is not accepted for current inputs\",\n    \"manifest does not match accepted inputs\"\n  ],\n  \"candidate_id\": \"6ca808dc09ad85a472a72b741c7ebd3cc53c263293b4a9db6b5ceb3c46e0d9d9\"\n}\n"
+2026-12-03T04:24:43.8192261Z     },
+2026-12-03T04:24:43.8192456Z     {
+2026-12-03T04:24:43.8192693Z       "example": "team-archive",
+2026-12-03T04:24:43.8192989Z       "exit_code": 1,
+2026-12-03T04:24:43.8194031Z       "output": "{\n  \"valid\": false,\n  \"status\": \"needs_sync\",\n  \"errors\": [\n    \"review belongs to an older candidate\",\n    \"verification is failed or stale\",\n    \"change is not accepted for current inputs\",\n    \"manifest does not match accepted inputs\"\n  ],\n  \"candidate_id\": \"c362c7e7b21a16ed2b189e56eb0ae97e58696be130f7dc1f713179f946f03329\"\n}\n"
+2026-12-03T04:24:43.8194928Z     }
+2026-12-03T04:24:43.8195074Z   ]
+2026-12-03T04:24:43.8195222Z }
+2026-12-03T04:24:43.8314201Z ##[error]Process completed with exit code 1.
+2026-12-03T04:24:43.8428426Z Post job cleanup.
+2026-12-03T04:24:43.9157710Z [command]/usr/bin/git version
+2026-12-03T04:24:43.9197706Z git version 2.56.1
+2026-12-03T04:24:43.9233143Z Temporarily overriding HOME='/home/runner/work/_temp/68f0c14b-3ad6-41ba-b542-252215351ae1' before making global git config changes
+2026-12-03T04:24:43.9234223Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T04:24:43.9241298Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VibeLens/VibeLens
+2026-12-03T04:24:43.9279809Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:24:43.9315029Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:24:43.9642514Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:24:43.9681430Z http.https://github.com/.extraheader
+2026-12-03T04:24:43.9691897Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T04:24:43.9753597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:24:44.0058723Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T04:24:44.0096035Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T04:24:44.0525311Z Cleaning up orphan processes
+2026-12-03T04:24:44.0818843Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
