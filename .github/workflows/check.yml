@@ -92,13 +92,6 @@ jobs:
       - run: node tools/test_detail_panel.mjs
       - run: node tools/test_case_artifacts.mjs
   test:
-    # Atomic SQLite publication uses a private hard link. GitHub's Windows
-    # checkout is on D: while the default user temp can be on C:. Use the
-    # runner workspace volume; unsupported cross-volume links must still fail.
-    env:
-      TMPDIR: ${{ runner.temp }}
-      TEMP: ${{ runner.temp }}
-      TMP: ${{ runner.temp }}
     strategy:
       fail-fast: false
       matrix:
@@ -125,6 +118,13 @@ jobs:
       - run: python tools/check_release_export.py
       - run: python -m unittest discover -s examples/exhibition-review -p test_domain.py
       - run: python tools/verify.py --database
+        # Atomic SQLite publication uses a private hard link. The Windows
+        # checkout is on D: while user temp can be on C:. Resolve runner.temp
+        # at step scope and preserve explicit rejection of cross-volume links.
+        env:
+          TMPDIR: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
   database-live:
     runs-on: ubuntu-latest
     steps:

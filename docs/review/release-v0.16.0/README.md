@@ -54,6 +54,9 @@ The full-test job now uses `runner.temp` on the checkout volume for `TMPDIR`,
 `TEMP` and `TMP`. Production snapshot behavior is unchanged. Cross-volume link
 failure must still be rejected, with no live-connection or file-copy fallback;
 the existing regression keeps checking that boundary.
+The initial CI edit put `runner.temp` at job scope, which GitHub rejected before
+starting any jobs (run `47046280394`). It is now evaluated in the verification
+step, where the runner context is available.
 
 The cleanup preserves project-owned native execution, the independent observer,
 stable graph identities, declared semantics and the existing strict gates.
