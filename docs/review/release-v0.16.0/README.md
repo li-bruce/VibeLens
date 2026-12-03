@@ -47,6 +47,14 @@ The full-test job now fetches the complete Git history. The baseline check and i
 approved revision are unchanged. The failing job log is retained in the cleanup
 evidence; the subsequent run tests the corrected checkout.
 
+The next Windows run reached the atomic SQLite snapshot tests. The checkout was
+on `D:` but the default temporary directory was on `C:`. This collector explicitly
+requires same-volume hard links; it correctly rejected the incompatible setup.
+The full-test job now uses `runner.temp` on the checkout volume for `TMPDIR`,
+`TEMP` and `TMP`. Production snapshot behavior is unchanged. Cross-volume link
+failure must still be rejected, with no live-connection or file-copy fallback;
+the existing regression keeps checking that boundary.
+
 The cleanup preserves project-owned native execution, the independent observer,
 stable graph identities, declared semantics and the existing strict gates.
 Failures found in the preceding commit are retained alongside their repairs

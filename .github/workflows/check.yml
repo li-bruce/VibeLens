@@ -92,6 +92,13 @@ jobs:
       - run: node tools/test_detail_panel.mjs
       - run: node tools/test_case_artifacts.mjs
   test:
+    # Atomic SQLite publication uses a private hard link. GitHub's Windows
+    # checkout is on D: while the default user temp can be on C:. Use the
+    # runner workspace volume; unsupported cross-volume links must still fail.
+    env:
+      TMPDIR: ${{ runner.temp }}
+      TEMP: ${{ runner.temp }}
+      TMP: ${{ runner.temp }}
     strategy:
       fail-fast: false
       matrix:
