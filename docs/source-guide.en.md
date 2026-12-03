@@ -350,6 +350,9 @@ separates regression results from the remaining native trial acceptance.
 | [view-lifecycle.js](../skills/vibelens/assets/stategraph-viewer/view-lifecycle.js) | Keep project view identity stable across builds; compare recording and live graph versions. |
 | [renderer.js](../skills/vibelens/assets/stategraph-viewer/renderer.js) | Draw nodes, regions, and edges in Pixi; maintain hit regions for interaction. |
 | [caption-layout.js](../skills/vibelens/assets/stategraph-viewer/caption-layout.js) | Fit display captions to measured width and readable height; preserve complete names and saved layout. |
+| [caption-plan.js](../skills/vibelens/assets/stategraph-viewer/caption-plan.js), [label-placement.js](../skills/vibelens/assets/stategraph-viewer/label-placement.js) | Measure node/region names, cache placement by geometry, avoid nearby labels/glyphs, and pass the same text rectangles to routing. |
+| [layout-evidence.js](../skills/vibelens/assets/stategraph-viewer/layout-evidence.js), [band-layout.js](../skills/vibelens/assets/stategraph-viewer/band-layout.js) | Order local call and parameter groups inside horizontal layers; preserve source identity, typed semantics and manual anchors. |
+| [routing-channels.js](../skills/vibelens/assets/stategraph-viewer/routing-channels.js) | Allocate same-row interval tracks within the visible layer bounds; certify paths through the existing obstacle router. |
 | [recording.js](../skills/vibelens/assets/stategraph-viewer/recording.js) | Construct replay frames and evidence-supported transfers. |
 | [recording-timeline.js](../skills/vibelens/assets/stategraph-viewer/recording-timeline.js) | Timeline dock, pointer/keyboard gestures and requests to the shared replay cursor. |
 | [trace-evidence.js](../skills/vibelens/assets/stategraph-viewer/trace-evidence.js) | Invocation scope and parent-call evidence shared with graph animation. |

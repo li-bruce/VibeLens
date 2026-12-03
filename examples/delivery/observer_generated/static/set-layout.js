@@ -15,8 +15,10 @@ const compare = (a, b) => a.id.localeCompare(b.id);
 
 /** Multi-network membership is an intersection set, not duplicated vertices.
  * Sorting membership makes the group identity independent of declaration order.
+ * Optional relation-derived memberships replace only the type fallback; an
+ * explicit network or route remains the user's declared grouping authority.
  */
-export function layoutSets(units) {
+export function layoutSets(units, memberships = new Map()) {
   const groups = new Map();
   for (const unit of [...units].sort(compare)) {
     const node = unit.node || unit;
@@ -27,7 +29,7 @@ export function layoutSets(units) {
       ? ["network", ...networks]
       : routes.length
         ? ["route", ...routes]
-        : ["type", unit.type || node.kind || "unknown"];
+        : memberships.get(unit.id) || ["type", unit.type || node.kind || "unknown"];
     const id = JSON.stringify([layer, membership]);
     if (!groups.has(id))
       groups.set(id, {

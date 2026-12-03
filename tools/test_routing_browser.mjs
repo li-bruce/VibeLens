@@ -21,6 +21,12 @@ const server = createServer(async (req, res) => {
       );
     }
     if (name.includes("..")) throw Error("Invalid asset");
+    if (name === "routing-caption-scene.json") {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(
+        await readFile(new URL("../tests/fixtures/routing-caption-scene.json", import.meta.url)),
+      );
+    }
     const data = await readFile(new URL(name, assets));
     res.writeHead(200, {
       "content-type": name.endsWith(".wasm") ? "application/wasm" : "text/javascript",
@@ -196,6 +202,152 @@ try {
     assert.deepEqual(check.original, { x: 100, y: 0, level: 0 });
     assert.deepEqual(check.target, { x: 300, y: 0, level: 0 });
   }
+  results.captionChannels = await page.evaluate(async () => {
+    const { AvoidLib } = await import("/routing-libavoid.vendor.js");
+    const { routeScene } = await import("/routing-engine.js");
+    const { ObstacleIndex } = await import("/routing-geometry.js");
+    const A = AvoidLib.getInstance();
+    const blocked = {
+      style: "orthogonal",
+      parents: [],
+      obstacles: [
+        { key: "caption:a", kind: "label", id: "a", x: 100, y: 0, w: 80, h: 35, level: 0 },
+      ],
+      edges: [
+        {
+          id: "label-wall",
+          from: "a",
+          to: "b",
+          type: "call",
+          a: { x: 0, y: 0, level: 0 },
+          b: { x: 200, y: 0, level: 0 },
+        },
+      ],
+    };
+    const fallback = await routeScene(blocked, A);
+    const nodes = Array.from({ length: 28 }, (_, i) => ({
+      key: `n:${i}`,
+      id: `f:${i}`,
+      kind: "glyph",
+      x: i * 170,
+      y: 100,
+      r: 28,
+      level: 0,
+    }));
+    const labels = nodes.map((n) => ({
+      key: `label:${n.id}`,
+      id: n.id,
+      kind: "label",
+      x: n.x,
+      y: 150,
+      w: 140,
+      h: 26,
+      level: 0,
+    }));
+    const edges = Array.from({ length: 12 }, (_, i) => ({
+      id: `call:${i}`,
+      from: nodes[i].id,
+      to: nodes[i + 12].id,
+      type: "call",
+      fromLayer: "code",
+      toLayer: "code",
+      a: { x: nodes[i].x, y: 100, level: 0 },
+      b: { x: nodes[i + 12].x, y: 100, level: 0 },
+    }));
+    const variants = [];
+    for (const style of ["orthogonal", "rounded", "bus"]) {
+      const scene = { style, parents: [], obstacles: [...nodes, ...labels], edges };
+      const index = new ObstacleIndex(scene.obstacles);
+      const answer = await routeScene(scene, A);
+      variants.push({
+        style,
+        ...answer.stats,
+        valid: edges.every((edge) => {
+          const route = answer.routes.get(edge.id);
+          return (
+            route?.length >= 2 &&
+            index.clear(route, edge) &&
+            JSON.stringify(route[0]) === JSON.stringify(edge.a) &&
+            JSON.stringify(route.at(-1)) === JSON.stringify(edge.b)
+          );
+        }),
+      });
+    }
+    return {
+      fallback: {
+        ...fallback.stats,
+        clear: new ObstacleIndex(blocked.obstacles).clear(
+          fallback.routes.get("label-wall"),
+          blocked.edges[0],
+        ),
+      },
+      variants,
+    };
+  });
+  assert.ok(results.captionChannels.fallback.wasm > 0, "Real libavoid receives caption rectangles");
+  assert.ok(results.captionChannels.fallback.clear);
+  assert.ok(
+    results.captionChannels.variants.every(
+      (v) => v.valid && v.unresolved === 0 && v.channelRoutes === 12,
+    ),
+    "Dense function rows retain every clear, identity-preserving channel route",
+  );
+  results.realCaptionScene = await page.evaluate(async () => {
+    // This geometry was captured from the actual colleague-files-trial viewer.
+    // The former shared navigator lost 12 edges by choosing a path through a
+    // different expanded scope. All 108 routes must now pass full certification.
+    const scene = await (await fetch("/routing-caption-scene.json")).json();
+    const { routeScene } = await import("/routing-engine.js");
+    const { AvoidLib } = await import("/routing-libavoid.vendor.js");
+    const { ObstacleIndex } = await import("/routing-geometry.js");
+    const started = performance.now();
+    const answer = await routeScene(scene, AvoidLib.getInstance());
+    const elapsedMs = performance.now() - started;
+    const index = new ObstacleIndex(scene.obstacles);
+    return {
+      ...answer.stats,
+      elapsedMs,
+      expected: scene.edges.length,
+      invalid: scene.edges.flatMap((edge) => {
+        const route = answer.routes.get(edge.id);
+        const clear = route?.length >= 2 && index.clear(route, edge);
+        const endpoints =
+          route &&
+          JSON.stringify(route[0]) === JSON.stringify(edge.a) &&
+          JSON.stringify(route.at(-1)) === JSON.stringify(edge.b);
+        return clear && endpoints
+          ? []
+          : [
+              {
+                id: edge.id,
+                clear,
+                endpoints,
+                a: edge.a,
+                b: edge.b,
+                first: route?.[0],
+                last: route?.at(-1),
+              },
+            ];
+      }),
+      certified: scene.edges.every((edge) => {
+        const route = answer.routes.get(edge.id);
+        return (
+          route?.length >= 2 &&
+          index.clear(route, edge) &&
+          JSON.stringify(route[0]) === JSON.stringify(edge.a) &&
+          JSON.stringify(route.at(-1)) === JSON.stringify(edge.b)
+        );
+      }),
+    };
+  });
+  assert.equal(results.realCaptionScene.expected, 108);
+  assert.equal(results.realCaptionScene.routed, results.realCaptionScene.expected);
+  assert.equal(results.realCaptionScene.unresolved, 0);
+  assert.equal(results.realCaptionScene.certified, true);
+  assert.ok(
+    results.realCaptionScene.scopedNavigation > 0,
+    "The fallback preserves unrelated scope boundaries",
+  );
   results.icons = await page.evaluate(async () => {
     const { nodeTypes } = await import("/graph-core.js"),
       { legendGlyph } = await import("/glyphs.js"),

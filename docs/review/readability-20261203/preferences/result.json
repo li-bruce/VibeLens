@@ -1,0 +1,2113 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "old selected view restored",
+      "passed": true
+    },
+    {
+      "case": "old grouping algorithm restored",
+      "passed": true
+    },
+    {
+      "case": "baseline includes a real manually dragged pin",
+      "passed": true
+    },
+    {
+      "case": "old pin coordinates restored exactly",
+      "passed": true,
+      "expected": {
+        "upload": {
+          "x": 87.9047619047619,
+          "y": 134.6904761904762,
+          "pinned": true
+        }
+      }
+    },
+    {
+      "case": "old saved camera restored exactly",
+      "passed": true,
+      "expected": {
+        "scale": 1.05,
+        "pan": {
+          "x": 163.14016269877726,
+          "y": -15.900000000000041
+        }
+      },
+      "actual": {
+        "scale": 1.05,
+        "pan": {
+          "x": 163.14016269877726,
+          "y": -15.900000000000041
+        }
+      }
+    },
+    {
+      "case": "old fold state restored",
+      "passed": true
+    },
+    {
+      "case": "opening recording preserves imported pin",
+      "passed": true
+    },
+    {
+      "case": "new layout preserves imported pin",
+      "passed": true
+    },
+    {
+      "case": "old expanded function owners restore",
+      "passed": true,
+      "expected": [
+        "code:symbol:3e14f884f4aa21d540f9ad3c",
+        "facts",
+        "http.download",
+        "http.home",
+        "http.received",
+        "http.revoke",
+        "http.share",
+        "http.upload"
+      ],
+      "actual": [
+        "upload",
+        "share",
+        "read",
+        "revoke",
+        "list",
+        "fact:actor-id",
+        "fact:owner-id",
+        "fact:recipient-id",
+        "fact:active-grant",
+        "guard:grant:may_manage",
+        "policy-predicate:same_identity",
+        "policy-operation:manage",
+        "policy-operation:read",
+        "facts",
+        "http.home",
+        "http.upload",
+        "http.share",
+        "http.revoke",
+        "http.received",
+        "http.download",
+        "policy:network",
+        "code:symbol:3e14f884f4aa21d540f9ad3c",
+        "policy:active",
+        "policy:actor",
+        "policy:is_owner",
+        "policy:is_recipient",
+        "policy:may_read",
+        "policy:owner",
+        "policy:recipient"
+      ]
+    },
+    {
+      "case": "old preference file remains byte-identical",
+      "passed": true
+    },
+    {
+      "case": "no browser or resource errors",
+      "passed": true
+    }
+  ],
+  "page_errors": [],
+  "failed_resources": [],
+  "initial": {
+    "camera": {
+      "scale": 1.05,
+      "pan": {
+        "x": 163.14016269877726,
+        "y": -15.900000000000041
+      }
+    },
+    "algorithm": "sets",
+    "positions": {
+      "upload": {
+        "x": 87.9047619047619,
+        "y": 134.6904761904762,
+        "pinned": true
+      },
+      "share": {
+        "x": 383.9047619047619,
+        "y": 134.6904761904762,
+        "pinned": false
+      },
+      "read": {
+        "x": 964.8758805737574,
+        "y": 112.1904761904762,
+        "pinned": false
+      },
+      "revoke": {
+        "x": 679.9047619047619,
+        "y": 301.1904761904762,
+        "pinned": false
+      },
+      "list": {
+        "x": 1260.8758805737575,
+        "y": 112.1904761904762,
+        "pinned": false
+      },
+      "policy:is_owner": {
+        "x": 80,
+        "y": 250,
+        "pinned": false
+      },
+      "policy:may_read": {
+        "x": 310,
+        "y": 388,
+        "pinned": false
+      }
+    },
+    "open": [],
+    "nodes": [
+      "business-network:sharing",
+      "upload",
+      "share",
+      "read",
+      "revoke",
+      "list",
+      "object:grant",
+      "object:actor",
+      "fact:actor-id",
+      "fact:owner-id",
+      "fact:recipient-id",
+      "fact:active-grant",
+      "state-model:grant",
+      "state:grant:inactive",
+      "state:grant:active",
+      "event:grant:share",
+      "event:grant:revoke",
+      "guard:grant:may_manage",
+      "transition:grant:grant-share",
+      "transition:grant:grant-revoke",
+      "transition:grant:grant-replace",
+      "policy-predicate:same_identity",
+      "policy:active",
+      "policy:actor",
+      "policy:is_owner",
+      "policy:is_recipient",
+      "policy:may_read",
+      "policy:owner",
+      "policy:recipient",
+      "policy-operation:manage",
+      "policy-operation:read",
+      "facts",
+      "inactive",
+      "active",
+      "http.home",
+      "http.upload",
+      "http.share",
+      "http.revoke",
+      "http.received",
+      "http.download",
+      "policy:network",
+      "policy:function:same_identity",
+      "db:files:store",
+      "db:files:table%3Afiles",
+      "db:files:table%3Afiles:field:id",
+      "db:files:table%3Afiles:field:name",
+      "db:files:table%3Afiles:field:owner",
+      "db:files:table%3Agrants",
+      "db:files:table%3Agrants:field:active",
+      "db:files:table%3Agrants:field:file_id",
+      "db:files:table%3Agrants:field:recipient",
+      "db:files:table%3Agrants:field:revision",
+      "db.upload",
+      "db.share",
+      "db.revoke",
+      "db.list",
+      "db.facts",
+      "support:app.py::create_app.denied",
+      "support:app.py::create_app.missing",
+      "code.6e677d1af4b037c9",
+      "code.24cdb96f0e01ca5e",
+      "code.dd12587c6ebe1bb1",
+      "code.338b224b6f166a79",
+      "code.fdc882a96e26f912",
+      "code.2d0fba968befe8e9",
+      "code.46c14661548922c3",
+      "code.e7570fd6ab05f362",
+      "code.60b0d89a81c9e44a",
+      "code.d404af1fab7556b5",
+      "code.443b87aed036bffa",
+      "code.9f57adb327d759ec",
+      "code.50ae654d4260e164",
+      "code.759905501e184a8a",
+      "code.67cfd97725f287a9",
+      "code.c54383296a450071",
+      "code.a57b37d7cd8b013c",
+      "code.2f7251da638c0fb6",
+      "code:file:49dd0aa9e32828655ab551e8",
+      "code:file:4b38be2b7dc21f9b17d2666c",
+      "code:directory:7299b59de0b5dad3b622afc3",
+      "code:symbol:3e14f884f4aa21d540f9ad3c",
+      "code:symbol:01fc565dfb3ed18f6b561385",
+      "code:symbol:b83e78f85bdfcb9ab7c937b8",
+      "code:symbol:afad41df87cf69fb3c364df2",
+      "code:symbol:dff6661b3a8752219116bc36",
+      "code:symbol:9a7db9663e1e9dcdca6ae0af",
+      "code:symbol:8d8bc326cd203706736d4f35",
+      "code:symbol:7870d81b99f5f658f55e34c5",
+      "code:symbol:d1dfb9305dc76221c992ce89",
+      "code:symbol:bf5f2cfce6ffbd28f1ef07a1",
+      "code:symbol:b14be48ec016845bbf857512",
+      "code:symbol:b24de73e894f63be81ef8761",
+      "code:symbol:36cdad30cc5ad6e2b5af632e",
+      "code:symbol:44ab87502dc49a335ee97acb",
+      "code:symbol:1ac4f1ecae4c9c1946d33785",
+      "code:symbol:464843d79a8d87b1aec2a378",
+      "code:symbol:f3a45c7bce1007a62d6bb0a8",
+      "code:symbol:c6ca04471fb04066fcc4588e",
+      "code:symbol:41305c6cc8e1b5e3ea7541a3",
+      "code:symbol:2d1baf22920362510869b0f6",
+      "code:symbol:6b3ba1f897f29f89bdf2fa38",
+      "code:import:092e4aafa24781433c7666c2",
+      "code:import:104f18a432814bebec882ec4",
+      "code:import:2c94bae9152abdb16c7caae2",
+      "code:import:2d60764b0bf127cdfc66937c",
+      "code:import:30a01d3dd84fcfda7bbeeb01",
+      "code:import:3c0dccb1fa0f0991f801b192",
+      "code:import:40bead15f1733d67c652582c",
+      "code:import:477bab62a96de8f69f5e1683",
+      "code:import:496ab628c86475f6aca6e1b7",
+      "code:import:64af5d0257829a76f78d4321",
+      "code:import:7589b7f504d7f0876d6c2098",
+      "code:import:8550eb21202504be4cf0c87a",
+      "code:import:8709d6f169149d1911cd9fb7",
+      "code:import:8bf35377cec3f101a189e369",
+      "code:import:8e4206a73ee0d6381680d1d8",
+      "code:import:93bb211038c5f85f825c9e4f",
+      "code:import:945805848a15f50a332b55ce",
+      "code:import:a5915b117bf5dc5db2184dff",
+      "code:import:a66b359efe9ea7b042c6dc10",
+      "code:import:b1eb6848d39b7a63383d5f2b",
+      "code:import:b6806b3937caef97a6dd9746",
+      "code:import:c017fc5596bc0859956f2f8c",
+      "code:import:c8e386f385bd299a887fe76e",
+      "code:import:d98e792b36622482cd7ee9f1",
+      "code:import:d9c736c665fae20e30d2f66a",
+      "code:import:e3f5c8c0ee377362c28fae8e",
+      "code:file:b5eb0c667b752689fd8665df",
+      "code:file:3617687b68b64689ab2c46dd",
+      "code:file:97e38027599af87f69d17058",
+      "code:file:afe18a31347d4e7f27bac43a",
+      "code:directory:b826df814ec6b3ac3a73a15c",
+      "code:file:0d56dc1401e660debb93009b",
+      "code:file:c711948d1f9084372db32575",
+      "code:file:0c878e012f88804758d8a771",
+      "code:file:1bdd44195a4ab237b9b6f0e2",
+      "code:file:db73bbf64212489a156ffd56",
+      "code:file:416abf3901272b045ed72b29",
+      "code:file:3a86fe4bf5023ef10a5b2023",
+      "code:file:dfe826d65bd8ebf4f8783d86",
+      "code:file:ee0cd362c73f836a8e6c1b86",
+      "code:file:978ac4e82e4756d463e0c480",
+      "code:directory:fe82cb229e29dfc87a309c8d",
+      "code:file:671da04a0728968ddb749381",
+      "code:directory:68f05093bc600659c0aecd26",
+      "code:endpoint:43b2043bda8d5c3c89a4d8bc",
+      "code:endpoint:a7b02ce1099441eaedf11342",
+      "code:endpoint:d75a64a39e86cdd7033e90e3",
+      "code:endpoint:81ea93d1601078137dc29352",
+      "code:endpoint:eeac761459e6208e1ec62861",
+      "code:endpoint:179a8ee56fbc7816ec075ec4",
+      "field:upload:in:actor",
+      "field:upload:in:name",
+      "field:upload:in:content_size",
+      "field:upload:out:file_id",
+      "field:upload:out:owner",
+      "field:upload:out:name",
+      "field:share:in:actor",
+      "field:share:in:file_id",
+      "field:share:in:recipient",
+      "field:share:out:file_id",
+      "field:share:out:recipient",
+      "field:share:out:state",
+      "field:share:out:revision",
+      "field:read:in:actor",
+      "field:read:in:file_id",
+      "field:read:out:count",
+      "field:revoke:in:actor",
+      "field:revoke:in:file_id",
+      "field:revoke:in:recipient",
+      "field:revoke:out:file_id",
+      "field:revoke:out:recipient",
+      "field:revoke:out:state",
+      "field:revoke:out:revision",
+      "field:list:in:actor",
+      "field:list:out:count",
+      "field:policy:active:in:bo_check",
+      "field:policy:active:in:bo_basis",
+      "field:policy:active:out:value",
+      "field:policy:active:out:status",
+      "field:policy:actor:in:bo_check",
+      "field:policy:actor:in:bo_basis",
+      "field:policy:actor:out:value",
+      "field:policy:actor:out:status",
+      "field:policy:is_owner:in:bo_check",
+      "field:policy:is_owner:in:bo_basis",
+      "field:policy:is_owner:in:left",
+      "field:policy:is_owner:in:right",
+      "field:policy:is_owner:out:value",
+      "field:policy:is_owner:out:status",
+      "field:policy:is_recipient:in:bo_check",
+      "field:policy:is_recipient:in:bo_basis",
+      "field:policy:is_recipient:in:left",
+      "field:policy:is_recipient:in:right",
+      "field:policy:is_recipient:out:value",
+      "field:policy:is_recipient:out:status",
+      "field:policy:may_read:in:bo_check",
+      "field:policy:may_read:in:bo_basis",
+      "field:policy:may_read:out:value",
+      "field:policy:may_read:out:status",
+      "field:policy:owner:in:bo_check",
+      "field:policy:owner:in:bo_basis",
+      "field:policy:owner:out:value",
+      "field:policy:owner:out:status",
+      "field:policy:recipient:in:bo_check",
+      "field:policy:recipient:in:bo_basis",
+      "field:policy:recipient:out:value",
+      "field:policy:recipient:out:status",
+      "field:facts:in:actor",
+      "field:facts:in:file_id",
+      "field:facts:out:actor",
+      "field:facts:out:owner",
+      "field:facts:out:recipient",
+      "field:facts:out:active",
+      "field:facts:out:timing",
+      "field:facts:out:scope",
+      "field:facts:out:revision",
+      "field:http.home:in:method",
+      "field:http.home:in:route",
+      "field:http.home:out:status",
+      "field:http.upload:in:method",
+      "field:http.upload:in:route",
+      "field:http.upload:out:status",
+      "field:http.share:in:method",
+      "field:http.share:in:route",
+      "field:http.share:in:file_id",
+      "field:http.share:out:status",
+      "field:http.revoke:in:method",
+      "field:http.revoke:in:route",
+      "field:http.revoke:in:file_id",
+      "field:http.revoke:out:status",
+      "field:http.received:in:method",
+      "field:http.received:in:route",
+      "field:http.received:out:status",
+      "field:http.download:in:method",
+      "field:http.download:in:route",
+      "field:http.download:in:file_id",
+      "field:http.download:out:status",
+      "field:db.upload:in:operation",
+      "field:db.upload:in:statement",
+      "field:db.upload:in:parameters",
+      "field:db.upload:out:status",
+      "field:db.upload:out:duration_ms",
+      "field:db.upload:out:rows",
+      "field:db.upload:out:rows_known",
+      "field:db.upload:out:result",
+      "field:db.upload:out:before",
+      "field:db.upload:out:error_type",
+      "field:db.upload:out:transaction_id",
+      "field:db.upload:out:targets",
+      "field:db.upload:out:unknown_targets",
+      "field:db.upload:out:input_count",
+      "field:db.upload:out:output_count",
+      "field:db.upload:out:target_source",
+      "field:db.upload:out:target_access",
+      "field:db.share:in:operation",
+      "field:db.share:in:statement",
+      "field:db.share:in:parameters",
+      "field:db.share:out:status",
+      "field:db.share:out:duration_ms",
+      "field:db.share:out:rows",
+      "field:db.share:out:rows_known",
+      "field:db.share:out:result",
+      "field:db.share:out:before",
+      "field:db.share:out:error_type",
+      "field:db.share:out:transaction_id",
+      "field:db.share:out:targets",
+      "field:db.share:out:unknown_targets",
+      "field:db.share:out:input_count",
+      "field:db.share:out:output_count",
+      "field:db.share:out:target_source",
+      "field:db.share:out:target_access",
+      "field:db.revoke:in:operation",
+      "field:db.revoke:in:statement",
+      "field:db.revoke:in:parameters",
+      "field:db.revoke:out:status",
+      "field:db.revoke:out:duration_ms",
+      "field:db.revoke:out:rows",
+      "field:db.revoke:out:rows_known",
+      "field:db.revoke:out:result",
+      "field:db.revoke:out:before",
+      "field:db.revoke:out:error_type",
+      "field:db.revoke:out:transaction_id",
+      "field:db.revoke:out:targets",
+      "field:db.revoke:out:unknown_targets",
+      "field:db.revoke:out:input_count",
+      "field:db.revoke:out:output_count",
+      "field:db.revoke:out:target_source",
+      "field:db.revoke:out:target_access",
+      "field:db.list:in:operation",
+      "field:db.list:in:statement",
+      "field:db.list:in:parameters",
+      "field:db.list:out:status",
+      "field:db.list:out:duration_ms",
+      "field:db.list:out:rows",
+      "field:db.list:out:rows_known",
+      "field:db.list:out:result",
+      "field:db.list:out:before",
+      "field:db.list:out:error_type",
+      "field:db.list:out:transaction_id",
+      "field:db.list:out:targets",
+      "field:db.list:out:unknown_targets",
+      "field:db.list:out:input_count",
+      "field:db.list:out:output_count",
+      "field:db.list:out:target_source",
+      "field:db.list:out:target_access",
+      "field:db.facts:in:operation",
+      "field:db.facts:in:statement",
+      "field:db.facts:in:parameters",
+      "field:db.facts:out:status",
+      "field:db.facts:out:duration_ms",
+      "field:db.facts:out:rows",
+      "field:db.facts:out:rows_known",
+      "field:db.facts:out:result",
+      "field:db.facts:out:before",
+      "field:db.facts:out:error_type",
+      "field:db.facts:out:transaction_id",
+      "field:db.facts:out:targets",
+      "field:db.facts:out:unknown_targets",
+      "field:db.facts:out:input_count",
+      "field:db.facts:out:output_count",
+      "field:db.facts:out:target_source",
+      "field:db.facts:out:target_access"
+    ]
+  },
+  "recorded": {
+    "camera": {
+      "scale": 1.05,
+      "pan": {
+        "x": 163.14016269877726,
+        "y": -15.900000000000041
+      }
+    },
+    "algorithm": "sets",
+    "positions": {
+      "upload": {
+        "x": 87.9047619047619,
+        "y": 134.6904761904762,
+        "pinned": true
+      },
+      "share": {
+        "x": 383.9047619047619,
+        "y": 134.6904761904762,
+        "pinned": false
+      },
+      "read": {
+        "x": 964.8758805737574,
+        "y": 112.1904761904762,
+        "pinned": false
+      },
+      "revoke": {
+        "x": 679.9047619047619,
+        "y": 301.1904761904762,
+        "pinned": false
+      },
+      "list": {
+        "x": 1260.8758805737575,
+        "y": 112.1904761904762,
+        "pinned": false
+      },
+      "policy:is_owner": {
+        "x": 80,
+        "y": 250,
+        "pinned": false
+      },
+      "policy:may_read": {
+        "x": 310,
+        "y": 388,
+        "pinned": false
+      }
+    },
+    "open": [],
+    "nodes": [
+      "business-network:sharing",
+      "upload",
+      "share",
+      "read",
+      "revoke",
+      "list",
+      "object:grant",
+      "object:actor",
+      "fact:actor-id",
+      "fact:owner-id",
+      "fact:recipient-id",
+      "fact:active-grant",
+      "state-model:grant",
+      "state:grant:inactive",
+      "state:grant:active",
+      "event:grant:share",
+      "event:grant:revoke",
+      "guard:grant:may_manage",
+      "transition:grant:grant-share",
+      "transition:grant:grant-revoke",
+      "transition:grant:grant-replace",
+      "policy-predicate:same_identity",
+      "policy:active",
+      "policy:actor",
+      "policy:is_owner",
+      "policy:is_recipient",
+      "policy:may_read",
+      "policy:owner",
+      "policy:recipient",
+      "policy-operation:manage",
+      "policy-operation:read",
+      "facts",
+      "inactive",
+      "active",
+      "http.home",
+      "http.upload",
+      "http.share",
+      "http.revoke",
+      "http.received",
+      "http.download",
+      "policy:network",
+      "policy:function:same_identity",
+      "db:files:store",
+      "db:files:table%3Afiles",
+      "db:files:table%3Afiles:field:id",
+      "db:files:table%3Afiles:field:name",
+      "db:files:table%3Afiles:field:owner",
+      "db:files:table%3Agrants",
+      "db:files:table%3Agrants:field:active",
+      "db:files:table%3Agrants:field:file_id",
+      "db:files:table%3Agrants:field:recipient",
+      "db:files:table%3Agrants:field:revision",
+      "db.upload",
+      "db.share",
+      "db.revoke",
+      "db.list",
+      "db.facts",
+      "support:app.py::create_app.denied",
+      "support:app.py::create_app.missing",
+      "code.6e677d1af4b037c9",
+      "code.24cdb96f0e01ca5e",
+      "code.dd12587c6ebe1bb1",
+      "code.338b224b6f166a79",
+      "code.fdc882a96e26f912",
+      "code.2d0fba968befe8e9",
+      "code.46c14661548922c3",
+      "code.e7570fd6ab05f362",
+      "code.60b0d89a81c9e44a",
+      "code.d404af1fab7556b5",
+      "code.443b87aed036bffa",
+      "code.9f57adb327d759ec",
+      "code.50ae654d4260e164",
+      "code.759905501e184a8a",
+      "code.67cfd97725f287a9",
+      "code.c54383296a450071",
+      "code.a57b37d7cd8b013c",
+      "code.2f7251da638c0fb6",
+      "code:file:49dd0aa9e32828655ab551e8",
+      "code:file:4b38be2b7dc21f9b17d2666c",
+      "code:directory:7299b59de0b5dad3b622afc3",
+      "code:symbol:3e14f884f4aa21d540f9ad3c",
+      "code:symbol:01fc565dfb3ed18f6b561385",
+      "code:symbol:b83e78f85bdfcb9ab7c937b8",
+      "code:symbol:afad41df87cf69fb3c364df2",
+      "code:symbol:dff6661b3a8752219116bc36",
+      "code:symbol:9a7db9663e1e9dcdca6ae0af",
+      "code:symbol:8d8bc326cd203706736d4f35",
+      "code:symbol:7870d81b99f5f658f55e34c5",
+      "code:symbol:d1dfb9305dc76221c992ce89",
+      "code:symbol:bf5f2cfce6ffbd28f1ef07a1",
+      "code:symbol:b14be48ec016845bbf857512",
+      "code:symbol:b24de73e894f63be81ef8761",
+      "code:symbol:36cdad30cc5ad6e2b5af632e",
+      "code:symbol:44ab87502dc49a335ee97acb",
+      "code:symbol:1ac4f1ecae4c9c1946d33785",
+      "code:symbol:464843d79a8d87b1aec2a378",
+      "code:symbol:f3a45c7bce1007a62d6bb0a8",
+      "code:symbol:c6ca04471fb04066fcc4588e",
+      "code:symbol:41305c6cc8e1b5e3ea7541a3",
+      "code:symbol:2d1baf22920362510869b0f6",
+      "code:symbol:6b3ba1f897f29f89bdf2fa38",
+      "code:import:092e4aafa24781433c7666c2",
+      "code:import:104f18a432814bebec882ec4",
+      "code:import:2c94bae9152abdb16c7caae2",
+      "code:import:2d60764b0bf127cdfc66937c",
+      "code:import:30a01d3dd84fcfda7bbeeb01",
+      "code:import:3c0dccb1fa0f0991f801b192",
+      "code:import:40bead15f1733d67c652582c",
+      "code:import:477bab62a96de8f69f5e1683",
+      "code:import:496ab628c86475f6aca6e1b7",
+      "code:import:64af5d0257829a76f78d4321",
+      "code:import:7589b7f504d7f0876d6c2098",
+      "code:import:8550eb21202504be4cf0c87a",
+      "code:import:8709d6f169149d1911cd9fb7",
+      "code:import:8bf35377cec3f101a189e369",
+      "code:import:8e4206a73ee0d6381680d1d8",
+      "code:import:93bb211038c5f85f825c9e4f",
+      "code:import:945805848a15f50a332b55ce",
+      "code:import:a5915b117bf5dc5db2184dff",
+      "code:import:a66b359efe9ea7b042c6dc10",
+      "code:import:b1eb6848d39b7a63383d5f2b",
+      "code:import:b6806b3937caef97a6dd9746",
+      "code:import:c017fc5596bc0859956f2f8c",
+      "code:import:c8e386f385bd299a887fe76e",
+      "code:import:d98e792b36622482cd7ee9f1",
+      "code:import:d9c736c665fae20e30d2f66a",
+      "code:import:e3f5c8c0ee377362c28fae8e",
+      "code:file:b5eb0c667b752689fd8665df",
+      "code:file:3617687b68b64689ab2c46dd",
+      "code:file:97e38027599af87f69d17058",
+      "code:file:afe18a31347d4e7f27bac43a",
+      "code:directory:b826df814ec6b3ac3a73a15c",
+      "code:file:0d56dc1401e660debb93009b",
+      "code:file:c711948d1f9084372db32575",
+      "code:file:0c878e012f88804758d8a771",
+      "code:file:1bdd44195a4ab237b9b6f0e2",
+      "code:file:db73bbf64212489a156ffd56",
+      "code:file:416abf3901272b045ed72b29",
+      "code:file:3a86fe4bf5023ef10a5b2023",
+      "code:file:dfe826d65bd8ebf4f8783d86",
+      "code:file:ee0cd362c73f836a8e6c1b86",
+      "code:file:978ac4e82e4756d463e0c480",
+      "code:directory:fe82cb229e29dfc87a309c8d",
+      "code:file:671da04a0728968ddb749381",
+      "code:directory:68f05093bc600659c0aecd26",
+      "code:endpoint:43b2043bda8d5c3c89a4d8bc",
+      "code:endpoint:a7b02ce1099441eaedf11342",
+      "code:endpoint:d75a64a39e86cdd7033e90e3",
+      "code:endpoint:81ea93d1601078137dc29352",
+      "code:endpoint:eeac761459e6208e1ec62861",
+      "code:endpoint:179a8ee56fbc7816ec075ec4",
+      "field:upload:in:actor",
+      "field:upload:in:name",
+      "field:upload:in:content_size",
+      "field:upload:out:file_id",
+      "field:upload:out:owner",
+      "field:upload:out:name",
+      "field:share:in:actor",
+      "field:share:in:file_id",
+      "field:share:in:recipient",
+      "field:share:out:file_id",
+      "field:share:out:recipient",
+      "field:share:out:state",
+      "field:share:out:revision",
+      "field:read:in:actor",
+      "field:read:in:file_id",
+      "field:read:out:count",
+      "field:revoke:in:actor",
+      "field:revoke:in:file_id",
+      "field:revoke:in:recipient",
+      "field:revoke:out:file_id",
+      "field:revoke:out:recipient",
+      "field:revoke:out:state",
+      "field:revoke:out:revision",
+      "field:list:in:actor",
+      "field:list:out:count",
+      "field:policy:active:in:bo_check",
+      "field:policy:active:in:bo_basis",
+      "field:policy:active:out:value",
+      "field:policy:active:out:status",
+      "field:policy:actor:in:bo_check",
+      "field:policy:actor:in:bo_basis",
+      "field:policy:actor:out:value",
+      "field:policy:actor:out:status",
+      "field:policy:is_owner:in:bo_check",
+      "field:policy:is_owner:in:bo_basis",
+      "field:policy:is_owner:in:left",
+      "field:policy:is_owner:in:right",
+      "field:policy:is_owner:out:value",
+      "field:policy:is_owner:out:status",
+      "field:policy:is_recipient:in:bo_check",
+      "field:policy:is_recipient:in:bo_basis",
+      "field:policy:is_recipient:in:left",
+      "field:policy:is_recipient:in:right",
+      "field:policy:is_recipient:out:value",
+      "field:policy:is_recipient:out:status",
+      "field:policy:may_read:in:bo_check",
+      "field:policy:may_read:in:bo_basis",
+      "field:policy:may_read:out:value",
+      "field:policy:may_read:out:status",
+      "field:policy:owner:in:bo_check",
+      "field:policy:owner:in:bo_basis",
+      "field:policy:owner:out:value",
+      "field:policy:owner:out:status",
+      "field:policy:recipient:in:bo_check",
+      "field:policy:recipient:in:bo_basis",
+      "field:policy:recipient:out:value",
+      "field:policy:recipient:out:status",
+      "field:facts:in:actor",
+      "field:facts:in:file_id",
+      "field:facts:out:actor",
+      "field:facts:out:owner",
+      "field:facts:out:recipient",
+      "field:facts:out:active",
+      "field:facts:out:timing",
+      "field:facts:out:scope",
+      "field:facts:out:revision",
+      "field:http.home:in:method",
+      "field:http.home:in:route",
+      "field:http.home:out:status",
+      "field:http.upload:in:method",
+      "field:http.upload:in:route",
+      "field:http.upload:out:status",
+      "field:http.share:in:method",
+      "field:http.share:in:route",
+      "field:http.share:in:file_id",
+      "field:http.share:out:status",
+      "field:http.revoke:in:method",
+      "field:http.revoke:in:route",
+      "field:http.revoke:in:file_id",
+      "field:http.revoke:out:status",
+      "field:http.received:in:method",
+      "field:http.received:in:route",
+      "field:http.received:out:status",
+      "field:http.download:in:method",
+      "field:http.download:in:route",
+      "field:http.download:in:file_id",
+      "field:http.download:out:status",
+      "field:db.upload:in:operation",
+      "field:db.upload:in:statement",
+      "field:db.upload:in:parameters",
+      "field:db.upload:out:status",
+      "field:db.upload:out:duration_ms",
+      "field:db.upload:out:rows",
+      "field:db.upload:out:rows_known",
+      "field:db.upload:out:result",
+      "field:db.upload:out:before",
+      "field:db.upload:out:error_type",
+      "field:db.upload:out:transaction_id",
+      "field:db.upload:out:targets",
+      "field:db.upload:out:unknown_targets",
+      "field:db.upload:out:input_count",
+      "field:db.upload:out:output_count",
+      "field:db.upload:out:target_source",
+      "field:db.upload:out:target_access",
+      "field:db.share:in:operation",
+      "field:db.share:in:statement",
+      "field:db.share:in:parameters",
+      "field:db.share:out:status",
+      "field:db.share:out:duration_ms",
+      "field:db.share:out:rows",
+      "field:db.share:out:rows_known",
+      "field:db.share:out:result",
+      "field:db.share:out:before",
+      "field:db.share:out:error_type",
+      "field:db.share:out:transaction_id",
+      "field:db.share:out:targets",
+      "field:db.share:out:unknown_targets",
+      "field:db.share:out:input_count",
+      "field:db.share:out:output_count",
+      "field:db.share:out:target_source",
+      "field:db.share:out:target_access",
+      "field:db.revoke:in:operation",
+      "field:db.revoke:in:statement",
+      "field:db.revoke:in:parameters",
+      "field:db.revoke:out:status",
+      "field:db.revoke:out:duration_ms",
+      "field:db.revoke:out:rows",
+      "field:db.revoke:out:rows_known",
+      "field:db.revoke:out:result",
+      "field:db.revoke:out:before",
+      "field:db.revoke:out:error_type",
+      "field:db.revoke:out:transaction_id",
+      "field:db.revoke:out:targets",
+      "field:db.revoke:out:unknown_targets",
+      "field:db.revoke:out:input_count",
+      "field:db.revoke:out:output_count",
+      "field:db.revoke:out:target_source",
+      "field:db.revoke:out:target_access",
+      "field:db.list:in:operation",
+      "field:db.list:in:statement",
+      "field:db.list:in:parameters",
+      "field:db.list:out:status",
+      "field:db.list:out:duration_ms",
+      "field:db.list:out:rows",
+      "field:db.list:out:rows_known",
+      "field:db.list:out:result",
+      "field:db.list:out:before",
+      "field:db.list:out:error_type",
+      "field:db.list:out:transaction_id",
+      "field:db.list:out:targets",
+      "field:db.list:out:unknown_targets",
+      "field:db.list:out:input_count",
+      "field:db.list:out:output_count",
+      "field:db.list:out:target_source",
+      "field:db.list:out:target_access",
+      "field:db.facts:in:operation",
+      "field:db.facts:in:statement",
+      "field:db.facts:in:parameters",
+      "field:db.facts:out:status",
+      "field:db.facts:out:duration_ms",
+      "field:db.facts:out:rows",
+      "field:db.facts:out:rows_known",
+      "field:db.facts:out:result",
+      "field:db.facts:out:before",
+      "field:db.facts:out:error_type",
+      "field:db.facts:out:transaction_id",
+      "field:db.facts:out:targets",
+      "field:db.facts:out:unknown_targets",
+      "field:db.facts:out:input_count",
+      "field:db.facts:out:output_count",
+      "field:db.facts:out:target_source",
+      "field:db.facts:out:target_access"
+    ]
+  },
+  "functions": {
+    "camera": {
+      "scale": 0.17843289371605897,
+      "pan": {
+        "x": 237.10952498439383,
+        "y": 38.25290923196276
+      }
+    },
+    "algorithm": "sets",
+    "positions": {
+      "upload": {
+        "x": 80,
+        "y": 70,
+        "pinned": false
+      },
+      "share": {
+        "x": 375,
+        "y": 70,
+        "pinned": false
+      },
+      "read": {
+        "x": 589,
+        "y": 70,
+        "pinned": false
+      },
+      "revoke": {
+        "x": 803,
+        "y": 70,
+        "pinned": false
+      },
+      "list": {
+        "x": 482,
+        "y": 229,
+        "pinned": false
+      },
+      "fact:actor-id": {
+        "x": 80,
+        "y": 250,
+        "pinned": false
+      },
+      "fact:owner-id": {
+        "x": 310,
+        "y": 388,
+        "pinned": false
+      },
+      "fact:recipient-id": {
+        "x": 540,
+        "y": 388,
+        "pinned": false
+      },
+      "fact:active-grant": {
+        "x": 770,
+        "y": 250,
+        "pinned": false
+      },
+      "guard:grant:may_manage": {
+        "x": 1000,
+        "y": 250,
+        "pinned": false
+      },
+      "policy-predicate:same_identity": {
+        "x": 80,
+        "y": 430,
+        "pinned": false
+      },
+      "policy-operation:manage": {
+        "x": 310,
+        "y": 547,
+        "pinned": false
+      },
+      "policy-operation:read": {
+        "x": 540,
+        "y": 547,
+        "pinned": false
+      },
+      "facts": {
+        "x": 77.32314051839718,
+        "y": 1273,
+        "pinned": false
+      },
+      "http.home": {
+        "x": 3346.2123981516947,
+        "y": 2087,
+        "pinned": false
+      },
+      "http.upload": {
+        "x": 77.32314051839718,
+        "y": 2087,
+        "pinned": false
+      },
+      "http.share": {
+        "x": 4017.3611587768883,
+        "y": 1828,
+        "pinned": false
+      },
+      "http.revoke": {
+        "x": 77.32314051839718,
+        "y": 1828,
+        "pinned": false
+      },
+      "http.received": {
+        "x": 4017.3611587768883,
+        "y": 1569,
+        "pinned": false
+      },
+      "http.download": {
+        "x": 77.32314051839718,
+        "y": 1569,
+        "pinned": false
+      },
+      "policy:network": {
+        "x": 80,
+        "y": 790,
+        "pinned": false
+      },
+      "policy:function:same_identity": {
+        "x": 5497.836366038346,
+        "y": 76,
+        "pinned": false
+      },
+      "support:app.py::create_app.denied": {
+        "x": 5892.629754641401,
+        "y": 2096,
+        "pinned": false
+      },
+      "support:app.py::create_app.missing": {
+        "x": 6563.778515266595,
+        "y": 2096,
+        "pinned": false
+      },
+      "code:symbol:3e14f884f4aa21d540f9ad3c": {
+        "x": 3535.713224681161,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:b24de73e894f63be81ef8761": {
+        "x": 6168.98512666354,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:36cdad30cc5ad6e2b5af632e": {
+        "x": 2142.0925629123763,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:44ab87502dc49a335ee97acb": {
+        "x": 2813.2413235375698,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:1ac4f1ecae4c9c1946d33785": {
+        "x": 799.7950416619883,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:464843d79a8d87b1aec2a378": {
+        "x": 3484.3900841627637,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:f3a45c7bce1007a62d6bb0a8": {
+        "x": 7511.282647913928,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:c6ca04471fb04066fcc4588e": {
+        "x": 6840.133887288734,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:41305c6cc8e1b5e3ea7541a3": {
+        "x": 4155.538844787958,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:2d1baf22920362510869b0f6": {
+        "x": 1470.9438022871823,
+        "y": 76,
+        "pinned": false
+      },
+      "code:symbol:6b3ba1f897f29f89bdf2fa38": {
+        "x": 4826.687605413152,
+        "y": 76,
+        "pinned": false
+      },
+      "event:grant:share": {
+        "x": 80,
+        "y": 1330,
+        "pinned": false
+      },
+      "event:grant:revoke": {
+        "x": 310,
+        "y": 1342,
+        "pinned": false
+      },
+      "transition:grant:grant-share": {
+        "x": 375,
+        "y": 1501,
+        "pinned": false
+      },
+      "transition:grant:grant-revoke": {
+        "x": 605,
+        "y": 1342,
+        "pinned": false
+      },
+      "transition:grant:grant-replace": {
+        "x": 375,
+        "y": 1630,
+        "pinned": false
+      },
+      "db:files:table%3Afiles": {
+        "x": 80,
+        "y": 1510,
+        "pinned": false
+      },
+      "db:files:table%3Agrants": {
+        "x": 310,
+        "y": 1759,
+        "pinned": false
+      },
+      "code:symbol:b14be48ec016845bbf857512": {
+        "x": 26,
+        "y": 205.5,
+        "pinned": false
+      },
+      "code:file:4b38be2b7dc21f9b17d2666c": {
+        "x": 803,
+        "y": 1510,
+        "pinned": false
+      },
+      "code:file:49dd0aa9e32828655ab551e8": {
+        "x": 1017,
+        "y": 1510,
+        "pinned": false
+      },
+      "code:endpoint:43b2043bda8d5c3c89a4d8bc": {
+        "x": 80,
+        "y": 1690,
+        "pinned": false
+      },
+      "code:endpoint:a7b02ce1099441eaedf11342": {
+        "x": 310,
+        "y": 1918,
+        "pinned": false
+      },
+      "code:endpoint:d75a64a39e86cdd7033e90e3": {
+        "x": 589,
+        "y": 1690,
+        "pinned": false
+      },
+      "code:endpoint:81ea93d1601078137dc29352": {
+        "x": 803,
+        "y": 1690,
+        "pinned": false
+      },
+      "code:endpoint:eeac761459e6208e1ec62861": {
+        "x": 1017,
+        "y": 1690,
+        "pinned": false
+      },
+      "code:endpoint:179a8ee56fbc7816ec075ec4": {
+        "x": 80,
+        "y": 1870,
+        "pinned": false
+      },
+      "db.upload": {
+        "x": 1368.2975212503877,
+        "y": 2372,
+        "pinned": false
+      },
+      "code.6e677d1af4b037c9": {
+        "x": 4724.041324376358,
+        "y": 576,
+        "pinned": false
+      },
+      "field:upload:in:actor": {
+        "x": 2021.9887441198173,
+        "y": 817,
+        "pinned": false
+      },
+      "field:upload:in:name": {
+        "x": 3381.7438031259694,
+        "y": 1006,
+        "pinned": false
+      },
+      "field:upload:in:content_size": {
+        "x": 2710.5950425007754,
+        "y": 1006,
+        "pinned": false
+      },
+      "field:upload:out:file_id": {
+        "x": 6013.966232359453,
+        "y": 817,
+        "pinned": false
+      },
+      "field:upload:out:owner": {
+        "x": 4724.041324376358,
+        "y": 1006,
+        "pinned": false
+      },
+      "field:upload:out:name": {
+        "x": 4052.8925637511634,
+        "y": 1006,
+        "pinned": false
+      },
+      "db.share": {
+        "x": 697.1487606251939,
+        "y": 2372,
+        "pinned": false
+      },
+      "code.24cdb96f0e01ca5e": {
+        "x": 26,
+        "y": 576,
+        "pinned": false
+      },
+      "code.dd12587c6ebe1bb1": {
+        "x": 6737.487606251939,
+        "y": 576,
+        "pinned": false
+      },
+      "code.338b224b6f166a79": {
+        "x": 3381.7438031259694,
+        "y": 576,
+        "pinned": false
+      },
+      "field:share:in:actor": {
+        "x": 1522.9915580898632,
+        "y": 817,
+        "pinned": false
+      },
+      "field:share:in:file_id": {
+        "x": 5015.971860299544,
+        "y": 817,
+        "pinned": false
+      },
+      "field:share:in:recipient": {
+        "x": 7510.957790449316,
+        "y": 817,
+        "pinned": false
+      },
+      "field:share:out:file_id": {
+        "x": 5514.969046329498,
+        "y": 817,
+        "pinned": false
+      },
+      "field:share:out:recipient": {
+        "x": 8009.954976479271,
+        "y": 817,
+        "pinned": false
+      },
+      "field:share:out:state": {
+        "x": 2039.4462818755817,
+        "y": 1006,
+        "pinned": false
+      },
+      "field:share:out:revision": {
+        "x": 697.1487606251939,
+        "y": 1006,
+        "pinned": false
+      },
+      "code.fdc882a96e26f912": {
+        "x": 2039.4462818755817,
+        "y": 576,
+        "pinned": false
+      },
+      "code.2d0fba968befe8e9": {
+        "x": 5395.190085001551,
+        "y": 576,
+        "pinned": false
+      },
+      "field:read:in:actor": {
+        "x": 524.9971860299543,
+        "y": 817,
+        "pinned": false
+      },
+      "field:read:in:file_id": {
+        "x": 3518.98030220968,
+        "y": 817,
+        "pinned": false
+      },
+      "field:read:out:count": {
+        "x": 3019.983116179726,
+        "y": 817,
+        "pinned": false
+      },
+      "db.revoke": {
+        "x": 26,
+        "y": 2372,
+        "pinned": false
+      },
+      "code.46c14661548922c3": {
+        "x": 1368.2975212503877,
+        "y": 576,
+        "pinned": false
+      },
+      "code.e7570fd6ab05f362": {
+        "x": 7408.636366877133,
+        "y": 576,
+        "pinned": false
+      },
+      "code.60b0d89a81c9e44a": {
+        "x": 4052.8925637511634,
+        "y": 576,
+        "pinned": false
+      },
+      "field:revoke:in:actor": {
+        "x": 1023.9943720599086,
+        "y": 817,
+        "pinned": false
+      },
+      "field:revoke:in:file_id": {
+        "x": 4017.9774882396337,
+        "y": 817,
+        "pinned": false
+      },
+      "field:revoke:in:recipient": {
+        "x": 6512.963418389407,
+        "y": 817,
+        "pinned": false
+      },
+      "field:revoke:out:file_id": {
+        "x": 4516.974674269589,
+        "y": 817,
+        "pinned": false
+      },
+      "field:revoke:out:recipient": {
+        "x": 7011.9606044193615,
+        "y": 817,
+        "pinned": false
+      },
+      "field:revoke:out:state": {
+        "x": 1368.2975212503877,
+        "y": 1006,
+        "pinned": false
+      },
+      "field:revoke:out:revision": {
+        "x": 26,
+        "y": 1006,
+        "pinned": false
+      },
+      "db.list": {
+        "x": 7907.308695442475,
+        "y": 1670.5,
+        "pinned": false
+      },
+      "code.d404af1fab7556b5": {
+        "x": 2710.5950425007754,
+        "y": 576,
+        "pinned": false
+      },
+      "code.443b87aed036bffa": {
+        "x": 697.1487606251939,
+        "y": 576,
+        "pinned": false
+      },
+      "code.9f57adb327d759ec": {
+        "x": 6066.338845626745,
+        "y": 576,
+        "pinned": false
+      },
+      "field:list:in:actor": {
+        "x": 26,
+        "y": 817,
+        "pinned": false
+      },
+      "field:list:out:count": {
+        "x": 2520.985930149772,
+        "y": 817,
+        "pinned": false
+      },
+      "db.facts": {
+        "x": 1230.1198352393185,
+        "y": 1273,
+        "pinned": false
+      },
+      "code.50ae654d4260e164": {
+        "x": 558.9710746141245,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:in:actor": {
+        "x": 1901.2685958645125,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:in:file_id": {
+        "x": 3243.5661171149004,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:actor": {
+        "x": 2572.4173564897064,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:owner": {
+        "x": 4585.863638365288,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:recipient": {
+        "x": 5257.012398990482,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:active": {
+        "x": 3914.714877740094,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:timing": {
+        "x": 7270.458680866063,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:scope": {
+        "x": 6599.309920240869,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:facts:out:revision": {
+        "x": 5928.161159615675,
+        "y": 1291.5,
+        "pinned": false
+      },
+      "field:http.home:in:method": {
+        "x": 3827.860332247422,
+        "y": 2087,
+        "pinned": false
+      },
+      "field:http.home:in:route": {
+        "x": 4499.009092872616,
+        "y": 2087,
+        "pinned": false
+      },
+      "field:http.home:out:status": {
+        "x": 5170.15785349781,
+        "y": 2087,
+        "pinned": false
+      },
+      "code.759905501e184a8a": {
+        "x": 558.9710746141245,
+        "y": 2087,
+        "pinned": false
+      },
+      "field:http.upload:in:method": {
+        "x": 1230.1198352393185,
+        "y": 2087,
+        "pinned": false
+      },
+      "field:http.upload:in:route": {
+        "x": 1901.2685958645125,
+        "y": 2087,
+        "pinned": false
+      },
+      "field:http.upload:out:status": {
+        "x": 2572.4173564897064,
+        "y": 2087,
+        "pinned": false
+      },
+      "code.67cfd97725f287a9": {
+        "x": 4499.009092872616,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.share:in:method": {
+        "x": 5841.306614123004,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.share:in:route": {
+        "x": 6512.455374748198,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.share:in:file_id": {
+        "x": 5170.15785349781,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.share:out:status": {
+        "x": 7183.604135373392,
+        "y": 1828,
+        "pinned": false
+      },
+      "code.c54383296a450071": {
+        "x": 558.9710746141245,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.revoke:in:method": {
+        "x": 1901.2685958645125,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.revoke:in:route": {
+        "x": 2572.4173564897064,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.revoke:in:file_id": {
+        "x": 1230.1198352393185,
+        "y": 1828,
+        "pinned": false
+      },
+      "field:http.revoke:out:status": {
+        "x": 3243.5661171149004,
+        "y": 1828,
+        "pinned": false
+      },
+      "code.a57b37d7cd8b013c": {
+        "x": 4499.009092872616,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.received:in:method": {
+        "x": 5170.15785349781,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.received:in:route": {
+        "x": 5841.306614123004,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.received:out:status": {
+        "x": 6512.455374748198,
+        "y": 1569,
+        "pinned": false
+      },
+      "code.2f7251da638c0fb6": {
+        "x": 558.9710746141245,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.download:in:method": {
+        "x": 1901.2685958645125,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.download:in:route": {
+        "x": 2572.4173564897064,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.download:in:file_id": {
+        "x": 1230.1198352393185,
+        "y": 1569,
+        "pinned": false
+      },
+      "field:http.download:out:status": {
+        "x": 3243.5661171149004,
+        "y": 1569,
+        "pinned": false
+      },
+      "policy:active": {
+        "x": -375.5936680937423,
+        "y": 1053.0371269150112,
+        "pinned": false
+      },
+      "field:policy:active:in:bo_check": {
+        "x": -44.87749887372752,
+        "y": 1053.0371269150112,
+        "pinned": false
+      },
+      "field:policy:active:in:bo_basis": {
+        "x": -375.5936680937423,
+        "y": 722.3209576949964,
+        "pinned": false
+      },
+      "field:policy:active:out:value": {
+        "x": -706.309837313757,
+        "y": 1053.0371269150112,
+        "pinned": false
+      },
+      "field:policy:active:out:status": {
+        "x": -375.5936680937423,
+        "y": 1383.753296135026,
+        "pinned": false
+      },
+      "policy:actor": {
+        "x": -375.59366809374217,
+        "y": 0.8886192549668976,
+        "pinned": false
+      },
+      "field:policy:actor:in:bo_check": {
+        "x": -44.877498873727404,
+        "y": 0.8886192549668976,
+        "pinned": false
+      },
+      "field:policy:actor:in:bo_basis": {
+        "x": -375.59366809374217,
+        "y": -329.82754996504787,
+        "pinned": false
+      },
+      "field:policy:actor:out:value": {
+        "x": -706.3098373137569,
+        "y": 0.8886192549669367,
+        "pinned": false
+      },
+      "field:policy:actor:out:status": {
+        "x": -375.59366809374217,
+        "y": 331.60478847498166,
+        "pinned": false
+      },
+      "policy:is_owner": {
+        "x": 687.4582241249898,
+        "y": 3390.7940679725184,
+        "pinned": false
+      },
+      "field:policy:is_owner:in:bo_check": {
+        "x": 973.8668281117957,
+        "y": 3225.4359833625113,
+        "pinned": false
+      },
+      "field:policy:is_owner:in:bo_basis": {
+        "x": 687.4582241249898,
+        "y": 3060.0778987525036,
+        "pinned": false
+      },
+      "field:policy:is_owner:in:left": {
+        "x": 973.8668281117958,
+        "y": 3556.1521525825256,
+        "pinned": false
+      },
+      "field:policy:is_owner:in:right": {
+        "x": 687.4582241249898,
+        "y": 3721.510237192533,
+        "pinned": false
+      },
+      "field:policy:is_owner:out:value": {
+        "x": 401.0496201381838,
+        "y": 3225.435983362511,
+        "pinned": false
+      },
+      "field:policy:is_owner:out:status": {
+        "x": 401.0496201381838,
+        "y": 3556.152152582526,
+        "pinned": false
+      },
+      "policy:is_recipient": {
+        "x": -223.7291120624945,
+        "y": 2864.719814142496,
+        "pinned": false
+      },
+      "field:policy:is_recipient:in:bo_check": {
+        "x": 62.67949192431149,
+        "y": 2699.3617295324884,
+        "pinned": false
+      },
+      "field:policy:is_recipient:in:bo_basis": {
+        "x": -223.7291120624945,
+        "y": 2534.0036449224813,
+        "pinned": false
+      },
+      "field:policy:is_recipient:in:left": {
+        "x": 62.67949192431155,
+        "y": 3030.077898752503,
+        "pinned": false
+      },
+      "field:policy:is_recipient:in:right": {
+        "x": -223.7291120624945,
+        "y": 3195.435983362511,
+        "pinned": false
+      },
+      "field:policy:is_recipient:out:value": {
+        "x": -510.1377160493005,
+        "y": 2699.3617295324884,
+        "pinned": false
+      },
+      "field:policy:is_recipient:out:status": {
+        "x": -510.1377160493005,
+        "y": 3030.0778987525036,
+        "pinned": false
+      },
+      "policy:may_read": {
+        "x": -223.72911206249455,
+        "y": 3916.8683218025403,
+        "pinned": false
+      },
+      "field:policy:may_read:in:bo_check": {
+        "x": 106.98705715752021,
+        "y": 3916.8683218025403,
+        "pinned": false
+      },
+      "field:policy:may_read:in:bo_basis": {
+        "x": -223.72911206249455,
+        "y": 3586.1521525825256,
+        "pinned": false
+      },
+      "field:policy:may_read:out:value": {
+        "x": -554.4452812825093,
+        "y": 3916.8683218025403,
+        "pinned": false
+      },
+      "field:policy:may_read:out:status": {
+        "x": -223.72911206249455,
+        "y": 4247.584491022555,
+        "pinned": false
+      },
+      "policy:owner": {
+        "x": 535.593668093742,
+        "y": 526.962873084989,
+        "pinned": false
+      },
+      "field:policy:owner:in:bo_check": {
+        "x": 866.3098373137568,
+        "y": 526.962873084989,
+        "pinned": false
+      },
+      "field:policy:owner:in:bo_basis": {
+        "x": 535.593668093742,
+        "y": 196.24670386497428,
+        "pinned": false
+      },
+      "field:policy:owner:out:value": {
+        "x": 204.8774988737273,
+        "y": 526.962873084989,
+        "pinned": false
+      },
+      "field:policy:owner:out:status": {
+        "x": 535.593668093742,
+        "y": 857.6790423050038,
+        "pinned": false
+      },
+      "policy:recipient": {
+        "x": 535.5936680937422,
+        "y": 1579.111380745033,
+        "pinned": false
+      },
+      "field:policy:recipient:in:bo_check": {
+        "x": 866.3098373137569,
+        "y": 1579.111380745033,
+        "pinned": false
+      },
+      "field:policy:recipient:in:bo_basis": {
+        "x": 535.5936680937422,
+        "y": 1248.3952115250183,
+        "pinned": false
+      },
+      "field:policy:recipient:out:value": {
+        "x": 204.8774988737274,
+        "y": 1579.111380745033,
+        "pinned": false
+      },
+      "field:policy:recipient:out:status": {
+        "x": 535.5936680937422,
+        "y": 1909.8275499650479,
+        "pinned": false
+      },
+      "code:symbol:01fc565dfb3ed18f6b561385": {
+        "x": 851.1181821803855,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:b83e78f85bdfcb9ab7c937b8": {
+        "x": 3535.713224681161,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:afad41df87cf69fb3c364df2": {
+        "x": 2864.564464055967,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:dff6661b3a8752219116bc36": {
+        "x": 5549.159506556743,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:9a7db9663e1e9dcdca6ae0af": {
+        "x": 4206.861985306355,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:8d8bc326cd203706736d4f35": {
+        "x": 2193.415703430773,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:7870d81b99f5f658f55e34c5": {
+        "x": 1522.2669428055794,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:d1dfb9305dc76221c992ce89": {
+        "x": 6220.308267181937,
+        "y": 291,
+        "pinned": false
+      },
+      "code:symbol:bf5f2cfce6ffbd28f1ef07a1": {
+        "x": 4878.010745931549,
+        "y": 291,
+        "pinned": false
+      }
+    },
+    "open": [
+      "upload",
+      "share",
+      "read",
+      "revoke",
+      "list",
+      "fact:actor-id",
+      "fact:owner-id",
+      "fact:recipient-id",
+      "fact:active-grant",
+      "guard:grant:may_manage",
+      "policy-predicate:same_identity",
+      "policy-operation:manage",
+      "policy-operation:read",
+      "facts",
+      "http.home",
+      "http.upload",
+      "http.share",
+      "http.revoke",
+      "http.received",
+      "http.download",
+      "policy:network",
+      "code:symbol:3e14f884f4aa21d540f9ad3c",
+      "policy:active",
+      "policy:actor",
+      "policy:is_owner",
+      "policy:is_recipient",
+      "policy:may_read",
+      "policy:owner",
+      "policy:recipient"
+    ],
+    "nodes": [
+      "business-network:sharing",
+      "upload",
+      "share",
+      "read",
+      "revoke",
+      "list",
+      "object:grant",
+      "object:actor",
+      "fact:actor-id",
+      "fact:owner-id",
+      "fact:recipient-id",
+      "fact:active-grant",
+      "state-model:grant",
+      "state:grant:inactive",
+      "state:grant:active",
+      "event:grant:share",
+      "event:grant:revoke",
+      "guard:grant:may_manage",
+      "transition:grant:grant-share",
+      "transition:grant:grant-revoke",
+      "transition:grant:grant-replace",
+      "policy-predicate:same_identity",
+      "policy:active",
+      "policy:actor",
+      "policy:is_owner",
+      "policy:is_recipient",
+      "policy:may_read",
+      "policy:owner",
+      "policy:recipient",
+      "policy-operation:manage",
+      "policy-operation:read",
+      "facts",
+      "inactive",
+      "active",
+      "http.home",
+      "http.upload",
+      "http.share",
+      "http.revoke",
+      "http.received",
+      "http.download",
+      "policy:network",
+      "policy:function:same_identity",
+      "db:files:store",
+      "db:files:table%3Afiles",
+      "db:files:table%3Afiles:field:id",
+      "db:files:table%3Afiles:field:name",
+      "db:files:table%3Afiles:field:owner",
+      "db:files:table%3Agrants",
+      "db:files:table%3Agrants:field:active",
+      "db:files:table%3Agrants:field:file_id",
+      "db:files:table%3Agrants:field:recipient",
+      "db:files:table%3Agrants:field:revision",
+      "db.upload",
+      "db.share",
+      "db.revoke",
+      "db.list",
+      "db.facts",
+      "support:app.py::create_app.denied",
+      "support:app.py::create_app.missing",
+      "code.6e677d1af4b037c9",
+      "code.24cdb96f0e01ca5e",
+      "code.dd12587c6ebe1bb1",
+      "code.338b224b6f166a79",
+      "code.fdc882a96e26f912",
+      "code.2d0fba968befe8e9",
+      "code.46c14661548922c3",
+      "code.e7570fd6ab05f362",
+      "code.60b0d89a81c9e44a",
+      "code.d404af1fab7556b5",
+      "code.443b87aed036bffa",
+      "code.9f57adb327d759ec",
+      "code.50ae654d4260e164",
+      "code.759905501e184a8a",
+      "code.67cfd97725f287a9",
+      "code.c54383296a450071",
+      "code.a57b37d7cd8b013c",
+      "code.2f7251da638c0fb6",
+      "code:file:49dd0aa9e32828655ab551e8",
+      "code:file:4b38be2b7dc21f9b17d2666c",
+      "code:directory:7299b59de0b5dad3b622afc3",
+      "code:symbol:3e14f884f4aa21d540f9ad3c",
+      "code:symbol:01fc565dfb3ed18f6b561385",
+      "code:symbol:b83e78f85bdfcb9ab7c937b8",
+      "code:symbol:afad41df87cf69fb3c364df2",
+      "code:symbol:dff6661b3a8752219116bc36",
+      "code:symbol:9a7db9663e1e9dcdca6ae0af",
+      "code:symbol:8d8bc326cd203706736d4f35",
+      "code:symbol:7870d81b99f5f658f55e34c5",
+      "code:symbol:d1dfb9305dc76221c992ce89",
+      "code:symbol:bf5f2cfce6ffbd28f1ef07a1",
+      "code:symbol:b14be48ec016845bbf857512",
+      "code:symbol:b24de73e894f63be81ef8761",
+      "code:symbol:36cdad30cc5ad6e2b5af632e",
+      "code:symbol:44ab87502dc49a335ee97acb",
+      "code:symbol:1ac4f1ecae4c9c1946d33785",
+      "code:symbol:464843d79a8d87b1aec2a378",
+      "code:symbol:f3a45c7bce1007a62d6bb0a8",
+      "code:symbol:c6ca04471fb04066fcc4588e",
+      "code:symbol:41305c6cc8e1b5e3ea7541a3",
+      "code:symbol:2d1baf22920362510869b0f6",
+      "code:symbol:6b3ba1f897f29f89bdf2fa38",
+      "code:import:092e4aafa24781433c7666c2",
+      "code:import:104f18a432814bebec882ec4",
+      "code:import:2c94bae9152abdb16c7caae2",
+      "code:import:2d60764b0bf127cdfc66937c",
+      "code:import:30a01d3dd84fcfda7bbeeb01",
+      "code:import:3c0dccb1fa0f0991f801b192",
+      "code:import:40bead15f1733d67c652582c",
+      "code:import:477bab62a96de8f69f5e1683",
+      "code:import:496ab628c86475f6aca6e1b7",
+      "code:import:64af5d0257829a76f78d4321",
+      "code:import:7589b7f504d7f0876d6c2098",
+      "code:import:8550eb21202504be4cf0c87a",
+      "code:import:8709d6f169149d1911cd9fb7",
+      "code:import:8bf35377cec3f101a189e369",
+      "code:import:8e4206a73ee0d6381680d1d8",
+      "code:import:93bb211038c5f85f825c9e4f",
+      "code:import:945805848a15f50a332b55ce",
+      "code:import:a5915b117bf5dc5db2184dff",
+      "code:import:a66b359efe9ea7b042c6dc10",
+      "code:import:b1eb6848d39b7a63383d5f2b",
+      "code:import:b6806b3937caef97a6dd9746",
+      "code:import:c017fc5596bc0859956f2f8c",
+      "code:import:c8e386f385bd299a887fe76e",
+      "code:import:d98e792b36622482cd7ee9f1",
+      "code:import:d9c736c665fae20e30d2f66a",
+      "code:import:e3f5c8c0ee377362c28fae8e",
+      "code:file:b5eb0c667b752689fd8665df",
+      "code:file:3617687b68b64689ab2c46dd",
+      "code:file:97e38027599af87f69d17058",
+      "code:file:afe18a31347d4e7f27bac43a",
+      "code:directory:b826df814ec6b3ac3a73a15c",
+      "code:file:0d56dc1401e660debb93009b",
+      "code:file:c711948d1f9084372db32575",
+      "code:file:0c878e012f88804758d8a771",
+      "code:file:1bdd44195a4ab237b9b6f0e2",
+      "code:file:db73bbf64212489a156ffd56",
+      "code:file:416abf3901272b045ed72b29",
+      "code:file:3a86fe4bf5023ef10a5b2023",
+      "code:file:dfe826d65bd8ebf4f8783d86",
+      "code:file:ee0cd362c73f836a8e6c1b86",
+      "code:file:978ac4e82e4756d463e0c480",
+      "code:directory:fe82cb229e29dfc87a309c8d",
+      "code:file:671da04a0728968ddb749381",
+      "code:directory:68f05093bc600659c0aecd26",
+      "code:endpoint:43b2043bda8d5c3c89a4d8bc",
+      "code:endpoint:a7b02ce1099441eaedf11342",
+      "code:endpoint:d75a64a39e86cdd7033e90e3",
+      "code:endpoint:81ea93d1601078137dc29352",
+      "code:endpoint:eeac761459e6208e1ec62861",
+      "code:endpoint:179a8ee56fbc7816ec075ec4",
+      "field:upload:in:actor",
+      "field:upload:in:name",
+      "field:upload:in:content_size",
+      "field:upload:out:file_id",
+      "field:upload:out:owner",
+      "field:upload:out:name",
+      "field:share:in:actor",
+      "field:share:in:file_id",
+      "field:share:in:recipient",
+      "field:share:out:file_id",
+      "field:share:out:recipient",
+      "field:share:out:state",
+      "field:share:out:revision",
+      "field:read:in:actor",
+      "field:read:in:file_id",
+      "field:read:out:count",
+      "field:revoke:in:actor",
+      "field:revoke:in:file_id",
+      "field:revoke:in:recipient",
+      "field:revoke:out:file_id",
+      "field:revoke:out:recipient",
+      "field:revoke:out:state",
+      "field:revoke:out:revision",
+      "field:list:in:actor",
+      "field:list:out:count",
+      "field:policy:active:in:bo_check",
+      "field:policy:active:in:bo_basis",
+      "field:policy:active:out:value",
+      "field:policy:active:out:status",
+      "field:policy:actor:in:bo_check",
+      "field:policy:actor:in:bo_basis",
+      "field:policy:actor:out:value",
+      "field:policy:actor:out:status",
+      "field:policy:is_owner:in:bo_check",
+      "field:policy:is_owner:in:bo_basis",
+      "field:policy:is_owner:in:left",
+      "field:policy:is_owner:in:right",
+      "field:policy:is_owner:out:value",
+      "field:policy:is_owner:out:status",
+      "field:policy:is_recipient:in:bo_check",
+      "field:policy:is_recipient:in:bo_basis",
+      "field:policy:is_recipient:in:left",
+      "field:policy:is_recipient:in:right",
+      "field:policy:is_recipient:out:value",
+      "field:policy:is_recipient:out:status",
+      "field:policy:may_read:in:bo_check",
+      "field:policy:may_read:in:bo_basis",
+      "field:policy:may_read:out:value",
+      "field:policy:may_read:out:status",
+      "field:policy:owner:in:bo_check",
+      "field:policy:owner:in:bo_basis",
+      "field:policy:owner:out:value",
+      "field:policy:owner:out:status",
+      "field:policy:recipient:in:bo_check",
+      "field:policy:recipient:in:bo_basis",
+      "field:policy:recipient:out:value",
+      "field:policy:recipient:out:status",
+      "field:facts:in:actor",
+      "field:facts:in:file_id",
+      "field:facts:out:actor",
+      "field:facts:out:owner",
+      "field:facts:out:recipient",
+      "field:facts:out:active",
+      "field:facts:out:timing",
+      "field:facts:out:scope",
+      "field:facts:out:revision",
+      "field:http.home:in:method",
+      "field:http.home:in:route",
+      "field:http.home:out:status",
+      "field:http.upload:in:method",
+      "field:http.upload:in:route",
+      "field:http.upload:out:status",
+      "field:http.share:in:method",
+      "field:http.share:in:route",
+      "field:http.share:in:file_id",
+      "field:http.share:out:status",
+      "field:http.revoke:in:method",
+      "field:http.revoke:in:route",
+      "field:http.revoke:in:file_id",
+      "field:http.revoke:out:status",
+      "field:http.received:in:method",
+      "field:http.received:in:route",
+      "field:http.received:out:status",
+      "field:http.download:in:method",
+      "field:http.download:in:route",
+      "field:http.download:in:file_id",
+      "field:http.download:out:status",
+      "field:db.upload:in:operation",
+      "field:db.upload:in:statement",
+      "field:db.upload:in:parameters",
+      "field:db.upload:out:status",
+      "field:db.upload:out:duration_ms",
+      "field:db.upload:out:rows",
+      "field:db.upload:out:rows_known",
+      "field:db.upload:out:result",
+      "field:db.upload:out:before",
+      "field:db.upload:out:error_type",
+      "field:db.upload:out:transaction_id",
+      "field:db.upload:out:targets",
+      "field:db.upload:out:unknown_targets",
+      "field:db.upload:out:input_count",
+      "field:db.upload:out:output_count",
+      "field:db.upload:out:target_source",
+      "field:db.upload:out:target_access",
+      "field:db.share:in:operation",
+      "field:db.share:in:statement",
+      "field:db.share:in:parameters",
+      "field:db.share:out:status",
+      "field:db.share:out:duration_ms",
+      "field:db.share:out:rows",
+      "field:db.share:out:rows_known",
+      "field:db.share:out:result",
+      "field:db.share:out:before",
+      "field:db.share:out:error_type",
+      "field:db.share:out:transaction_id",
+      "field:db.share:out:targets",
+      "field:db.share:out:unknown_targets",
+      "field:db.share:out:input_count",
+      "field:db.share:out:output_count",
+      "field:db.share:out:target_source",
+      "field:db.share:out:target_access",
+      "field:db.revoke:in:operation",
+      "field:db.revoke:in:statement",
+      "field:db.revoke:in:parameters",
+      "field:db.revoke:out:status",
+      "field:db.revoke:out:duration_ms",
+      "field:db.revoke:out:rows",
+      "field:db.revoke:out:rows_known",
+      "field:db.revoke:out:result",
+      "field:db.revoke:out:before",
+      "field:db.revoke:out:error_type",
+      "field:db.revoke:out:transaction_id",
+      "field:db.revoke:out:targets",
+      "field:db.revoke:out:unknown_targets",
+      "field:db.revoke:out:input_count",
+      "field:db.revoke:out:output_count",
+      "field:db.revoke:out:target_source",
+      "field:db.revoke:out:target_access",
+      "field:db.list:in:operation",
+      "field:db.list:in:statement",
+      "field:db.list:in:parameters",
+      "field:db.list:out:status",
+      "field:db.list:out:duration_ms",
+      "field:db.list:out:rows",
+      "field:db.list:out:rows_known",
+      "field:db.list:out:result",
+      "field:db.list:out:before",
+      "field:db.list:out:error_type",
+      "field:db.list:out:transaction_id",
+      "field:db.list:out:targets",
+      "field:db.list:out:unknown_targets",
+      "field:db.list:out:input_count",
+      "field:db.list:out:output_count",
+      "field:db.list:out:target_source",
+      "field:db.list:out:target_access",
+      "field:db.facts:in:operation",
+      "field:db.facts:in:statement",
+      "field:db.facts:in:parameters",
+      "field:db.facts:out:status",
+      "field:db.facts:out:duration_ms",
+      "field:db.facts:out:rows",
+      "field:db.facts:out:rows_known",
+      "field:db.facts:out:result",
+      "field:db.facts:out:before",
+      "field:db.facts:out:error_type",
+      "field:db.facts:out:transaction_id",
+      "field:db.facts:out:targets",
+      "field:db.facts:out:unknown_targets",
+      "field:db.facts:out:input_count",
+      "field:db.facts:out:output_count",
+      "field:db.facts:out:target_source",
+      "field:db.facts:out:target_access"
+    ]
+  },
+  "preferences_sha256": "5f108eb14dea21e629a5a2b370eed91154414d014d1fd16852b741c4314d0c1c"
+}

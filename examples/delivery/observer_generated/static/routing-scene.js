@@ -3,7 +3,15 @@ import { edgePorts } from "./layout.js";
 import { regionPort, regionVolume } from "./edge-routing.js";
 import { layerOf } from "./graph-layers.js";
 import { clearScopePorts } from "./routing-ports.js";
-export function planarScene(graph, presentation, style, scale, bundling = false) {
+export function planarScene(
+  graph,
+  presentation,
+  style,
+  scale,
+  bundling = false,
+  labels = [],
+  bands = [],
+) {
   const obstacles = [];
   for (const id of presentation.glyphs) {
     const b = graph.byId.get(id);
@@ -30,6 +38,20 @@ export function planarScene(graph, presentation, style, scale, bundling = false)
         r: r.radius,
         level: 0,
       });
+  // The renderer supplies its final caption rectangles. Routing and painting
+  // therefore use the same label placement, including selected/focused labels.
+  for (const [i, label] of labels.entries())
+    if ([label.x, label.y, label.w, label.h].every(Number.isFinite) && label.w > 0 && label.h > 0)
+      obstacles.push({
+        key: `label:${label.id}:${i}`,
+        id: label.id,
+        kind: "label",
+        x: label.x + label.w / 2,
+        y: label.y + label.h / 2,
+        w: label.w,
+        h: label.h,
+        level: 0,
+      });
   const edges = presentation.edges.map((e) => {
     const { start, end } = edgePorts(graph, e);
     return {
@@ -50,6 +72,14 @@ export function planarScene(graph, presentation, style, scale, bundling = false)
     style,
     bundling,
     spatial: false,
+    channelGap: Math.max(22, 8 / Math.max(0.05, scale)),
+    // Match the visible, user-adjustable band bounds; channels may not borrow
+    // a neighboring semantic plane's space or sit on a separator.
+    channelRanges: bands.map((band) => ({
+      layer: band.id,
+      top: band.top + Math.max(12, 6 / Math.max(0.05, scale)),
+      bottom: band.bottom - Math.max(12, 6 / Math.max(0.05, scale)),
+    })),
     obstacles,
     edges: clearScopePorts(edges, obstacles),
     parents: graph.boxes.map((b) => ({

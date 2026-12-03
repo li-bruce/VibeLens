@@ -1,7 +1,8 @@
 /** Horizontal 2D bands. All objects here are geometry, never model entities. */
 import { layers, layerOf } from "./graph-layers.js";
 import { selfRelationOwners } from "./containment-semantics.js";
-import { conceptOrderEdges, unitOrderEdges } from "./concept-flow-layout.js";
+import { unitOrderEdges } from "./concept-flow-layout.js";
+import { layoutOrderEdges, evidenceMemberships, layoutFootprint } from "./layout-evidence.js";
 import { layoutSets } from "./set-layout.js";
 import { proximityOrder, proximityNeighbors } from "./proximity-layout.js";
 import { alignLayerSets } from "./cross-layer-layout.js";
@@ -184,24 +185,50 @@ async function place(elk, items, edges, width, algorithm) {
     const units = [...components].map(([id, members]) => {
       // A large independent branch rank can use several columns. No edge may
       // connect members within that rank; cycles and dependent ranks stay ELK-owned.
-      const ranks = new Map();
-      for (const item of members) {
-        const key = Math.round(item.x);
-        if (!ranks.has(key)) ranks.set(key, []);
-        ranks.get(key).push(item);
+      // ELK centers different-width vertices inside one rank, so identical
+      // ranks do not necessarily share an x coordinate. Partition by occupied
+      // horizontal intervals; rounding x would split siblings and recenter
+      // them onto the same point (notably parallel state transitions).
+      const ranks = [];
+      let rightEdge = -Infinity;
+      for (const item of [...members].sort((a, b) => a.x - b.x)) {
+        if (!ranks.length || item.x >= rightEdge - 0.01) {
+          ranks.push([]);
+          rightEdge = -Infinity;
+        }
+        ranks.at(-1).push(item);
+        rightEdge = Math.max(rightEdge, item.x + item.width);
       }
       let extra = 0;
-      for (const [, rank] of [...ranks].sort((a, b) => a[0] - b[0])) {
+      for (const rank of ranks) {
         const ids = new Set(rank.map((item) => item.id));
         const left = Math.min(...rank.map((item) => item.x)),
           right = Math.max(...rank.map((item) => item.x + item.width));
         rank.forEach((item) => {
           item.x += extra;
         });
-        if (rank.length < 5 || edges.some((edge) => ids.has(edge.from) && ids.has(edge.to)))
+        const rankHeight =
+          Math.max(...rank.map((item) => item.y + item.height)) -
+          Math.min(...rank.map((item) => item.y));
+        const tall = rankHeight > Math.max(360, width / 2);
+        if (
+          (rank.length < 5 && !tall) ||
+          rank.length < 2 ||
+          edges.some((edge) => ids.has(edge.from) && ids.has(edge.to))
+        )
           continue;
         rank.sort((a, b) => a.y - b.y);
-        const points = shelves(rank, Math.max(right - left, Math.min(width * 0.65, 900)));
+        // A few expanded functions can be taller than dozens of glyphs. Size
+        // their independent rank from occupied area, not just item count.
+        const rankArea = rank.reduce(
+          (sum, item) => sum + (item.width + gutter) * (item.height + gutter),
+          0,
+        );
+        const packingWidth = Math.max(
+          right - left,
+          Math.min(width, Math.max(900, Math.sqrt(rankArea * 2))),
+        );
+        const points = shelves(rank, packingWidth);
         const bounds = dimensions(rank, points),
           top = Math.min(...rank.map((item) => item.y));
         rank.forEach((item) =>
@@ -212,6 +239,16 @@ async function place(elk, items, edges, width, algorithm) {
         );
         extra += Math.max(0, bounds.w - (right - left));
       }
+      // Repacking a wide output rank shortens it. Recenter every rank against
+      // that new height; retaining ELK's old y offsets leaves large empty strips
+      // above inputs and pushes the owner below its newly compact outputs.
+      const rankBounds = ranks.map((rank) => ({
+        rank,
+        bounds: union(rank.map((item) => ({ ...item, w: item.width, h: item.height }))),
+      }));
+      const height = Math.max(...rankBounds.map(({ bounds }) => bounds.h));
+      for (const { rank, bounds } of rankBounds)
+        for (const item of rank) item.y += (height - bounds.h) / 2 - bounds.y;
       const bounds = union(members.map((item) => ({ ...item, w: item.width, h: item.height })));
       return { id, width: bounds.w, height: bounds.h, members, bounds };
     });
@@ -235,6 +272,24 @@ function dimensions(items, points) {
   return union(items.map((i) => ({ ...points.get(i.id), w: i.width, h: i.height })));
 }
 
+/** Choose a compact landscape shelf arrangement for independent groups. A
+ * bounded search absorbs row-packing waste from unequal expanded containers;
+ * it never wraps a dependent call chain or changes the order inside a group.
+ */
+function packBand(items, width, aspect, limit) {
+  let best;
+  const area = items.reduce((sum, item) => sum + item.width * item.height, 0);
+  for (const factor of [0.8, 1, 1.15, 1.3, 1.45]) {
+    const points = shelves(items, Math.min(limit, width * factor)),
+      bounds = dimensions(items, points);
+    const shape = Math.abs(Math.log(bounds.w / Math.max(1, bounds.h) / aspect));
+    const waste = (bounds.w * bounds.h) / Math.max(1, area);
+    const score = shape + waste * 0.12;
+    if (!best || score < best.score) best = { points, score };
+  }
+  return best.points;
+}
+
 /** Position whole same-plane subtrees in wide rows. Directed dependencies retain
  * their order; generic children use rows rather than radial placement. Pins and
  * the clicked expansion anchor override the ideal arrangement.
@@ -242,17 +297,24 @@ function dimensions(items, points) {
 export async function horizontalPositions(elk, graph, state, options = {}) {
   if (!graph.boxes.length) return {};
   const tree = bandHierarchy(graph),
-    order = conceptOrderEdges(graph),
+    order = layoutOrderEdges(graph),
     neighbors = proximityNeighbors(graph.edges);
+  const footprints = new Map(
+    graph.boxes.map((box) => [box.id, layoutFootprint(box, options.footprints)]),
+  );
   const layerIds = new Set(graph.boxes.map((b) => layerOf(b.node)));
   const aspect = Math.max(1.5, Math.min(4, (options.width || 1400) / (options.height || 700)));
-  const area = graph.boxes.reduce((n, b) => n + (b.w + gutter) * (b.h + gutter), 0);
-  const width = Math.max(800, Math.min(6000, Math.sqrt(area * aspect) + layerIds.size * 90));
+  const area = [...footprints.values()].reduce(
+    (n, box) => n + (box.w + gutter) * (box.h + gutter),
+    0,
+  );
+  const width = Math.max(1000, Math.min(4000, Math.sqrt(area * aspect) + layerIds.size * 90));
   const algorithm = state.algorithm || "sets",
     templates = new Map();
   const self = selfRelationOwners(graph);
   async function build(id) {
     const b = graph.byId.get(id),
+      footprint = footprints.get(id),
       childIds = tree.children.get(id) || [];
     const children = [];
     for (const child of childIds) children.push(await build(child));
@@ -261,32 +323,41 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
         id,
         node: b.node,
         type: b.type,
-        width: b.w,
-        height: b.h,
+        width: footprint.w,
+        height: footprint.h,
         items: [{ id, x: 0, y: 0 }],
       };
       templates.set(id, leaf);
       return leaf;
     }
-    const ranked = proximityOrder(children, neighbors);
+    // An expanded owner remains a real participant when internal edges use it.
+    // Include that vertex in the local solve so input -> owner -> output is not
+    // discarded by child-only coarsening. No synthetic model node is needed.
+    const local = self.has(id)
+      ? [
+          ...children,
+          {
+            id,
+            node: b.node,
+            width: footprint.w,
+            height: footprint.h,
+            items: [{ id, x: 0, y: 0 }],
+          },
+        ]
+      : children;
+    const ranked = proximityOrder(local, neighbors);
     const edges = unitOrderEdges(ranked, order, tree.parents);
     const points = await place(elk, ranked, edges, width - inset * 2, algorithm);
-    const bounds = dimensions(ranked, points),
-      own = self.has(id) ? b.w + gutter : 0;
-    const items = [
-      {
-        id,
-        x: (bounds.w + inset * 2 + own - b.w) / 2,
-        y: self.has(id) ? inset : (bounds.h - b.h) / 2 + inset,
-      },
-    ];
-    if (self.has(id)) items[0].x = inset;
+    const bounds = dimensions(ranked, points);
+    const items = self.has(id)
+      ? []
+      : [{ id, x: (bounds.w + inset * 2 - b.w) / 2, y: (bounds.h - b.h) / 2 + inset }];
     for (const child of ranked) {
       const p = points.get(child.id);
       items.push(
         ...child.items.map((item) => ({
           ...item,
-          x: item.x + p.x - bounds.x + inset + own,
+          x: item.x + p.x - bounds.x + inset,
           y: item.y + p.y - bounds.y + inset,
         })),
       );
@@ -295,8 +366,8 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
       id,
       node: b.node,
       type: b.type,
-      width: bounds.w + inset * 2 + own,
-      height: Math.max(bounds.h, self.has(id) ? b.h : 0) + inset + footer,
+      width: bounds.w + inset * 2,
+      height: bounds.h + inset + footer,
       items,
     };
     templates.set(id, value);
@@ -304,8 +375,14 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
   }
   for (const id of tree.roots) await build(id);
   const roots = tree.roots.map((id) => templates.get(id));
-  const groups = layoutSets(roots),
-    rootOrder = unitOrderEdges(roots, order, tree.parents);
+  const rootOrder = unitOrderEdges(roots, order, tree.parents),
+    groups = layoutSets(roots, evidenceMemberships(roots, rootOrder)),
+    groupOf = new Map(groups.flatMap((group) => group.members.map((unit) => [unit.id, group.id])));
+  const groupOrder = rootOrder.flatMap((edge) => {
+    const from = groupOf.get(edge.from),
+      to = groupOf.get(edge.to);
+    return from !== to ? [{ ...edge, from, to }] : [];
+  });
   for (const group of groups) {
     const members = proximityOrder(group.members, neighbors),
       ids = new Set(members.map((i) => i.id));
@@ -330,7 +407,21 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
   for (const layer of sequence) {
     const members = groups.filter((g) => g.layer === layer);
     if (!members.length) continue;
-    const positions = shelves(members, width);
+    const groupIds = new Set(members.map((group) => group.id));
+    // Expanded subtrees have their own margins and local call ranks. Their
+    // actual area, rather than the original glyph area, determines the band
+    // width. Otherwise two readable groups are each almost as wide as the old
+    // limit and become a very tall one-column stack at overview zoom.
+    const groupArea = members.reduce(
+      (sum, group) => sum + (group.width + gutter) * (group.height + gutter),
+      0,
+    );
+    const bandWidth = Math.max(width, Math.min(width * 2.5, Math.sqrt(groupArea * aspect)));
+    const edges = groupOrder.filter((edge) => groupIds.has(edge.from) && groupIds.has(edge.to));
+    const positions =
+      !edges.length && algorithm !== "sets-align"
+        ? packBand(members, bandWidth, aspect, width * 2.5)
+        : await place(elk, members, edges, bandWidth, algorithm);
     const bounds = dimensions(members, positions);
     for (const group of members) {
       const p = positions.get(group.id);
@@ -350,8 +441,15 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
   // Spread centers horizontally toward the available viewport aspect; glyph and
   // text sizes stay unchanged. This is spacing, not a stretched canvas transform.
   const extent = union(graph.boxes.map((b) => ({ ...result[b.id], w: b.w, h: b.h })));
-  const spread = Math.max(1, Math.min(4, (extent.h * aspect) / Math.max(1, extent.w)));
-  for (const p of Object.values(result)) p.x = extent.x + (p.x - extent.x) * spread;
+  const spread =
+    layerIds.size > 1 ? Math.max(1, Math.min(4, (extent.h * aspect) / Math.max(1, extent.w))) : 1;
+  // Spread root units, keeping their local call/parameter geometry compact.
+  // A one-plane view should wrap into readable rows instead of widening until
+  // automatic fit makes every label tiny.
+  for (const root of roots) {
+    const delta = (result[root.id].x - extent.x) * (spread - 1);
+    for (const item of root.items) result[item.id].x += delta;
+  }
   // Translate the entire proposed layout around the current point of attention.
   // This keeps the camera unchanged when a child row becomes wider on expansion.
   const anchor = options.anchor || graph.boxes.find((b) => state.positions[b.id]?.pinned)?.id;
@@ -386,8 +484,8 @@ export async function horizontalPositions(elk, graph, state, options = {}) {
     union(
       root.items.map(({ id }) => ({
         ...result[id],
-        w: graph.byId.get(id).w + inset * 2,
-        h: graph.byId.get(id).h + footer,
+        w: footprints.get(id).w + inset * 2,
+        h: footprints.get(id).h + footer,
       })),
     );
   const held = (root) => root.items.some((i) => i.id === anchor || state.positions[i.id]?.pinned);

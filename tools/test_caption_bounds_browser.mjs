@@ -87,12 +87,20 @@ try {
   assert.ok(Math.abs(before.camera.scale - 0.40779422018348793) < 1e-6);
   async function check(label) {
     const captions = await page.evaluate(() => graphDebug.planarCaptions);
+    const camera = (await geometry()).camera;
+    // Labels can now move independently to avoid other labels/glyphs. Check
+    // their actual reserved rectangle and bounded distance from the owner;
+    // graph positions, camera, overlap and pointer assertions remain below.
+    results.push({ label, camera, captions });
     assert.ok(captions.length >= 8);
     for (const a of captions) {
       assert.ok(
-        a.x >= a.node.x - 0.1 && a.x + a.w <= a.node.x + a.node.w + 0.1,
-        a.id + " exceeds horizontal bounds",
+        a.x >= a.placement.x - 0.1 && a.x + a.w <= a.placement.x + a.placement.w + 0.1,
+        a.id + " exceeds its reserved horizontal bounds",
       );
+      assert.ok(Math.abs(a.placement.x - a.preferred.x) * camera.scale <= 84.1);
+      assert.ok(Math.abs(a.placement.y - a.preferred.y) * camera.scale <= 84.1);
+      assert.ok(a.w <= Math.max(a.node.w - 12, 84 / camera.scale) + 0.1);
       assert.ok(a.y + a.h <= a.limitBottom + 0.1, a.id + " exceeds vertical bounds");
       for (const b of captions) {
         if (a.id >= b.id) continue;
@@ -106,7 +114,6 @@ try {
       pair.some((c) => c.text !== c.raw),
       "Actual long caption should wrap or truncate",
     );
-    results.push({ label, camera: (await geometry()).camera, captions });
   }
   await check("Original discovery camera, explained names");
   await page.screenshot({ path: path.join(out, "discovery-2d.png") });

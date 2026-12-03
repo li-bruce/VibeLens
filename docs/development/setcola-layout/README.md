@@ -70,6 +70,29 @@ where it expresses a real dependency or where width is exhausted.
 
 ## Routing in horizontal bands
 
+Implementation bands now use declared calls and parameter input/output direction
+to form local connected groups. Expanded owners participate in their own local
+solve, so an input, function and output can remain readable as a chain. Source
+bindings and containment do not become execution order. Relation classification
+uses the same canonical type as the renderer. Independent parameter ranks wrap
+across wide shelves; group footprints determine the space reserved for expansion.
+
+Caption placement and routing share measured text rectangles. The bounded label
+search retains every name, keeps it near its owner, and reports unresolved
+collisions when saved/manual geometry leaves no room. Labels can move without
+moving their nodes. Node names and expanded-region titles use the same planner
+on every 2D semantic layer. Routing treats those rectangles as hard obstacles.
+
+Long same-row links receive stable upper/lower interval tracks. Disjoint links
+reuse tracks; only compatible bus relationships share a trunk. Tracks respect
+the visible layer's current bounds. Overflow uses the existing obstacle solver
+and remains visible in diagnostics. Straight mode remains straight. This track
+allocator is currently planar; existing 3D routes retain their own geometry.
+
+[Call-group readability checks and before/after screenshots](../../review/readability-20261203/README.md)
+cover all seven views, measured labels, complete route identity and preserved
+manual layouts.
+
 The edge selector offers straight, curve, orthogonal, rounded elbows and bus.
 Rounded elbows preserve certified obstacle clearance. Bus grouping prefers
 actual shared sources/targets, partitions by relation type, semantic layer pair
@@ -132,6 +155,10 @@ composed within a layer before layers are stacked vertically in 2D.
 |---|---|
 | `set-layout.js` | Temporary sets, local constraints, composition and visible envelopes |
 | `band-layout.js` | Horizontal 2D subtree packing, layer bands and rectangular bounds |
+| `layout-evidence.js` | Canonical call/value/parameter ordering and temporary connected sets |
+| `caption-plan.js` | Measured node and region caption blocks, with a stable geometry cache |
+| `label-placement.js` | Bounded, deterministic collision avoidance without moving owners |
+| `routing-channels.js` | Interval track allocation inside visible horizontal bands |
 | `band-controls.js` | Saved band heights, boundary geometry and rigid lower-layer resizing |
 | `cross-layer-layout.js` | Bounded cross-layer alignment of rigid 2D sets and quality metrics |
 | `routing-bus.js` | Compatible shared-endpoint routing groups; no fact merging |

@@ -4,7 +4,7 @@ import { polylineAt, cleanRoute } from "./edge-routing.js";
 import { t as boTranslate } from "./i18n.js";
 // Graph drawing owns Pixi objects and hit geometry, but no fetching, storage or UI commands.
 import { colors as C, nodeTypes } from "./graph-core.js";
-import { annotationFor, displayName, relationStyle, relationCaption } from "./layout.js";
+import { annotationFor, relationStyle, relationCaption } from "./layout.js";
 import { drawGlyph, glyphAppearance } from "./glyphs.js";
 import { boKinds } from "./replay-steps.js";
 import { RoutingClient } from "./routing-client.js";
@@ -13,6 +13,7 @@ import { fitCaption } from "./caption-layout.js";
 import { setAlgorithms, setEnvelopes } from "./set-layout.js";
 import { layerPalette } from "./layer-style.js";
 import { layerBands } from "./band-layout.js";
+import { createCaptionPlanner } from "./caption-plan.js";
 export function short(value, count = 27) {
   const chars = [...String(value)];
   return chars.length > count ? chars.slice(0, count - 1).join("") + "…" : String(value);
@@ -49,6 +50,11 @@ export function createGraphRenderer({
   let renderedEdges, boDetail, boTransfers, formatChange, formatValue, contextLost;
   let drawCount = 0;
   const captions = [];
+  const regionCaptions = [];
+  const relationCaptions = [];
+  let routingScene;
+  const captionPlanner = createCaptionPlanner(PIXI);
+  let labelPlan;
   const point = (box) => nodePoint(graph, presentation, box);
   function visible(x, y, w, h) {
     return (
@@ -96,7 +102,7 @@ export function createGraphRenderer({
         fontSize: size,
         fill: color,
         fontWeight: weight,
-        ...(bounds ? { lineHeight: size * 1.1 } : {}),
+        lineHeight: size * 1.1,
       };
       t._observerStyle = styleKey;
     }
@@ -259,52 +265,23 @@ export function createGraphRenderer({
     }
   }
   function drawRegionTitles(labels) {
-    // Titles are controls: keep them above enclosure fills and crossing links.
-    const occupied = [];
+    // Region names use the same collision plan as node names on every layer.
     for (const { r, owner, color, dim } of labels) {
       scope("region-title:" + r.id);
-      const font = Math.max(13, 11 / scale),
-        name =
-          (annotationFor(preferences, owner.node.referenceOf || r.id).core ? "★ " : "") +
-          short(displayName(owner.node, preferences), 22);
-      const label = text(
-        `${name} · ${displayChildren(graph, owner.id).length} ${{ active: "▶", ok: "✓", blocked: "!", historical: "·" }[owner.state] || ""}`,
-        0,
-        0,
-        font,
-        color,
-        "center",
-        "500",
+      const box = labelPlan.placements.get("region:" + r.id);
+      if (!box) continue;
+      const row = box.rows[0],
+        cx = box.x + box.w / 2;
+      scene.addChild(
+        graphic()
+          .roundRect(box.x, box.y, box.w, box.h, 4 / scale)
+          .fill({ color: 0xffffff, alpha: dim ? 0.55 : 0.94 }),
       );
-      const w = label.width + 16 / scale,
-        h = font + 8 / scale;
-      const candidates = [90].map((deg) => {
-        const angle = (deg * Math.PI) / 180,
-          cx = r.cx + Math.cos(angle) * r.radius,
-          cy =
-            (r.shape === "rect" ? r.y + r.h : r.cy + Math.sin(angle) * r.radius) +
-            h / 2 +
-            5 / scale;
-        return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
-      });
-      const box =
-        candidates.find(
-          (a) =>
-            !occupied.some(
-              (b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y,
-            ),
-        ) || candidates[0];
-      occupied.push(box);
-      const background = graphic()
-        .roundRect(box.x, box.y, w, h, 4 / scale)
-        .fill({ color: 0xffffff, alpha: dim ? 0.55 : 0.94 });
-      scene.addChild(background);
-      scene.removeChild(label);
-      scene.addChild(label);
-      label.position.set(box.cx, box.cy - font / 2);
-      label.alpha = dim ? 0.28 : 1;
-      hits.push({ x: box.x, y: box.y, w, h, region: r.id });
-      boDrawChange(owner, box.cx, box.y + box.h + 4 / scale);
+      const label = text(row.value, cx, box.y + 4 / scale, row.font, color, "center", row.weight);
+      label.alpha = dim ? 0.45 : 1;
+      regionCaptions.push({ id: r.id, x: box.x, y: box.y, w: box.w, h: box.h, text: row.value });
+      hits.push({ x: box.x, y: box.y, w: box.w, h: box.h, region: r.id });
+      boDrawChange(owner, cx, box.y + box.h + 4 / scale);
     }
   }
   function strokeRelation(g, path, style, width, alpha) {
@@ -478,12 +455,15 @@ export function createGraphRenderer({
         const payload = boTransfers.get(e.id);
         const caption = payload?.label || description;
         if (!caption) continue;
-        const label = short(caption, payload ? 40 : highlight ? 34 : 23),
-          w = Math.min(
-            340,
-            [...label].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? font : font * 0.57), 0) + 12,
+        const row = captionPlanner.measure(
+            short(caption, payload ? 40 : highlight ? 34 : 23),
+            font,
+            "400",
+            220 / scale,
+            1,
           ),
-          h = font + 7;
+          w = row.w + 8 / scale,
+          h = row.h + 4 / scale;
         // Put labels along the curve where they avoid nodes and previous labels.
         const candidates = [0.5, 0.32, 0.68, 0.2, 0.8].map((t) => bezierAt(path, t));
         const collision = (x, y, b) =>
@@ -495,19 +475,42 @@ export function createGraphRenderer({
         );
         if (candidate) {
           mid = candidate;
-          const bg = graphic()
-            .roundRect(mid.x - w / 2, mid.y - h / 2, w, h, 4)
-            .fill({ color: 0xffffff, alpha: 0.94 });
-          scene.addChild(bg);
-          text(label, mid.x, mid.y - font / 2, font, col, "center");
+          relationCaptions.push({
+            id: e.id,
+            x: mid.x - w / 2,
+            y: mid.y - h / 2,
+            w,
+            h,
+            row,
+            color: col,
+            edge: e,
+          });
           labelBoxes.push({ x: mid.x - w / 2, y: mid.y - h / 2, w, h });
-          hits.push({ x: mid.x - w / 2, y: mid.y - h / 2, w, h, edge: e });
         }
       }
     }
   }
+  function drawRelationTitles() {
+    // Paint captions after all lines; a later edge must not cover earlier ink.
+    for (const box of relationCaptions) {
+      scope("edge-caption:" + box.id);
+      scene.addChild(
+        graphic()
+          .roundRect(box.x, box.y, box.w, box.h, 4 / scale)
+          .fill({ color: 0xffffff, alpha: 0.94 }),
+      );
+      text(box.row.value, box.x + box.w / 2, box.y + 2 / scale, box.row.font, box.color, "center");
+      hits.push({ x: box.x, y: box.y, w: box.w, h: box.h, edge: box.edge });
+    }
+  }
   function drawNode(b) {
-    if (!presentation.glyphs.has(b.id) || !visible(b.x - 10, b.y - 10, b.w + 20, b.h + 30)) return;
+    if (!presentation.glyphs.has(b.id)) return;
+    const caption = labelPlan.placements.get("node:" + b.id);
+    if (
+      !visible(b.x - 10, b.y - 10, b.w + 20, b.h + 30) &&
+      !(caption && visible(caption.x, caption.y, caption.w, caption.h))
+    )
+      return;
     metrics.nodes++;
     scope("node:" + b.id);
     const p = point(b),
@@ -602,86 +605,61 @@ export function createGraphRenderer({
         expand: b.id,
       });
     }
-    let detailY = p.y + r * size + 7 / scale;
-    {
-      const raw = displayName(b.node, preferences),
-        font = Math.max(14 / Math.sqrt(Math.min(1, scale)), 10 / scale),
-        // Icons retain a minimum screen size while node boxes shrink. Reserve
-        // one caption line below them even when it extends past the world box.
-        limitBottom = Math.max(b.y + b.h, detailY + font * 1.6),
-        label = text(
-          raw,
-          p.x,
-          detailY,
-          font,
-          0x2b4658,
+    let detailY = b.y + b.h;
+    if (caption) {
+      const cx = caption.x + caption.w / 2;
+      // A short unarrowed leader preserves ownership when a caption moves away
+      // from its preferred position; it is not a model relationship.
+      if (caption.moved && Math.hypot(cx - p.x, caption.y - caption.preferred.y) * scale > 12) {
+        const end = { x: Math.max(caption.x, Math.min(p.x, caption.x + caption.w)), y: caption.y },
+          length = Math.hypot(end.x - p.x, end.y - p.y),
+          radius = 30 * size;
+        if (length > radius)
+          scene.addChild(
+            graphic()
+              .moveTo(
+                p.x + ((end.x - p.x) * radius) / length,
+                p.y + ((end.y - p.y) * radius) / length,
+              )
+              .lineTo(end.x, end.y)
+              .stroke({ color: 0x8192a2, width: 0.7 / scale, alpha: 0.5 }),
+          );
+      }
+      for (const [i, row] of caption.rows.entries()) {
+        const label = text(
+          row.value,
+          cx,
+          caption.y + row.y,
+          row.font,
+          row.color,
           "center",
-          b.type === "business" ? "600" : "500",
-          // Retain a readable caption at overview scale. Full names stay in
-          // details; shortening a label must never remove an entire node type.
-          { width: Math.max(b.w - 12, 84 / scale), height: limitBottom - detailY, lines: 2 },
+          row.weight,
         );
-      if (label.text && captions.length < 500)
-        captions.push({
-          id: b.id,
-          raw,
-          text: label.text,
-          x: label.x - label.width / 2,
-          y: label.y,
-          w: label.width,
-          h: label.height,
-          limitBottom,
-          node: { x: b.x, y: b.y, w: b.w, h: b.h },
-        });
-      detailY += (label.text ? label.height : 0) + 4 / scale;
-    }
-    // Detail rows consume the remaining box height; overview captions keep priority.
-    function detail(value, color, font) {
-      const label = text(value, p.x, detailY, font, color, "center", "400", {
-        width: b.w - 12,
-        height: b.y + b.h - detailY,
-        lines: 1,
+        if (i === 0 && label.text)
+          captions.push({
+            id: b.id,
+            raw: caption.raw,
+            text: label.text,
+            x: label.x - label.width / 2,
+            y: label.y,
+            w: label.width,
+            h: label.height,
+            limitBottom: caption.y + caption.h,
+            placement: { x: caption.x, y: caption.y, w: caption.w, h: caption.h },
+            preferred: { ...caption.preferred },
+            node: { x: b.x, y: b.y, w: b.w, h: b.h },
+          });
+      }
+      detailY = caption.y + caption.h;
+      hits.push({
+        id: b.id,
+        x: caption.x,
+        y: caption.y,
+        w: caption.w,
+        h: caption.h,
+        cx: p.x,
+        cy: p.y,
       });
-      if (label.text) detailY += label.height + 3 / scale;
-    }
-    if (scale > 0.48) {
-      let rows;
-      if (b.type === "state") rows = b.rows.filter((r) => r.role === "value").slice(0, 1);
-      else if (b.type === "business")
-        rows = b.rows.filter((r) => ["value", "good", "bad"].includes(r.role)).slice(0, 2);
-      else if (b.node.field) rows = b.rows.slice(0, 2);
-      else if (b.node.data_role)
-        rows = b.rows.slice(0, ["query", "transform"].includes(b.node.data_role) ? 4 : 2);
-      else
-        rows = [
-          b.rows[0],
-          ...b.rows.filter((r) => r !== b.rows[0] && ["good", "bad", "value"].includes(r.role)),
-        ]
-          .filter(Boolean)
-          .slice(0, 2);
-      rows.forEach((row) =>
-        detail(
-          row.text,
-          row.role === "bad" ? 0xa76d2c : row.role === "good" ? 0x327e6b : 0x637c8d,
-          11.5 / Math.sqrt(Math.min(1, scale)),
-        ),
-      );
-      if (annotation.note)
-        detail(
-          boTranslate("Note: ") + annotation.note.replace(/\s+/g, " "),
-          0x5075b5,
-          11.5 / Math.sqrt(Math.min(1, scale)),
-        );
-    } else if (presentation.glyphs.size <= 30) {
-      const row =
-        b.rows.find((r) => ["good", "bad"].includes(r.role)) ||
-        b.rows.find((r) => r.role === "value");
-      if (row)
-        detail(
-          row.text,
-          row.role === "bad" ? 0xa76d2c : row.role === "good" ? 0x327e6b : 0x637c8d,
-          Math.max(11, 9 / scale),
-        );
     }
     boDrawChange(b, p.x, b.y + b.h + 3);
     hits.push({
@@ -735,35 +713,40 @@ export function createGraphRenderer({
       contextLost,
     } = state);
     renderedEdges = presentation.edges;
-    router.request(
-      planarScene(
-        graph,
-        presentation,
-        cleanRoute(preferences.routing),
-        scale,
-        preferences.bundling,
-      ),
+    labelPlan = captionPlanner.plan({ graph, presentation, preferences, selected, scale });
+    routingScene = planarScene(
+      graph,
+      presentation,
+      cleanRoute(preferences.routing),
+      scale,
+      preferences.bundling,
+      [...labelPlan.placements.values()],
+      graph.banded ? layerBands(graph, presentation, preferences.bands) : [],
     );
+    router.request(routingScene);
     scene.removeChildren();
     edgePaths.clear();
     captions.length = 0;
+    regionCaptions.length = 0;
+    relationCaptions.length = 0;
     scene.position.set(pan.x, pan.y);
     scene.scale.set(scale);
     hits.length = 0;
     metrics.nodes = metrics.edges = metrics.texts = 0;
-    const labelBoxes = [];
+    const labelBoxes = [...labelPlan.placements.values()];
     drawLayerBands();
     drawLayoutSets();
     const regionLabels = drawRegions();
     drawEdges(false, labelBoxes);
     // Inter-group links clear region fills, but every node body stays above links.
     drawEdges(true, labelBoxes);
+    drawRelationTitles();
     drawRegionTitles(regionLabels);
     for (const box of graph.boxes) {
       const start = scene.children.length;
       drawNode(box);
       if (focusContext.active && !focusContext.nodes.has(box.id)) {
-        for (let i = start; i < scene.children.length; i++) scene.children[i].alpha *= 0.22;
+        for (let i = start; i < scene.children.length; i++) scene.children[i].alpha *= 0.45;
       }
     }
     trimPool();
@@ -772,12 +755,42 @@ export function createGraphRenderer({
   return {
     draw,
     clear,
+    captionBounds(state) {
+      return [...captionPlanner.plan(state).placements.values()].map(({ x, y, w, h }) => ({
+        x,
+        y,
+        w,
+        h,
+      }));
+    },
     dispose: () => router.dispose(),
     get routing() {
       return router.stats;
     },
+    get routingScene() {
+      return structuredClone(routingScene);
+    },
     get frames() {
       return drawCount;
+    },
+    get regionCaptions() {
+      return regionCaptions.map((r) => ({ ...r }));
+    },
+    get relationCaptions() {
+      return relationCaptions.map(({ id, x, y, w, h, row }) => ({
+        id,
+        x,
+        y,
+        w,
+        h,
+        text: row.value,
+      }));
+    },
+    get captionDiagnostics() {
+      return { ...labelPlan?.diagnostics };
+    },
+    get captionPlacementInputs() {
+      return captionPlanner.inputs;
     },
     get captions() {
       return captions.map((caption) => ({

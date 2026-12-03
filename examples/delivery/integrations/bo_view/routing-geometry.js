@@ -79,6 +79,9 @@ export class ObstacleIndex {
   }
   excluded(o, edge) {
     if (o.kind === "glyph") return o.id === edge.from || o.id === edge.to;
+    // A caption is visible ink, not an enterable scope. In particular, sharing
+    // the endpoint's ID must never let its incident edges run through its text.
+    if (o.kind === "label") return false;
     // A region is a scope, rather than a solid object. Edges may leave a scope
     // containing an endpoint, including deliberately overlapping scope circles.
     return (

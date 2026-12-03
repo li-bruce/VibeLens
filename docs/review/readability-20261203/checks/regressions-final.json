@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "test": "tools\\test_label_placement.mjs",
+      "exit_code": 0,
+      "output": "{\"checks\":8,\"dense\":{\"labels\":1500,\"ms\":98}}\n"
+    },
+    {
+      "test": "tools\\test_caption_layout.mjs",
+      "exit_code": 0,
+      "output": "Measured caption bounds passed\n"
+    },
+    {
+      "test": "tools\\test_shared_layout.mjs",
+      "exit_code": 0,
+      "output": "PASS: dense type clusters, exact planar/spatial coordinates, saved edits and pins.\n"
+    },
+    {
+      "test": "tools\\test_expansion_relations.mjs",
+      "exit_code": 0,
+      "output": "PASS: scoped folding, stable expansion, bound relation identity, original aliases and 2D/3D parity.\n"
+    },
+    {
+      "test": "tools\\test_concept_flow_layout.mjs",
+      "exit_code": 0,
+      "output": "[\n  {\n    \"name\": \"chain\",\n    \"nodes\": 12,\n    \"edges\": 11,\n    \"elapsed_ms\": 110,\n    \"backward\": 0\n  },\n  {\n    \"name\": \"expanded-chain\",\n    \"nodes\": 13,\n    \"edges\": 11,\n    \"elapsed_ms\": 60,\n    \"backward\": 0\n  },\n  {\n    \"name\": \"shared-fork-join\",\n    \"nodes\": 6,\n    \"edges\": 6,\n    \"elapsed_ms\": 43,\n    \"backward\": 0\n  },\n  {\n    \"name\": \"state-cycle\",\n    \"nodes\": 3,\n    \"edges\": 3,\n    \"elapsed_ms\": 57,\n    \"backward\": 1\n  },\n  {\n    \"name\": \"shared-rule\",\n    \"nodes\": 4,\n    \"edges\": 3,\n    \"elapsed_ms\": 61,\n    \"backward\": 0\n  },\n  {\n    \"name\": \"dependency-orientation\",\n    \"nodes\": 2,\n    \"edges\": 1,\n    \"elapsed_ms\": 60,\n    \"backward\": 0\n  },\n  {\n    \"name\": \"three-concept-planes\",\n    \"nodes\": 9,\n    \"edges\": 6,\n    \"elapsed_ms\": 125,\n    \"backward\": 0\n  },\n  {\n    \"name\": \"80-routes-960-nodes\",\n    \"nodes\": 960,\n    \"edges\": 880,\n    \"elapsed_ms\": 700,\n    \"backward\": 0\n  }\n]\n"
+    },
+    {
+      "test": "tools\\test_cross_layer_layout.mjs",
+      "exit_code": 0,
+      "output": "{\"passed\":true,\"checks\":[{\"case\":\"three-layer forest with skipped-layer links\",\"before\":{\"span\":3520,\"crossings\":12},\"after\":{\"span\":0,\"crossings\":0},\"sets\":12,\"crossLinks\":8,\"evaluated\":160,\"accepted\":4,\"method\":\"rigid-set-median-v1\"},{\"case\":\"local transition order protected\",\"before\":{\"span\":3520,\"crossings\":12},\"after\":{\"span\":1760,\"crossings\":6},\"sets\":12,\"crossLinks\":8,\"evaluated\":160,\"accepted\":2,\"method\":\"rigid-set-median-v1\"},{\"case\":\"rigid contents, deterministic and duplicate-neutral\",\"passed\":true},{\"case\":\"hidden-at-rest, exact triggered edge, and unchanged facts\",\"passed\":true},{\"case\":\"bounded 420-set search\",\"elapsed_ms\":44.598200000000006,\"before\":{\"span\":4312000,\"crossings\":19460},\"after\":{\"span\":3087040,\"crossings\":13916},\"sets\":420,\"crossLinks\":280,\"evaluated\":120,\"accepted\":24,\"method\":\"rigid-set-median-v1\"}]}\n"
+    },
+    {
+      "test": "tools\\test_band_layout.mjs",
+      "exit_code": 0,
+      "output": "{\"passed\":true,\"checks\":[{\"case\":\"seven separated layers and horizontal fill\",\"layers\":7,\"aspect\":2.614338933848019},{\"case\":\"viewport-dependent spacing\",\"passed\":true},{\"case\":\"band resize translates lower planes and persists sizing\",\"passed\":true},{\"case\":\"wide parallel branch ranks preserve directional dependencies\",\"columns\":6},{\"case\":\"horizontal children, stable anchor and cross-layer containment\",\"aspect\":4.0094910182792525},{\"case\":\"rectangle boundary ports and self-loop\",\"passed\":true},{\"case\":\"rectangle obstacle certificates and scope exits\",\"passed\":true},{\"case\":\"multiple pins carry children; free groups avoid them\",\"passed\":true},{\"case\":\"1200-node packing\",\"elapsed_ms\":714.6474000000001}]}\n"
+    },
+    {
+      "test": "tools\\test_set_layout.mjs",
+      "exit_code": 0,
+      "output": "{\"passed\":true,\"checks\":[{\"case\":\"shared membership\",\"uniqueIdentity\":true,\"orderIndependent\":true},{\"case\":\"sets\",\"nodes\":24,\"elapsed_ms\":189.1998},{\"case\":\"sets-circle\",\"nodes\":24,\"elapsed_ms\":0.9759000000000242},{\"case\":\"sets-align\",\"nodes\":24,\"elapsed_ms\":0.42039999999997235},{\"case\":\"sets-grid\",\"nodes\":24,\"elapsed_ms\":0.2869000000000028},{\"case\":\"cycle and disconnected forest\",\"finite\":true,\"modelUnchanged\":true},{\"case\":\"empty and invalid input\",\"strict\":true},{\"case\":\"expanded containment, pin and shared 3D seeds\",\"sameIds\":true,\"pinsExact\":true},{\"case\":\"filtered containment and moving envelopes\",\"noDuplicateChild\":true},{\"case\":\"1500-unit set solver\",\"elapsed_ms\":75.12619999999998,\"unique\":1500},{\"case\":\"600-node full layout pipeline\",\"elapsed_ms\":131.3986,\"unique\":600}]}\n"
+    },
+    {
+      "test": "tools\\test_layout_evidence.mjs",
+      "exit_code": 0,
+      "output": "{\n  \"passed\": true,\n  \"checks\": [\n    {\n      \"case\": \"expanded owner retains input, call and output evidence\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"declarations, calls and mappings have distinct layout semantics\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"calls between explicit groups remain directional\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"business, state and rule groups share ordering behavior\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"measured label footprints participate without mutating boxes\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"pins, camera, expanded anchor and unique identities are unchanged\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"saved file-sharing recording, fully expanded code plane\",\n      \"nodes\": 194,\n      \"edges\": 216,\n      \"directed\": 160,\n      \"captures\": 115,\n      \"bounds\": {\n        \"width\": 10159.33093771137,\n        \"height\": 3959.5\n      },\n      \"milliseconds\": 637.4418\n    },\n    {\n      \"case\": \"real state branches with different label widths never overlap\",\n      \"glyphs\": 11,\n      \"passed\": true\n    },\n    {\n      \"case\": \"880-node local call groups\",\n      \"nodes\": 880,\n      \"milliseconds\": 2420.3603999999996\n    }\n  ]\n}\n"
+    },
+    {
+      "test": "tools\\test_routing_channels.mjs",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"pass\",\n  \"certificates\": [\n    {\n      \"layer\": \"business\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"business\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"business\",\n      \"style\": \"bus\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"state\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"state\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"state\",\n      \"style\": \"bus\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"rule\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"rule\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"rule\",\n      \"style\": \"bus\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"api\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"api\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"api\",\n      \"style\": \"bus\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"structure\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"structure\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"structure\",\n      \"style\": \"bus\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"code\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"code\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"code\",\n      \"style\": \"bus\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"data\",\n      \"style\": \"orthogonal\",\n      \"points\": 4\n    },\n    {\n      \"layer\": \"data\",\n      \"style\": \"rounded\",\n      \"points\": 16\n    },\n    {\n      \"layer\": \"data\",\n      \"style\": \"bus\",\n      \"points\": 4\n    }\n  ],\n  \"large\": {\n    \"edges\": 5000,\n    \"elapsedMs\": 11.215399999999995\n  }\n}\n"
+    },
+    {
+      "test": "tools\\test_routing_labels.mjs",
+      "exit_code": 0,
+      "output": "PASS label obstacles: endpoint ownership, endpoint overlap, reusable navigation\n"
+    },
+    {
+      "test": "tools\\test_routing_controls.mjs",
+      "exit_code": 0,
+      "output": "PASS: collision certificates, navigation, smoothing, shared-trunk picking, concise field labels and saved narrow ruler.\n"
+    },
+    {
+      "test": "tools\\test_proximity_layout.mjs",
+      "exit_code": 0,
+      "output": "{\n  \"passed\": true,\n  \"source_cluster_mean_distance\": 326.05,\n  \"baseline_mean_distance\": 457.71,\n  \"improvement_percent\": 28.77,\n  \"hint_preparation\": [\n    {\n      \"nodes\": 1000,\n      \"edges\": 999,\n      \"elapsed_ms\": 5.89\n    },\n    {\n      \"nodes\": 4000,\n      \"edges\": 3999,\n      \"elapsed_ms\": 30.15\n    },\n    {\n      \"nodes\": 10000,\n      \"edges\": 9999,\n      \"elapsed_ms\": 51.13\n    }\n  ]\n}\n"
+    },
+    {
+      "test": "tools\\test_view_selection.mjs",
+      "exit_code": 0,
+      "output": "{\"passed\":true,\"layers\":7,\"origins\":4,\"selection\":true,\"presets\":true,\"locales\":true,\"causalPlayback\":true}\n"
+    },
+    {
+      "test": "tools\\test_relation_strokes.mjs",
+      "exit_code": 0,
+      "output": "{\"valid\":true,\"checks\":\"Types, layers, seven signatures, continuous centerlines and real Three.js buffers\",\"timings\":[{\"edges\":1000,\"build_ms\":35.29,\"segments\":10071,\"batches\":2},{\"edges\":20000,\"build_ms\":208.8,\"segments\":171429,\"batches\":2}]}\n"
+    },
+    {
+      "test": "tools/test_label_fixtures.mjs",
+      "exit_code": 0,
+      "output": "{\n  \"passed\": true,\n  \"checks\": [\n    {\n      \"case\": \"caption-placement\",\n      \"labels\": 116,\n      \"milliseconds\": 132.80970000000002,\n      \"total\": 116,\n      \"unresolved\": 0,\n      \"evaluations\": 29443,\n      \"passes\": 0,\n      \"retries\": 1\n    },\n    {\n      \"case\": \"caption-placement-wrapped\",\n      \"labels\": 116,\n      \"milliseconds\": 93.41950000000003,\n      \"total\": 116,\n      \"unresolved\": 0,\n      \"evaluations\": 25079,\n      \"passes\": 0,\n      \"retries\": 1\n    }\n  ]\n}\n"
+    }
+  ]
+}

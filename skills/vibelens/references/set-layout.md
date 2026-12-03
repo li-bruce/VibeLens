@@ -7,7 +7,9 @@ their direction; other groups fill wide rows. `sets-align` uses a single row and
 alternative. The 3D renderer retains its existing containment geometry.
 
 Reuse the model's existing `network_ids` and confirmed `layout_routes`. When
-neither exists, node type supplies a layout-only grouping. Do not add business
+neither exists, implementation views group connected calls and input/output
+values; node type remains the fallback for unrelated nodes. Source mappings
+and containment are associations, not execution order. Do not add business
 steps, duplicate canonical nodes, infer permissions or invent flow edges for a
 more orderly picture. Group backgrounds are geometry, not model entities.
 
@@ -41,6 +43,13 @@ For dense same-layer connections, use Rounded elbows for readable bends or Bus
 for compatible fan-out/fan-in. Curve retains its bundling switch. Routing choices
 do not merge facts, infer relations or change recording. Expanded scopes use a
 free boundary port; ordinary endpoints stay at icon centres.
+
+Names and region titles share bounded collision avoidance on every 2D layer.
+Routing uses their measured text rectangles. Long same-row connections use
+separate tracks inside the layer; compatible bus relations may share a track.
+Manual pins and model identities remain authoritative. If a dense manual
+arrangement blocks all routes, inspect the reported unresolved paths instead
+of deleting relations or changing the model to improve the drawing.
 
 Cross-layer lines are hidden at rest by default. The bottom toolbar's
 Cross-layer links switch enables persistent display. While hidden, actual

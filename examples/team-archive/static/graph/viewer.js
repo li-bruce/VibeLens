@@ -984,9 +984,31 @@ function fit() {
   updatePresentation();
   const area = plotArea();
   scale = fittedScale(displayGraph.width, displayGraph.height, area);
+  let bounds;
+  // Fit includes readable screen-sized captions, not only glyph world boxes.
+  // Bounded monotone refinement keeps names clear of the floating side tools.
+  // This is an explicit Fit/Arrange action; expansion and saved cameras retain
+  // their existing behavior and never enter this path automatically.
+  for (let pass = 0; pass < 6; pass++) {
+    const captions = renderer.captionBounds({
+      graph: displayGraph,
+      presentation,
+      preferences,
+      selected,
+      scale,
+    });
+    const x = Math.min(displayGraph.minX, ...captions.map((b) => b.x)),
+      y = Math.min(displayGraph.minY, ...captions.map((b) => b.y)),
+      right = Math.max(displayGraph.minX + displayGraph.width, ...captions.map((b) => b.x + b.w)),
+      bottom = Math.max(displayGraph.minY + displayGraph.height, ...captions.map((b) => b.y + b.h));
+    bounds = { x, y, w: right - x, h: bottom - y };
+    const next = Math.min(scale, fittedScale(bounds.w, bounds.h, area));
+    if (scale - next < 0.00001) break;
+    scale = next;
+  }
   pan = {
-    x: area.left + (area.width - displayGraph.width * scale) / 2 - displayGraph.minX * scale,
-    y: area.top + (area.height - displayGraph.height * scale) / 2 - displayGraph.minY * scale,
+    x: area.left + (area.width - bounds.w * scale) / 2 - bounds.x * scale,
+    y: area.top + (area.height - bounds.h * scale) / 2 - bounds.y * scale,
   };
   schedule();
   saveSoon();
@@ -3598,6 +3620,30 @@ window.graphDebug = {
   },
   get planarCaptions() {
     return renderer.captions;
+  },
+  get planarPaths() {
+    const edges = new Map((paintedPresentation()?.edges || []).map((edge) => [edge.id, edge]));
+    return [...edgePaths].map(([id, path]) => ({
+      id,
+      from: edges.get(id)?.from,
+      to: edges.get(id)?.to,
+      points: path.points?.map((point) => ({ ...point })) || [],
+    }));
+  },
+  get planarRegionTitles() {
+    return renderer.regionCaptions;
+  },
+  get planarRelationTitles() {
+    return renderer.relationCaptions;
+  },
+  get captionDiagnostics() {
+    return renderer.captionDiagnostics;
+  },
+  get captionPlacementInputs() {
+    return renderer.captionPlacementInputs;
+  },
+  get planarRoutingScene() {
+    return renderer.routingScene;
   },
   get metrics() {
     if (spatialActive()) return spatial?.diagnostics || {};

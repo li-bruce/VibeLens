@@ -22,4 +22,6 @@ assert.equal(fitCaption("上传", { maxWidth: 1, maxLines: 1, measure }), "");
 assert.equal(fitCaption("a", { maxWidth: 0, measure }), "");
 assert.equal(fitCaption("a", { maxWidth: 10, maxLines: 0, measure }), "");
 assert.equal(fitCaption("one two three", { maxWidth: 7, measure }), "one two\nthree");
+assert.equal(fitCaption("FileService.connect", { maxWidth: 18, measure }), "FileService.\nconnect");
+assert.equal(fitCaption("create_app.received", { maxWidth: 17, measure }), "create_app.\nreceived");
 console.log("Measured caption bounds passed");

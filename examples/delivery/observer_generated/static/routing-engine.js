@@ -11,8 +11,9 @@ import {
 import { stratify } from "./routing-tools.vendor.js";
 import { busGroups } from "./routing-bus.js";
 import { shapedPath } from "./route-shapes.js";
-import { Navigation } from "./routing-navigation.js";
+import { Navigation, scopedNavigation } from "./routing-navigation.js";
 import { curveBundles, bundledCurve } from "./curve-bundling.js";
+import { channelPlan, channelPath } from "./routing-channels.js";
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function wasmRoute(a, b, index, edge, A, stats) {
@@ -169,6 +170,12 @@ export async function routeScene(
       points = new Navigation(index, edge).find(a, b, edge, index);
       if (points) stats.navigation = (stats.navigation || 0) + 1;
     }
+    if (!points && index.items.length > 80) {
+      const scoped = scopedNavigation(index, edge, navigation);
+      points = scoped?.find(a, b, edge, index);
+      if (points) stats.scopedNavigation = (stats.scopedNavigation || 0) + 1;
+      else if (!scoped) stats.scopedNavigationLimited = (stats.scopedNavigationLimited || 0) + 1;
+    }
     return (
       points &&
       (scene.style === "rounded"
@@ -183,6 +190,36 @@ export async function routeScene(
       scene.style === "bus"
         ? busGroups(scene.edges, keyFor)
         : new Map(scene.edges.map((e) => [e.id, [e]]));
+  const channelReport = {},
+    channels = channelPlan(scene, channelReport);
+  stats.channelCandidates = channelReport.candidates;
+  stats.channelDeferred = channelReport.deferred;
+  stats.channelDeferredByBand = channelReport.outsideBand;
+  const solveChannel = (edge, channel, index) => {
+    let path = channelPath(edge, channel);
+    if (!index.clear(path, edge)) {
+      // An occupied terminal leg may go around a caption before joining its
+      // assigned track. Never route the shared horizontal trunk through ink.
+      const p = path[1],
+        q = path[2];
+      if (!index.clear([p, q], edge)) return null;
+      const first = solve(edge.a, p, index, edge, false);
+      const last = solve(q, edge.b, index, edge, false);
+      if (!first || !last) return null;
+      path = cleanPoints([...first, q, ...last]);
+    }
+    if (!index.clear(path, edge)) return null;
+    if (
+      channel.bounds &&
+      path.some((p) => p.y < channel.bounds.top || p.y > channel.bounds.bottom)
+    ) {
+      stats.channelDeferred++;
+      stats.channelDeferredByBand++;
+      return null;
+    }
+    stats.channelRoutes = (stats.channelRoutes || 0) + 1;
+    return scene.style === "rounded" ? roundedRoute(path, index, edge) : cleanPoints(path);
+  };
   const curveGroups = curveBundles(scene, keyFor),
     curveFor = new Map(),
     usedBundles = new Map();
@@ -195,7 +232,12 @@ export async function routeScene(
     let trunk = null,
       portals,
       column;
-    if (group.length > 1 && scene.style === "bus" && group[0].a.level === group[0].b.level) {
+    if (
+      group.length > 1 &&
+      scene.style === "bus" &&
+      group[0].a.level === group[0].b.level &&
+      !group.every((e) => channels.has(e.id))
+    ) {
       const index = indices.get(group[0].a.level),
         average = (side) => ({
           x: group.reduce((n, e) => n + e[side].x, 0) / group.length,
@@ -243,7 +285,8 @@ export async function routeScene(
     for (const edge of group) {
       const aIndex = indices.get(edge.a.level),
         bIndex = indices.get(edge.b.level);
-      const key = JSON.stringify([scene.style, edge, portals, column]),
+      const channel = channels.get(edge.id);
+      const key = JSON.stringify([scene.style, edge, portals, column, channel]),
         saved = cache.get(key);
       let points;
       // Cached paths are checked against the NEW global obstacle index. Moving an
@@ -314,8 +357,8 @@ export async function routeScene(
         points = saved;
         stats.cached++;
       } else if (edge.a.level === edge.b.level) {
-        let path;
-        if (edge.from === edge.to && distance(edge.a, edge.b) < 1) {
+        let path = channel ? solveChannel(edge, channel, aIndex) : null;
+        if (!path && edge.from === edge.to && distance(edge.a, edge.b) < 1) {
           const p = edge.a;
           path = [
             p,
@@ -326,7 +369,7 @@ export async function routeScene(
             p,
           ];
           if (!aIndex.clear(path, edge)) path = null;
-        } else if (trunk) {
+        } else if (!path && trunk) {
           const first = solve(edge.a, portals[0], aIndex, edge, false),
             last = solve(portals[1], edge.b, aIndex, edge, false);
           if (first && last) path = cleanPoints([...first, ...trunk, ...last]);
@@ -360,7 +403,22 @@ export async function routeScene(
         stats.routed++;
       } else {
         stats.unresolved++;
-        if ((stats.failures ||= []).length < 20) stats.failures.push(edge.id);
+        if ((stats.failures ||= []).length < 20) {
+          stats.failures.push(edge.id);
+          const blocked = (index, point) =>
+            index
+              .collisions([point, point], edge)
+              .slice(0, 5)
+              .map((o) => ({ id: o.id, kind: o.kind }));
+          const source = blocked(aIndex, edge.a),
+            target = blocked(bIndex, edge.b);
+          (stats.failureDetails ||= []).push({
+            id: edge.id,
+            reason: source.length || target.length ? "occupied_endpoint" : "no_clear_path",
+            source,
+            target,
+          });
+        }
       }
       if (performance.now() - lastYield > 24) {
         emit(chunk, { ...stats, elapsed: performance.now() - started, busy: true });

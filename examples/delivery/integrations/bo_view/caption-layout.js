@@ -26,10 +26,14 @@ export function fitCaption(value, { maxWidth, maxLines = 2, measure }) {
       break;
     }
     if (!low) break;
-    // Prefer whole words, but allow CJK and source symbols to wrap anywhere.
-    const prefix = remaining.slice(0, low).join(""),
-      boundary = prefix.lastIndexOf(" "),
-      count = boundary > prefix.length / 2 ? Array.from(prefix.slice(0, boundary)).length : low;
+    // Keep a qualified source name readable: `Service.` / `method` is more
+    // useful than `Service.metho` / `d`. Keep punctuation and full identity;
+    // only the display line break changes. CJK still wraps by character.
+    const prefix = remaining.slice(0, low).join("");
+    let boundary = prefix.lastIndexOf(" ");
+    for (const separator of [".", "_", ":", "/", "\\"])
+      boundary = Math.max(boundary, prefix.lastIndexOf(separator) + 1);
+    const count = boundary > prefix.length / 2 ? Array.from(prefix.slice(0, boundary)).length : low;
     lines.push(remaining.slice(0, count).join("").trimEnd());
     remaining = remaining.slice(count);
     while (remaining[0] === " ") remaining.shift();

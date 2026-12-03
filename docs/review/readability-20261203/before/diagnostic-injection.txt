@@ -1,0 +1,3 @@
+HTTP response only; frozen asset files, layout and renderer are unchanged.
+Inserted immediately before get planarPorts():
+  get planarPaths() { return [...edgePaths].map(([id,path]) => ({id,points:path.points || []})); },

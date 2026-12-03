@@ -1,5 +1,43 @@
 import { Delaunay, createGraph, aGreedy, RBush } from "./routing-tools.vendor.js";
-import { ObstacleIndex, simpleRoute, distance, cleanPoints } from "./routing-geometry.js";
+import { ObstacleIndex, simpleRoute, distance, cleanPoints, bounds } from "./routing-geometry.js";
+
+/** Dense scenes first reuse a glyph/label navigation graph. If its shortest
+ * path crosses an unrelated expanded scope, build a bounded graph that treats
+ * those scopes as obstacles too. Endpoint-containing scopes remain enterable.
+ * Keep glyph ownership out of the cache key: terminal connections already use
+ * the actual edge's ownership, so many edges can share one scoped graph.
+ */
+export function scopedNavigation(index, edge, cache) {
+  const limit = 512;
+  const items =
+    index.items.length <= limit
+      ? index.items
+      : index.tree.search(
+          bounds(edge.a, edge.b, Math.max(120, Math.min(800, distance(edge.a, edge.b) / 5))),
+        );
+  if (items.length > limit) return null;
+  const scope = { ...edge, from: "", to: "" };
+  const excluded = items.filter((o) => o.kind === "region" && index.excluded(o, scope));
+  const key = JSON.stringify([
+    "scope",
+    index.items[0]?.level,
+    items.length === index.items.length ? "plane" : items.map((o) => o.key).sort(),
+    excluded.map((o) => o.key).sort(),
+  ]);
+  if (!cache.has(key)) {
+    // A drag epoch already invalidates this map. The cap additionally bounds
+    // memory while many distinct scope combinations are queried in one epoch.
+    const scopedKeys = [...cache.keys()].filter(
+      (key) => typeof key === "string" && key.startsWith('["scope",'),
+    );
+    if (scopedKeys.length >= 16) cache.delete(scopedKeys[0]);
+    cache.set(
+      key,
+      new Navigation(items.length === index.items.length ? index : new ObstacleIndex(items), scope),
+    );
+  }
+  return cache.get(key);
+}
 
 /** One reusable free-space channel graph per plane. Delaunay limits candidate
  * neighbors; ngraph A* searches validated channels, without all-pairs edge work.
@@ -9,8 +47,8 @@ export class Navigation {
   constructor(index, scope = null) {
     this.index = new ObstacleIndex(
       index.items
-        .filter((o) => (scope ? !index.excluded(o, scope) : o.kind === "glyph"))
-        .map((o) => ({ ...o, kind: "glyph" })),
+        .filter((o) => (scope ? !index.excluded(o, scope) : ["glyph", "label"].includes(o.kind)))
+        .map((o) => ({ ...o, kind: o.kind === "label" ? "label" : "glyph" })),
     );
     this.graph = createGraph();
     this.points = [];
@@ -23,7 +61,15 @@ export class Navigation {
     for (const o of this.index.items)
       for (let k = 0; k < 8; k++) {
         const angle = (k * Math.PI) / 4,
-          p = { x: o.x + Math.cos(angle) * (o.r + 12), y: o.y + Math.sin(angle) * (o.r + 12) };
+          // Rectangles use corners and side midpoints. A circle around a long
+          // caption would waste space and erase useful channels beside its text.
+          p =
+            o.w != null
+              ? {
+                  x: o.x + Math.round(Math.cos(angle)) * (o.w / 2 + 12),
+                  y: o.y + Math.round(Math.sin(angle)) * (o.h / 2 + 12),
+                }
+              : { x: o.x + Math.cos(angle) * (o.r + 12), y: o.y + Math.sin(angle) * (o.r + 12) };
         if (this.index.free(p, context)) this.points.push(p);
       }
     this.tree = new RBush().load(
@@ -78,8 +124,12 @@ export class Navigation {
     try {
       connect("@start", a);
       connect("@end", b);
-      const nodes = this.finder.find("@start", "@end").reverse();
-      if (nodes.length < 2) return null;
+      const nodes = this.finder.find("@start", "@end");
+      // Bidirectional search can assemble its meeting chain in either order.
+      // Orient by the terminal IDs, never an unconditional reverse: playback
+      // and arrowheads require the model's source-to-target direction.
+      if (nodes[0]?.id !== "@start") nodes.reverse();
+      if (nodes.length < 2 || nodes[0].id !== "@start" || nodes.at(-1).id !== "@end") return null;
       const path = [];
       for (let i = 1; i < nodes.length; i++) {
         const link =

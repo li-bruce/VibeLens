@@ -212,6 +212,9 @@ GET 复用 HTTP/1.1 连接，空闲五秒后关闭。JSON、控制、采集及�
 | [view-lifecycle.js](../skills/vibelens/assets/stategraph-viewer/view-lifecycle.js) | 项目视图的稳定标识，以及录制与当前图版本的匹配。 |
 | [renderer.js](../skills/vibelens/assets/stategraph-viewer/renderer.js) | Pixi 绘制和鼠标可命中的区域。 |
 | [caption-layout.js](../skills/vibelens/assets/stategraph-viewer/caption-layout.js) | 按实际文字宽度适配节点标签，保留完整名称和已保存布局。 |
+| [caption-plan.js](../skills/vibelens/assets/stategraph-viewer/caption-plan.js)、[label-placement.js](../skills/vibelens/assets/stategraph-viewer/label-placement.js) | 测量节点与区域名称，避开附近文字和图标；路由使用同一份文字占位。 |
+| [layout-evidence.js](../skills/vibelens/assets/stategraph-viewer/layout-evidence.js)、[band-layout.js](../skills/vibelens/assets/stategraph-viewer/band-layout.js) | 按真实调用、参数与值关系排列横向分组，保留身份、关系含义和手动位置。 |
+| [routing-channels.js](../skills/vibelens/assets/stategraph-viewer/routing-channels.js) | 在当前图层范围内分配同排连线通道，再交给现有路由器检查避障。 |
 | [recording.js](../skills/vibelens/assets/stategraph-viewer/recording.js) | 回放步骤及运行证据支持的连线传递。 |
 | [recording-timeline.js](../skills/vibelens/assets/stategraph-viewer/recording-timeline.js) | 时间轴面板、鼠标与键盘交互；通过同一个回放游标联动 Graph。 |
 | [trace-evidence.js](../skills/vibelens/assets/stategraph-viewer/trace-evidence.js) | 图动画与时间轴共用的调用身份和父调用判定。 |
