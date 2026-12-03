@@ -38,6 +38,15 @@ Local and Linux-built archive bytes can differ because of checkout line endings.
 
 No new user dialogue was started for individual repairs.
 
+## CI repair
+
+The first release-candidate run passed clean-export checks and both source-quality
+jobs, then stopped at the behavior-plan baseline guard. Its default depth-one Git
+checkout did not contain the approved historical commit used by that guard.
+The full-test job now fetches the complete Git history. The baseline check and its
+approved revision are unchanged. The failing job log is retained in the cleanup
+evidence; the subsequent run tests the corrected checkout.
+
 The cleanup preserves project-owned native execution, the independent observer,
 stable graph identities, declared semantics and the existing strict gates.
 Failures found in the preceding commit are retained alongside their repairs
