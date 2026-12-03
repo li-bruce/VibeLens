@@ -47,3 +47,8 @@ and a missing archive architecture command. Both failures remain recorded.
 The repaired archive's full verification, acceptance, independent validation and
 observer-free core export passed. The remaining publication gate is the fresh
 GitHub full matrix, followed by main merge, tag and asset/deployment checks.
+
+The fresh GitHub gate subsequently passed all ten jobs at `f0ce173f`, including
+the repaired interaction tests. See [the final receipt](../release-v0.16.0/ci-final.json).
+The release proceeds from that tested implementation; only the acceptance receipt
+is added before the main merge and annotated `v0.16.0` tag.

@@ -4,6 +4,14 @@ This candidate includes the sequential behavior-contract implementation, the
 SetCoLa-inspired horizontal layout work and the repository cleanup recorded in
 [the release worksheet](../release-cleanup-20261203/WORKSHEET.md).
 
+**Final acceptance passed:** all ten jobs in
+[the final GitHub run](https://github.com/li-bruce/VibeLens/actions/runs/47049315515)
+succeeded for commit `f0ce173f`. The [machine-readable receipt](ci-final.json)
+records each job and step: four complete OS/Python regressions, two source-quality
+jobs, real databases, Harness installation, the public demo and the complete
+viewer/Timeline browser suite. The final documentation commit only adds this
+receipt; the tested product and test sources are unchanged.
+
 ## Local verification
 
 | Area | Recorded result |
@@ -31,8 +39,8 @@ are retained. Selecting the exact installed JavaScript adapter used by
 `setup_adapters.configure()` passed without modifying code or assertions.
 
 The final clean-export check uses the staged Git contents and the strengthened
-archive gate. GitHub's fresh Linux/Windows matrix is required before publication.
-Its run is linked from the release commit's **Checks** tab; the release workflow
+archive gate. GitHub's fresh Linux/Windows matrix passed before publication.
+Its run is linked above; the release workflow
 publishes the authoritative archive checksums as `manifest.json` and `SHA256SUMS`.
 Local and Linux-built archive bytes can differ because of checkout line endings.
 
