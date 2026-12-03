@@ -1,0 +1,1934 @@
+﻿2026-12-03T05:57:29.7148466Z Current runner version: '2.338.2'
+2026-12-03T05:57:29.7185334Z ##[group]Runner Image Provisioner
+2026-12-03T05:57:29.7186919Z Hosted Compute Agent
+2026-12-03T05:57:29.7188039Z Version: 20261111.635
+2026-12-03T05:57:29.7189448Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T05:57:29.7190911Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T05:57:29.7192262Z Worker ID: {eec91e64-2a06-4e74-a0a4-f611e975ed5c}
+2026-12-03T05:57:29.7193672Z Region: eastus
+2026-12-03T05:57:29.7195094Z Cloud: Azure
+2026-12-03T05:57:29.7196124Z ##[endgroup]
+2026-12-03T05:57:29.7198713Z ##[group]Operating System
+2026-12-03T05:57:29.7199956Z Ubuntu
+2026-12-03T05:57:29.7201014Z 24.04.5
+2026-12-03T05:57:29.7202085Z LTS
+2026-12-03T05:57:29.7203041Z ##[endgroup]
+2026-12-03T05:57:29.7204230Z ##[group]Runner Image
+2026-12-03T05:57:29.7205578Z Image: ubuntu-24.04
+2026-12-03T05:57:29.7206582Z Version: 20261122.23.1
+2026-12-03T05:57:29.7208836Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T05:57:29.7211876Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T05:57:29.7213748Z ##[endgroup]
+2026-12-03T05:57:29.7216147Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T05:57:29.7219422Z Contents: read
+2026-12-03T05:57:29.7220449Z Metadata: read
+2026-12-03T05:57:29.7221436Z ##[endgroup]
+2026-12-03T05:57:29.7225456Z Secret source: Actions
+2026-12-03T05:57:29.7227206Z Cache mode: write
+2026-12-03T05:57:29.7229030Z Prepare workflow directory
+2026-12-03T05:57:29.7729691Z Prepare all required actions
+2026-12-03T05:57:29.7836463Z Getting action download info
+2026-12-03T05:57:30.2010923Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T05:57:30.3551281Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T05:57:30.4633750Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T05:57:30.7763085Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T05:57:31.0248494Z Complete job name: timeline-browser
+2026-12-03T05:57:31.1705564Z ##[group]Run actions/checkout@v4
+2026-12-03T05:57:31.1707018Z with:
+2026-12-03T05:57:31.1707876Z   repository: li-bruce/VibeLens
+2026-12-03T05:57:31.1716284Z   token: ***
+2026-12-03T05:57:31.1717149Z   ssh-strict: true
+2026-12-03T05:57:31.1718029Z   ssh-user: git
+2026-12-03T05:57:31.1718917Z   persist-credentials: true
+2026-12-03T05:57:31.1719894Z   clean: true
+2026-12-03T05:57:31.1720797Z   sparse-checkout-cone-mode: true
+2026-12-03T05:57:31.1721863Z   fetch-depth: 1
+2026-12-03T05:57:31.1722732Z   fetch-tags: false
+2026-12-03T05:57:31.1723627Z   show-progress: true
+2026-12-03T05:57:31.1724526Z   lfs: false
+2026-12-03T05:57:31.1725471Z   submodules: false
+2026-12-03T05:57:31.1726389Z   set-safe-directory: true
+2026-12-03T05:57:31.1727414Z   allow-unsafe-pr-checkout: false
+2026-12-03T05:57:31.1728805Z ##[endgroup]
+2026-12-03T05:57:31.4386097Z Syncing repository: li-bruce/VibeLens
+2026-12-03T05:57:31.4389692Z ##[group]Getting Git version info
+2026-12-03T05:57:31.4391463Z Working directory is '/home/runner/work/VibeLens/VibeLens'
+2026-12-03T05:57:31.4393606Z [command]/usr/bin/git version
+2026-12-03T05:57:31.4470340Z git version 2.56.1
+2026-12-03T05:57:31.4493936Z ##[endgroup]
+2026-12-03T05:57:31.4510065Z Temporarily overriding HOME='/home/runner/work/_temp/ec9e8720-a34f-4edd-bb98-bc295f3da136' before making global git config changes
+2026-12-03T05:57:31.4515094Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T05:57:31.4519032Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VibeLens/VibeLens
+2026-12-03T05:57:31.4567551Z Deleting the contents of '/home/runner/work/VibeLens/VibeLens'
+2026-12-03T05:57:31.4573140Z ##[group]Initializing the repository
+2026-12-03T05:57:31.4577187Z [command]/usr/bin/git init /home/runner/work/VibeLens/VibeLens
+2026-12-03T05:57:31.4715612Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T05:57:31.4719113Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T05:57:31.4722401Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T05:57:31.4727202Z hint: call:
+2026-12-03T05:57:31.4728654Z hint:
+2026-12-03T05:57:31.4730438Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T05:57:31.4732686Z hint:
+2026-12-03T05:57:31.4734877Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T05:57:31.4737579Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T05:57:31.4740493Z hint:
+2026-12-03T05:57:31.4741868Z hint: 	git branch -m <name>
+2026-12-03T05:57:31.4743518Z hint:
+2026-12-03T05:57:31.4745884Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T05:57:31.4749417Z Initialized empty Git repository in /home/runner/work/VibeLens/VibeLens/.git/
+2026-12-03T05:57:31.4755028Z [command]/usr/bin/git remote add origin https://github.com/li-bruce/VibeLens
+2026-12-03T05:57:31.4795291Z ##[endgroup]
+2026-12-03T05:57:31.4797893Z ##[group]Disabling automatic garbage collection
+2026-12-03T05:57:31.4800232Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T05:57:31.4841235Z ##[endgroup]
+2026-12-03T05:57:31.4843826Z ##[group]Setting up auth
+2026-12-03T05:57:31.4849356Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T05:57:31.4896741Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T05:57:31.5371213Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T05:57:31.5419421Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T05:57:31.5670518Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T05:57:31.5715610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T05:57:31.5955232Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T05:57:31.6004120Z ##[endgroup]
+2026-12-03T05:57:31.6006653Z ##[group]Fetching the repository
+2026-12-03T05:57:31.6020945Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0d72a73a9092dc371f0cf32586e19cdcb8368db1:refs/remotes/origin/feat/setcola-group-layout
+2026-12-03T05:59:22.5239271Z From https://github.com/li-bruce/VibeLens
+2026-12-03T05:59:22.5240274Z  * [new ref]           0d72a73a9092dc371f0cf32586e19cdcb8368db1 -> origin/feat/setcola-group-layout
+2026-12-03T05:59:22.5244425Z ##[endgroup]
+2026-12-03T05:59:22.5245403Z ##[group]Determining the checkout info
+2026-12-03T05:59:22.5248379Z ##[endgroup]
+2026-12-03T05:59:22.5254978Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T05:59:22.5351952Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T05:59:22.5398703Z ##[group]Checking out the ref
+2026-12-03T05:59:22.5403238Z [command]/usr/bin/git checkout --progress --force -B feat/setcola-group-layout refs/remotes/origin/feat/setcola-group-layout
+2026-12-03T05:59:23.6287080Z Updating files:  11% (3085/25766)
+2026-12-03T05:59:23.7450859Z Updating files:  12% (3092/25766)
+2026-12-03T05:59:23.7750681Z Updating files:  13% (3350/25766)
+2026-12-03T05:59:23.8280656Z Updating files:  14% (3608/25766)
+2026-12-03T05:59:23.9316820Z Updating files:  15% (3865/25766)
+2026-12-03T05:59:23.9919522Z Updating files:  16% (4123/25766)
+2026-12-03T05:59:24.0406058Z Updating files:  17% (4381/25766)
+2026-12-03T05:59:24.1133600Z Updating files:  18% (4638/25766)
+2026-12-03T05:59:24.2350623Z Updating files:  19% (4896/25766)
+2026-12-03T05:59:24.4004993Z Updating files:  20% (5154/25766)
+2026-12-03T05:59:24.4518963Z Updating files:  21% (5411/25766)
+2026-12-03T05:59:24.5276729Z Updating files:  22% (5669/25766)
+2026-12-03T05:59:24.5689949Z Updating files:  23% (5927/25766)
+2026-12-03T05:59:24.6381790Z Updating files:  23% (6070/25766)
+2026-12-03T05:59:24.6885754Z Updating files:  24% (6184/25766)
+2026-12-03T05:59:24.7927812Z Updating files:  25% (6442/25766)
+2026-12-03T05:59:24.9659371Z Updating files:  26% (6700/25766)
+2026-12-03T05:59:25.0693528Z Updating files:  27% (6957/25766)
+2026-12-03T05:59:25.2022266Z Updating files:  28% (7215/25766)
+2026-12-03T05:59:25.4073491Z Updating files:  29% (7473/25766)
+2026-12-03T05:59:25.5657781Z Updating files:  30% (7730/25766)
+2026-12-03T05:59:25.5910348Z Updating files:  31% (7988/25766)
+2026-12-03T05:59:25.6135065Z Updating files:  31% (7995/25766)
+2026-12-03T05:59:25.6820191Z Updating files:  32% (8246/25766)
+2026-12-03T05:59:25.7045756Z Updating files:  33% (8503/25766)
+2026-12-03T05:59:25.7611231Z Updating files:  34% (8761/25766)
+2026-12-03T05:59:25.8311947Z Updating files:  35% (9019/25766)
+2026-12-03T05:59:25.9285393Z Updating files:  36% (9276/25766)
+2026-12-03T05:59:26.0133415Z Updating files:  37% (9534/25766)
+2026-12-03T05:59:26.0911893Z Updating files:  38% (9792/25766)
+2026-12-03T05:59:26.1596215Z Updating files:  39% (10049/25766)
+2026-12-03T05:59:26.1787318Z Updating files:  40% (10307/25766)
+2026-12-03T05:59:26.1960973Z Updating files:  41% (10565/25766)
+2026-12-03T05:59:26.2306329Z Updating files:  42% (10822/25766)
+2026-12-03T05:59:26.3003688Z Updating files:  43% (11080/25766)
+2026-12-03T05:59:26.3524964Z Updating files:  44% (11338/25766)
+2026-12-03T05:59:26.4376410Z Updating files:  45% (11595/25766)
+2026-12-03T05:59:26.4576605Z Updating files:  46% (11853/25766)
+2026-12-03T05:59:26.5875181Z Updating files:  47% (12111/25766)
+2026-12-03T05:59:26.7451957Z Updating files:  47% (12259/25766)
+2026-12-03T05:59:26.7806524Z Updating files:  48% (12368/25766)
+2026-12-03T05:59:26.8278138Z Updating files:  49% (12626/25766)
+2026-12-03T05:59:26.9324579Z Updating files:  50% (12883/25766)
+2026-12-03T05:59:27.0020936Z Updating files:  51% (13141/25766)
+2026-12-03T05:59:27.0570624Z Updating files:  52% (13399/25766)
+2026-12-03T05:59:27.2499271Z Updating files:  53% (13656/25766)
+2026-12-03T05:59:27.3011443Z Updating files:  54% (13914/25766)
+2026-12-03T05:59:27.3876122Z Updating files:  55% (14172/25766)
+2026-12-03T05:59:27.4384555Z Updating files:  56% (14429/25766)
+2026-12-03T05:59:27.5000823Z Updating files:  57% (14687/25766)
+2026-12-03T05:59:27.5451198Z Updating files:  58% (14945/25766)
+2026-12-03T05:59:27.5688350Z Updating files:  59% (15202/25766)
+2026-12-03T05:59:27.6141124Z Updating files:  59% (15306/25766)
+2026-12-03T05:59:27.7033155Z Updating files:  60% (15460/25766)
+2026-12-03T05:59:27.8164884Z Updating files:  61% (15718/25766)
+2026-12-03T05:59:27.8913064Z Updating files:  62% (15975/25766)
+2026-12-03T05:59:27.9399362Z Updating files:  63% (16233/25766)
+2026-12-03T05:59:28.0030557Z Updating files:  64% (16491/25766)
+2026-12-03T05:59:28.0861438Z Updating files:  65% (16748/25766)
+2026-12-03T05:59:28.1725164Z Updating files:  66% (17006/25766)
+2026-12-03T05:59:28.2237009Z Updating files:  67% (17264/25766)
+2026-12-03T05:59:28.2969881Z Updating files:  68% (17521/25766)
+2026-12-03T05:59:28.3376494Z Updating files:  69% (17779/25766)
+2026-12-03T05:59:28.4422730Z Updating files:  70% (18037/25766)
+2026-12-03T05:59:28.5703893Z Updating files:  71% (18294/25766)
+2026-12-03T05:59:28.5710267Z Updating files:  71% (18540/25766)
+2026-12-03T05:59:28.6976187Z Updating files:  72% (18552/25766)
+2026-12-03T05:59:28.8527675Z Updating files:  73% (18810/25766)
+2026-12-03T05:59:28.9959056Z Updating files:  74% (19067/25766)
+2026-12-03T05:59:29.1055282Z Updating files:  75% (19325/25766)
+2026-12-03T05:59:29.2077797Z Updating files:  76% (19583/25766)
+2026-12-03T05:59:29.2751274Z Updating files:  77% (19840/25766)
+2026-12-03T05:59:29.3967623Z Updating files:  78% (20098/25766)
+2026-12-03T05:59:29.5516395Z Updating files:  79% (20356/25766)
+2026-12-03T05:59:29.5711813Z Updating files:  80% (20613/25766)
+2026-12-03T05:59:29.6573407Z Updating files:  80% (20646/25766)
+2026-12-03T05:59:29.8044041Z Updating files:  81% (20871/25766)
+2026-12-03T05:59:29.8342754Z Updating files:  82% (21129/25766)
+2026-12-03T05:59:29.8508334Z Updating files:  83% (21386/25766)
+2026-12-03T05:59:29.8848732Z Updating files:  84% (21644/25766)
+2026-12-03T05:59:30.0317060Z Updating files:  85% (21902/25766)
+2026-12-03T05:59:30.1823700Z Updating files:  86% (22159/25766)
+2026-12-03T05:59:30.3398849Z Updating files:  87% (22417/25766)
+2026-12-03T05:59:30.4819722Z Updating files:  88% (22675/25766)
+2026-12-03T05:59:30.5691655Z Updating files:  89% (22932/25766)
+2026-12-03T05:59:30.6101440Z Updating files:  89% (23092/25766)
+2026-12-03T05:59:30.7584609Z Updating files:  90% (23190/25766)
+2026-12-03T05:59:30.8918236Z Updating files:  91% (23448/25766)
+2026-12-03T05:59:31.0299989Z Updating files:  92% (23705/25766)
+2026-12-03T05:59:31.1376124Z Updating files:  93% (23963/25766)
+2026-12-03T05:59:31.1602118Z Updating files:  94% (24221/25766)
+2026-12-03T05:59:31.1932624Z Updating files:  95% (24478/25766)
+2026-12-03T05:59:31.2580712Z Updating files:  96% (24736/25766)
+2026-12-03T05:59:31.2763412Z Updating files:  97% (24994/25766)
+2026-12-03T05:59:31.2953596Z Updating files:  98% (25251/25766)
+2026-12-03T05:59:31.3143377Z Updating files:  99% (25509/25766)
+2026-12-03T05:59:31.3143797Z Updating files: 100% (25766/25766)
+2026-12-03T05:59:31.3144170Z Updating files: 100% (25766/25766), done.
+2026-12-03T05:59:31.3427518Z Switched to a new branch 'feat/setcola-group-layout'
+2026-12-03T05:59:31.3431163Z branch 'feat/setcola-group-layout' set up to track 'origin/feat/setcola-group-layout'.
+2026-12-03T05:59:31.3789637Z ##[endgroup]
+2026-12-03T05:59:31.3845984Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T05:59:31.3882179Z 0d72a73a9092dc371f0cf32586e19cdcb8368db1
+2026-12-03T05:59:31.5524121Z ##[group]Run actions/setup-python@v5
+2026-12-03T05:59:31.5524434Z with:
+2026-12-03T05:59:31.5524645Z   python-version: 3.13
+2026-12-03T05:59:31.5525303Z   check-latest: false
+2026-12-03T05:59:31.5527937Z   token: ***
+2026-12-03T05:59:31.5528170Z   update-environment: true
+2026-12-03T05:59:31.5528428Z   allow-prereleases: false
+2026-12-03T05:59:31.5528780Z   freethreaded: false
+2026-12-03T05:59:31.5529082Z ##[endgroup]
+2026-12-03T05:59:31.8225485Z ##[group]Installed versions
+2026-12-03T05:59:31.8571489Z (node:2401) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T05:59:31.8573105Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T05:59:31.8575399Z Successfully set up CPython (3.13.18)
+2026-12-03T05:59:31.8576354Z ##[endgroup]
+2026-12-03T05:59:31.8955695Z ##[group]Run python -m pip install -r skills/vibelens/requirements.txt
+2026-12-03T05:59:31.8956451Z [36;1mpython -m pip install -r skills/vibelens/requirements.txt[0m
+2026-12-03T05:59:31.9068360Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:59:31.9068667Z env:
+2026-12-03T05:59:31.9068957Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:31.9069412Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T05:59:31.9069852Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:31.9070238Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:31.9070635Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:31.9071058Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T05:59:31.9071394Z ##[endgroup]
+2026-12-03T05:59:36.0504531Z Collecting jsonschema==4.25.1 (from -r skills/vibelens/requirements.txt (line 2))
+2026-12-03T05:59:36.0971656Z   Downloading jsonschema-4.25.1-py3-none-any.whl.metadata (7.6 kB)
+2026-12-03T05:59:36.2602525Z Collecting jsonschema-rs==0.60.1 (from -r skills/vibelens/requirements.txt (line 4))
+2026-12-03T05:59:36.2641099Z   Downloading jsonschema_rs-0.60.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (32 kB)
+2026-12-03T05:59:36.2901849Z Collecting attrs>=22.2.0 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T05:59:36.2931868Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-03T05:59:36.3118142Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T05:59:36.3147622Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-12-03T05:59:36.3386040Z Collecting referencing>=0.28.4 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T05:59:36.3416756Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-12-03T05:59:36.5843477Z Collecting rpds-py>=0.7.1 (from jsonschema==4.25.1->-r skills/vibelens/requirements.txt (line 2))
+2026-12-03T05:59:36.5880687Z   Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-12-03T05:59:36.5991059Z Downloading jsonschema-4.25.1-py3-none-any.whl (90 kB)
+2026-12-03T05:59:36.6117249Z Downloading jsonschema_rs-0.60.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.2 MB)
+2026-12-03T05:59:36.6588113Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 221.3 MB/s  0:00:00
+2026-12-03T05:59:36.6624654Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-03T05:59:36.6688564Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-12-03T05:59:36.6737581Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-12-03T05:59:36.6788262Z Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (370 kB)
+2026-12-03T05:59:36.8545071Z Installing collected packages: rpds-py, jsonschema-rs, attrs, referencing, jsonschema-specifications, jsonschema
+2026-12-03T05:59:37.0856001Z 
+2026-12-03T05:59:37.0870788Z Successfully installed attrs-26.1.0 jsonschema-4.25.1 jsonschema-rs-0.60.1 jsonschema-specifications-2025.9.1 referencing-0.37.0 rpds-py-2026.9.1
+2026-12-03T05:59:37.1454435Z ##[group]Run python tools/setup_viewer.py
+2026-12-03T05:59:37.1455137Z [36;1mpython tools/setup_viewer.py[0m
+2026-12-03T05:59:37.1497459Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:59:37.1497715Z env:
+2026-12-03T05:59:37.1497985Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.1498430Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T05:59:37.1498861Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.1499242Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.1499623Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.1500015Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T05:59:37.1500337Z ##[endgroup]
+2026-12-03T05:59:37.4429896Z Pinned viewer assets are ready.
+2026-12-03T05:59:37.4651552Z ##[group]Run actions/setup-node@v4
+2026-12-03T05:59:37.4651855Z with:
+2026-12-03T05:59:37.4652055Z   node-version: 22
+2026-12-03T05:59:37.4652268Z   always-auth: false
+2026-12-03T05:59:37.4652487Z   check-latest: false
+2026-12-03T05:59:37.4654987Z   token: ***
+2026-12-03T05:59:37.4655301Z env:
+2026-12-03T05:59:37.4655646Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.4656093Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T05:59:37.4656517Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.4656891Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.4657286Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:37.4657702Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T05:59:37.4658058Z ##[endgroup]
+2026-12-03T05:59:37.6134553Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-03T05:59:37.6139101Z (node:2452) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T05:59:37.6139800Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T05:59:37.6142154Z ##[group]Environment details
+2026-12-03T05:59:38.0261040Z node: v22.23.5
+2026-12-03T05:59:38.0261514Z npm: 10.9.9
+2026-12-03T05:59:38.0261886Z yarn: 1.22.22
+2026-12-03T05:59:38.0262886Z ##[endgroup]
+2026-12-03T05:59:38.0395041Z ##[group]Run npm install --no-save --no-package-lock playwright@1.56.1
+2026-12-03T05:59:38.0395733Z [36;1mnpm install --no-save --no-package-lock playwright@1.56.1[0m
+2026-12-03T05:59:38.0442925Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:59:38.0443181Z env:
+2026-12-03T05:59:38.0443453Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:38.0443893Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T05:59:38.0444335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:38.0444948Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:38.0445383Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:38.0445778Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T05:59:38.0446106Z ##[endgroup]
+2026-12-03T05:59:39.9821813Z 
+2026-12-03T05:59:39.9828344Z added 2 packages in 2s
+2026-12-03T05:59:40.0449753Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-03T05:59:40.0450220Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-03T05:59:40.0492168Z shell: /usr/bin/bash -e {0}
+2026-12-03T05:59:40.0492422Z env:
+2026-12-03T05:59:40.0492695Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:40.0493145Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T05:59:40.0493583Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:40.0493968Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:40.0494360Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T05:59:40.0494861Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T05:59:40.0495180Z ##[endgroup]
+2026-12-03T05:59:41.7418860Z Installing dependencies...
+2026-12-03T05:59:41.7497317Z Switching to root user to install dependencies...
+2026-12-03T05:59:41.8607036Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T05:59:41.8955538Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-03T05:59:41.8960081Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-03T05:59:41.8969673Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-03T05:59:41.9006082Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-03T05:59:41.9033455Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-03T05:59:42.0257654Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [811 kB]
+2026-12-03T05:59:42.0411684Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [888 kB]
+2026-12-03T05:59:42.0773880Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+2026-12-03T05:59:42.0866297Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+2026-12-03T05:59:42.0889826Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1728 kB]
+2026-12-03T05:59:42.1010768Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-03T05:59:42.1026602Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-03T05:59:42.1121732Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-03T05:59:42.1151735Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-03T05:59:42.1161273Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-03T05:59:42.1473574Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-03T05:59:42.2105125Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1257 kB]
+2026-12-03T05:59:42.2602454Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-03T05:59:42.2621361Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1256 kB]
+2026-12-03T05:59:42.2689475Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+2026-12-03T05:59:42.2716027Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+2026-12-03T05:59:42.2792655Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [429 kB]
+2026-12-03T05:59:46.9104494Z Fetched 13.9 MB in 1s (10.3 MB/s)
+2026-12-03T05:59:48.3772084Z Reading package lists...
+2026-12-03T05:59:48.4106743Z Reading package lists...
+2026-12-03T05:59:48.6783986Z Building dependency tree...
+2026-12-03T05:59:48.6791293Z Reading state information...
+2026-12-03T05:59:48.8417125Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-03T05:59:48.8418581Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-03T05:59:48.8419258Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-03T05:59:48.8419779Z libatk1.0-0t64 set to manually installed.
+2026-12-03T05:59:48.8420284Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-03T05:59:48.8420784Z libatspi2.0-0t64 set to manually installed.
+2026-12-03T05:59:48.8421254Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-03T05:59:48.8421696Z libcairo2 set to manually installed.
+2026-12-03T05:59:48.8422177Z libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.14).
+2026-12-03T05:59:48.8422663Z libcups2t64 set to manually installed.
+2026-12-03T05:59:48.8423137Z libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+2026-12-03T05:59:48.8423598Z libdbus-1-3 set to manually installed.
+2026-12-03T05:59:48.8424086Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-03T05:59:48.8424956Z libdrm2 set to manually installed.
+2026-12-03T05:59:48.8425576Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-03T05:59:48.8426026Z libgbm1 set to manually installed.
+2026-12-03T05:59:48.8426504Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-03T05:59:48.8426995Z libglib2.0-0t64 set to manually installed.
+2026-12-03T05:59:48.8427466Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-03T05:59:48.8427901Z libnspr4 set to manually installed.
+2026-12-03T05:59:48.8428339Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-03T05:59:48.8428778Z libnss3 set to manually installed.
+2026-12-03T05:59:48.8429402Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-03T05:59:48.8429894Z libpango-1.0-0 set to manually installed.
+2026-12-03T05:59:48.8430361Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-03T05:59:48.8430741Z libx11-6 set to manually installed.
+2026-12-03T05:59:48.8431118Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-03T05:59:48.8431493Z libxcb1 set to manually installed.
+2026-12-03T05:59:48.8431907Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-03T05:59:48.8432374Z libxcomposite1 set to manually installed.
+2026-12-03T05:59:48.8432781Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-03T05:59:48.8433371Z libxdamage1 set to manually installed.
+2026-12-03T05:59:48.8434040Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-03T05:59:48.8434553Z libxext6 set to manually installed.
+2026-12-03T05:59:48.8435179Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-03T05:59:48.8435853Z libxfixes3 set to manually installed.
+2026-12-03T05:59:48.8436254Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-03T05:59:48.8436644Z libxkbcommon0 set to manually installed.
+2026-12-03T05:59:48.8437039Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-03T05:59:48.8437427Z libxrandr2 set to manually installed.
+2026-12-03T05:59:48.8437825Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-03T05:59:48.8438354Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-03T05:59:48.8438910Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-03T05:59:48.8439333Z libfontconfig1 set to manually installed.
+2026-12-03T05:59:48.8439770Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-03T05:59:48.8440198Z libfreetype6 set to manually installed.
+2026-12-03T05:59:48.8440609Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-03T05:59:48.8441034Z fonts-liberation set to manually installed.
+2026-12-03T05:59:48.8441434Z The following additional packages will be installed:
+2026-12-03T05:59:48.8441832Z   libasound2-data xfonts-encodings xfonts-utils
+2026-12-03T05:59:48.8442156Z Suggested packages:
+2026-12-03T05:59:48.8442412Z   alsa-utils libasound2-plugins
+2026-12-03T05:59:48.8442684Z Recommended packages:
+2026-12-03T05:59:48.8443232Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-03T05:59:48.8674388Z The following NEW packages will be installed:
+2026-12-03T05:59:48.8675864Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-03T05:59:48.8685081Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-03T05:59:48.8685776Z   xfonts-utils
+2026-12-03T05:59:48.8691084Z The following packages will be upgraded:
+2026-12-03T05:59:48.8699021Z   libasound2-data libasound2t64
+2026-12-03T05:59:48.8915230Z 2 upgraded, 9 newly installed, 0 to remove and 80 not upgraded.
+2026-12-03T05:59:48.8915754Z Need to get 21.5 MB of archives.
+2026-12-03T05:59:48.8916194Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-03T05:59:48.8916682Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T05:59:48.9130530Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-03T05:59:48.9388705Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-03T05:59:48.9855480Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-03T05:59:48.9878554Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-03T05:59:49.0241585Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-03T05:59:49.0975583Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-03T05:59:49.1028315Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-03T05:59:49.1040741Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-03T05:59:49.1117389Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-03T05:59:49.1139267Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-03T05:59:49.1190933Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-03T05:59:49.4046506Z Fetched 21.5 MB in 0s (88.2 MB/s)
+2026-12-03T05:59:49.4347197Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-03T05:59:49.4615963Z (Reading database ... 
+2026-12-03T05:59:49.4617017Z (Reading database ... 5%
+2026-12-03T05:59:49.4617402Z (Reading database ... 10%
+2026-12-03T05:59:49.4617812Z (Reading database ... 15%
+2026-12-03T05:59:49.4618282Z (Reading database ... 20%
+2026-12-03T05:59:49.4618756Z (Reading database ... 25%
+2026-12-03T05:59:49.4619104Z (Reading database ... 30%
+2026-12-03T05:59:49.4619451Z (Reading database ... 35%
+2026-12-03T05:59:49.4619797Z (Reading database ... 40%
+2026-12-03T05:59:49.4620156Z (Reading database ... 45%
+2026-12-03T05:59:49.4620505Z (Reading database ... 50%
+2026-12-03T05:59:49.4659796Z (Reading database ... 55%
+2026-12-03T05:59:49.6028059Z (Reading database ... 60%
+2026-12-03T05:59:49.6991263Z (Reading database ... 65%
+2026-12-03T05:59:49.8027028Z (Reading database ... 70%
+2026-12-03T05:59:50.0010556Z (Reading database ... 75%
+2026-12-03T05:59:50.1733310Z (Reading database ... 80%
+2026-12-03T05:59:50.3270153Z (Reading database ... 85%
+2026-12-03T05:59:50.4913615Z (Reading database ... 90%
+2026-12-03T05:59:50.6607419Z (Reading database ... 95%
+2026-12-03T05:59:50.6607952Z (Reading database ... 100%
+2026-12-03T05:59:50.6608652Z (Reading database ... 217196 files and directories currently installed.)
+2026-12-03T05:59:50.6651222Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-03T05:59:50.6755202Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-03T05:59:50.9137891Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-03T05:59:50.9276763Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-03T05:59:50.9285828Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-03T05:59:51.0215681Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-03T05:59:51.0355914Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-03T05:59:51.0364289Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-03T05:59:51.0602875Z Selecting previously unselected package fonts-unifont.
+2026-12-03T05:59:51.0744451Z Preparing to unpack .../03-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-03T05:59:51.0752798Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-03T05:59:51.1867655Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-03T05:59:51.2005804Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-03T05:59:51.2115080Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-03T05:59:51.7166174Z Preparing to unpack .../05-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-03T05:59:51.7203939Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.3) ...
+2026-12-03T05:59:51.7658198Z Preparing to unpack .../06-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-03T05:59:51.7681465Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.3) ...
+2026-12-03T05:59:51.8155318Z Selecting previously unselected package xfonts-encodings.
+2026-12-03T05:59:51.8294255Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-03T05:59:51.8303691Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-03T05:59:51.8631048Z Selecting previously unselected package xfonts-utils.
+2026-12-03T05:59:51.8773234Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-03T05:59:51.8784436Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-03T05:59:51.9220829Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-03T05:59:51.9358709Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-03T05:59:51.9367846Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-03T05:59:51.9731728Z Selecting previously unselected package xfonts-scalable.
+2026-12-03T05:59:51.9870998Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-03T05:59:51.9879623Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-03T05:59:52.0413401Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-03T05:59:52.0556525Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-03T05:59:52.0577596Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-03T05:59:52.0598633Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-03T05:59:52.0628857Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-03T05:59:52.0651788Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-03T05:59:52.0676705Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-03T05:59:52.0746860Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-03T05:59:52.0764050Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-03T05:59:52.0785966Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-03T05:59:52.0829400Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-03T05:59:52.1132456Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-03T05:59:52.1418284Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-03T05:59:52.1745090Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T05:59:52.1768890Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T05:59:52.1782513Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-03T05:59:52.9511623Z 
+2026-12-03T05:59:52.9512266Z Running kernel seems to be up-to-date.
+2026-12-03T05:59:52.9512675Z 
+2026-12-03T05:59:52.9512954Z No services need to be restarted.
+2026-12-03T05:59:52.9513259Z 
+2026-12-03T05:59:52.9513854Z No containers need to be restarted.
+2026-12-03T05:59:52.9514213Z 
+2026-12-03T05:59:52.9514551Z No user sessions are running outdated binaries.
+2026-12-03T05:59:52.9515158Z 
+2026-12-03T05:59:52.9515658Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T05:59:54.0269502Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+2026-12-03T05:59:54.1530818Z |                                                                                |   0% of 173.9 MiB
+2026-12-03T05:59:54.2719353Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+2026-12-03T05:59:54.3538290Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+2026-12-03T05:59:54.4484062Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+2026-12-03T05:59:54.5131958Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+2026-12-03T05:59:54.5851021Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+2026-12-03T05:59:54.6727027Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+2026-12-03T05:59:54.7715684Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+2026-12-03T05:59:54.8529871Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+2026-12-03T05:59:54.9189930Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+2026-12-03T05:59:55.0163272Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+2026-12-03T05:59:58.3366415Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+2026-12-03T05:59:58.3369841Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-03T05:59:58.4681426Z |                                                                                |   0% of 2.3 MiB
+2026-12-03T05:59:58.4763163Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-03T05:59:58.4788390Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-03T05:59:58.4811116Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-03T05:59:58.4833743Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-03T05:59:58.4853922Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-03T05:59:58.4876183Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-03T05:59:58.4893344Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-03T05:59:58.4915396Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-03T05:59:58.4934863Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-03T05:59:58.4945860Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-03T05:59:58.5541588Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-03T05:59:58.5545760Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+2026-12-03T05:59:58.6866271Z |                                                                                |   0% of 104.3 MiB
+2026-12-03T05:59:58.7854210Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+2026-12-03T05:59:58.8513748Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+2026-12-03T05:59:58.9038960Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+2026-12-03T05:59:58.9647380Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+2026-12-03T05:59:59.0223037Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+2026-12-03T05:59:59.0862212Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+2026-12-03T05:59:59.1647064Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+2026-12-03T05:59:59.2396171Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+2026-12-03T05:59:59.3143268Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+2026-12-03T05:59:59.3997209Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+2026-12-03T06:00:01.2204500Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+2026-12-03T06:00:01.3285739Z ##[group]Run python -m pip install playwright==1.56.0
+2026-12-03T06:00:01.3286171Z [36;1mpython -m pip install playwright==1.56.0[0m
+2026-12-03T06:00:01.3328772Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:01.3329029Z env:
+2026-12-03T06:00:01.3329301Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:01.3329742Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:01.3330176Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:01.3330584Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:01.3330985Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:01.3331374Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:01.3331693Z ##[endgroup]
+2026-12-03T06:00:02.2843856Z Collecting playwright==1.56.0
+2026-12-03T06:00:02.3542447Z   Downloading playwright-1.56.0-py3-none-manylinux1_x86_64.whl.metadata (3.5 kB)
+2026-12-03T06:00:02.3755802Z Collecting pyee<14,>=13 (from playwright==1.56.0)
+2026-12-03T06:00:02.3848048Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-03T06:00:02.5536050Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.56.0)
+2026-12-03T06:00:02.5630520Z   Downloading greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-03T06:00:02.5855854Z Collecting typing-extensions (from pyee<14,>=13->playwright==1.56.0)
+2026-12-03T06:00:02.5947941Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T06:00:02.6070791Z Downloading playwright-1.56.0-py3-none-manylinux1_x86_64.whl (46.3 MB)
+2026-12-03T06:00:03.2981237Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.3/46.3 MB 69.1 MB/s  0:00:00
+2026-12-03T06:00:03.3076230Z Downloading greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+2026-12-03T06:00:03.3135781Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 623.8/623.8 kB 118.8 MB/s  0:00:00
+2026-12-03T06:00:03.3225228Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-03T06:00:03.3340143Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T06:00:03.4089334Z Installing collected packages: typing-extensions, greenlet, pyee, playwright
+2026-12-03T06:00:04.2543921Z 
+2026-12-03T06:00:04.2561989Z Successfully installed greenlet-3.5.6 playwright-1.56.0 pyee-13.0.1 typing-extensions-4.16.0
+2026-12-03T06:00:04.3203623Z ##[group]Run python -m playwright install chromium
+2026-12-03T06:00:04.3204040Z [36;1mpython -m playwright install chromium[0m
+2026-12-03T06:00:04.3246015Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:04.3246262Z env:
+2026-12-03T06:00:04.3246529Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.3246972Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:04.3247416Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.3247789Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.3248163Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.3248541Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:04.3249130Z ##[endgroup]
+2026-12-03T06:00:04.6645337Z ##[group]Run python -m pip install -r docs/review/concept-models-20261104/trial/project/requirements.txt -r skills/vibelens/requirements-database.txt -r skills/vibelens/requirements-telemetry-test.txt
+2026-12-03T06:00:04.6646815Z [36;1mpython -m pip install -r docs/review/concept-models-20261104/trial/project/requirements.txt -r skills/vibelens/requirements-database.txt -r skills/vibelens/requirements-telemetry-test.txt[0m
+2026-12-03T06:00:04.6689687Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:04.6689948Z env:
+2026-12-03T06:00:04.6690221Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.6690675Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:04.6691118Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.6691504Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.6691881Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:04.6692313Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:04.6692635Z ##[endgroup]
+2026-12-03T06:00:05.3474948Z Collecting Flask==3.1.2 (from -r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:05.3943453Z   Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+2026-12-03T06:00:05.7072094Z Collecting SQLAlchemy==2.0.55 (from -r docs/review/concept-models-20261104/trial/project/requirements.txt (line 2))
+2026-12-03T06:00:05.7139717Z   Downloading sqlalchemy-2.0.55-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+2026-12-03T06:00:05.7351787Z Collecting opentelemetry-sdk==1.45.2 (from -r docs/review/concept-models-20261104/trial/project/requirements.txt (line 3))
+2026-12-03T06:00:05.7385055Z   Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-03T06:00:06.0156228Z Collecting pymongo==4.19.0 (from -r skills/vibelens/requirements-database.txt (line 3))
+2026-12-03T06:00:06.0202736Z   Downloading pymongo-4.19.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+2026-12-03T06:00:06.0374358Z Collecting neo4j==6.4.1 (from -r skills/vibelens/requirements-database.txt (line 4))
+2026-12-03T06:00:06.0425556Z   Downloading neo4j-6.4.1-py3-none-any.whl.metadata (5.5 kB)
+2026-12-03T06:00:06.0639947Z Collecting redis==7.4.1 (from -r skills/vibelens/requirements-database.txt (line 5))
+2026-12-03T06:00:06.0679597Z   Downloading redis-7.4.1-py3-none-any.whl.metadata (12 kB)
+2026-12-03T06:00:06.1368343Z Collecting sqlglot==28.10.1 (from -r skills/vibelens/requirements-database.txt (line 6))
+2026-12-03T06:00:06.1412367Z   Downloading sqlglot-28.10.1-py3-none-any.whl.metadata (22 kB)
+2026-12-03T06:00:06.1616433Z Collecting pg8000==1.31.5 (from -r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T06:00:06.1662602Z   Downloading pg8000-1.31.5-py3-none-any.whl.metadata (88 kB)
+2026-12-03T06:00:06.1885696Z Collecting Pygments==2.21.0 (from -r skills/vibelens/requirements-database.txt (line 8))
+2026-12-03T06:00:06.1917806Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T06:00:06.2096093Z Collecting opentelemetry-api==1.45.2 (from -r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 2))
+2026-12-03T06:00:06.2127771Z   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+2026-12-03T06:00:06.2289436Z Collecting opentelemetry-instrumentation==0.66b2 (from -r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 4))
+2026-12-03T06:00:06.2321419Z   Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl.metadata (7.2 kB)
+2026-12-03T06:00:06.2504343Z Collecting opentelemetry-instrumentation-flask==0.66b2 (from -r skills/vibelens/requirements-telemetry-test.txt (line 3))
+2026-12-03T06:00:06.2538448Z   Downloading opentelemetry_instrumentation_flask-0.66b2-py3-none-any.whl.metadata (2.2 kB)
+2026-12-03T06:00:06.2691915Z Collecting opentelemetry-instrumentation-urllib==0.66b2 (from -r skills/vibelens/requirements-telemetry-test.txt (line 4))
+2026-12-03T06:00:06.2723130Z   Downloading opentelemetry_instrumentation_urllib-0.66b2-py3-none-any.whl.metadata (3.4 kB)
+2026-12-03T06:00:06.2833546Z Collecting blinker>=1.9.0 (from Flask==3.1.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:06.2865006Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-03T06:00:06.3053018Z Collecting click>=8.1.3 (from Flask==3.1.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:06.3087236Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-03T06:00:06.3191562Z Collecting itsdangerous>=2.2.0 (from Flask==3.1.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:06.3223939Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-03T06:00:06.3347350Z Collecting jinja2>=3.1.2 (from Flask==3.1.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:06.3379656Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-03T06:00:06.3892233Z Collecting markupsafe>=2.1.1 (from Flask==3.1.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:06.3929790Z   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-03T06:00:06.4097742Z Collecting werkzeug>=3.1.0 (from Flask==3.1.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 1))
+2026-12-03T06:00:06.4132299Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-03T06:00:06.4178423Z Requirement already satisfied: greenlet>=1 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from SQLAlchemy==2.0.55->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 2)) (3.5.6)
+2026-12-03T06:00:06.4186847Z Requirement already satisfied: typing-extensions>=4.6.0 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from SQLAlchemy==2.0.55->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 2)) (4.16.0)
+2026-12-03T06:00:06.4311132Z Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-sdk==1.45.2->-r docs/review/concept-models-20261104/trial/project/requirements.txt (line 3))
+2026-12-03T06:00:06.4342849Z   Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+2026-12-03T06:00:06.4467526Z Collecting dnspython<3.0.0,>=2.7.0 (from pymongo==4.19.0->-r skills/vibelens/requirements-database.txt (line 3))
+2026-12-03T06:00:06.4499553Z   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+2026-12-03T06:00:06.4841247Z Collecting pytz (from neo4j==6.4.1->-r skills/vibelens/requirements-database.txt (line 4))
+2026-12-03T06:00:06.4875366Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-03T06:00:06.5017281Z Collecting python-dateutil>=2.8.2 (from pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T06:00:06.5056616Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-03T06:00:06.5173162Z Collecting scramp>=1.4.5 (from pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T06:00:06.5217436Z   Downloading scramp-1.5.0-py3-none-any.whl.metadata (34 kB)
+2026-12-03T06:00:06.5411333Z Collecting packaging>=18.0 (from opentelemetry-instrumentation==0.66b2->-r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 4))
+2026-12-03T06:00:06.5445808Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-03T06:00:06.8865552Z Collecting wrapt<3.0.0,>=1.0.0 (from opentelemetry-instrumentation==0.66b2->-r /home/runner/work/VibeLens/VibeLens/skills/vibelens/requirements-telemetry.txt (line 4))
+2026-12-03T06:00:06.8903541Z   Downloading wrapt-2.5.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+2026-12-03T06:00:06.9079478Z Collecting opentelemetry-instrumentation-wsgi==0.66b2 (from opentelemetry-instrumentation-flask==0.66b2->-r skills/vibelens/requirements-telemetry-test.txt (line 3))
+2026-12-03T06:00:06.9113277Z   Downloading opentelemetry_instrumentation_wsgi-0.66b2-py3-none-any.whl.metadata (2.1 kB)
+2026-12-03T06:00:06.9259763Z Collecting opentelemetry-util-http==0.66b2 (from opentelemetry-instrumentation-flask==0.66b2->-r skills/vibelens/requirements-telemetry-test.txt (line 3))
+2026-12-03T06:00:06.9290593Z   Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl.metadata (2.6 kB)
+2026-12-03T06:00:06.9510694Z Collecting tzdata (from python-dateutil>=2.8.2->pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T06:00:06.9542051Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-03T06:00:06.9653605Z Collecting asn1crypto>=1.5.1 (from scramp>=1.4.5->pg8000==1.31.5->-r skills/vibelens/requirements-database.txt (line 7))
+2026-12-03T06:00:06.9684171Z   Downloading asn1crypto-1.5.1-py2.py3-none-any.whl.metadata (13 kB)
+2026-12-03T06:00:06.9777338Z Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+2026-12-03T06:00:06.9864141Z Downloading sqlalchemy-2.0.55-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+2026-12-03T06:00:07.0085939Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 197.1 MB/s  0:00:00
+2026-12-03T06:00:07.0118687Z Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+2026-12-03T06:00:07.0171239Z Downloading pymongo-4.19.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.1 MB)
+2026-12-03T06:00:07.0234435Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 194.2 MB/s  0:00:00
+2026-12-03T06:00:07.0267484Z Downloading neo4j-6.4.1-py3-none-any.whl (390 kB)
+2026-12-03T06:00:07.0331803Z Downloading redis-7.4.1-py3-none-any.whl (410 kB)
+2026-12-03T06:00:07.0393001Z Downloading sqlglot-28.10.1-py3-none-any.whl (597 kB)
+2026-12-03T06:00:07.0698197Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 597.1/597.1 kB 109.5 MB/s  0:00:00
+2026-12-03T06:00:07.0731131Z Downloading pg8000-1.31.5-py3-none-any.whl (57 kB)
+2026-12-03T06:00:07.0783840Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-03T06:00:07.0848667Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 235.5 MB/s  0:00:00
+2026-12-03T06:00:07.0879791Z Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+2026-12-03T06:00:07.0929903Z Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl (36 kB)
+2026-12-03T06:00:07.0978209Z Downloading opentelemetry_instrumentation_flask-0.66b2-py3-none-any.whl (14 kB)
+2026-12-03T06:00:07.1026929Z Downloading opentelemetry_instrumentation_urllib-0.66b2-py3-none-any.whl (13 kB)
+2026-12-03T06:00:07.1074322Z Downloading opentelemetry_instrumentation_wsgi-0.66b2-py3-none-any.whl (13 kB)
+2026-12-03T06:00:07.1122714Z Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+2026-12-03T06:00:07.1178072Z Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl (8.4 kB)
+2026-12-03T06:00:07.1227029Z Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+2026-12-03T06:00:07.1285137Z Downloading wrapt-2.5.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (248 kB)
+2026-12-03T06:00:07.1341046Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-03T06:00:07.1389998Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-03T06:00:07.1439509Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-03T06:00:07.1490890Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-03T06:00:07.1544198Z Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-03T06:00:07.1592514Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-03T06:00:07.1650904Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-03T06:00:07.1701322Z Downloading scramp-1.5.0-py3-none-any.whl (20 kB)
+2026-12-03T06:00:07.1748487Z Downloading asn1crypto-1.5.1-py2.py3-none-any.whl (105 kB)
+2026-12-03T06:00:07.1839773Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-03T06:00:07.1893752Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-03T06:00:07.1960123Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-03T06:00:07.3551288Z Installing collected packages: pytz, asn1crypto, wrapt, tzdata, sqlglot, SQLAlchemy, scramp, redis, Pygments, packaging, opentelemetry-util-http, opentelemetry-api, neo4j, markupsafe, itsdangerous, dnspython, click, blinker, werkzeug, python-dateutil, pymongo, opentelemetry-semantic-conventions, jinja2, pg8000, opentelemetry-sdk, opentelemetry-instrumentation, Flask, opentelemetry-instrumentation-wsgi, opentelemetry-instrumentation-urllib, opentelemetry-instrumentation-flask
+2026-12-03T06:00:12.1723932Z 
+2026-12-03T06:00:12.1768132Z Successfully installed Flask-3.1.2 Pygments-2.21.0 SQLAlchemy-2.0.55 asn1crypto-1.5.1 blinker-1.9.0 click-8.5.1 dnspython-2.9.2 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 neo4j-6.4.1 opentelemetry-api-1.45.2 opentelemetry-instrumentation-0.66b2 opentelemetry-instrumentation-flask-0.66b2 opentelemetry-instrumentation-urllib-0.66b2 opentelemetry-instrumentation-wsgi-0.66b2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 opentelemetry-util-http-0.66b2 packaging-26.4 pg8000-1.31.5 pymongo-4.19.0 python-dateutil-4.0.0 pytz-2026.6 redis-7.4.1 scramp-1.5.0 sqlglot-28.10.1 tzdata-2026.6 werkzeug-3.1.9 wrapt-2.5.2
+2026-12-03T06:00:12.3080793Z ##[group]Run python tools/test_design_browser.py
+2026-12-03T06:00:12.3081199Z [36;1mpython tools/test_design_browser.py[0m
+2026-12-03T06:00:12.3123393Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:12.3123649Z env:
+2026-12-03T06:00:12.3123926Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:12.3124375Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:12.3125141Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:12.3125551Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:12.3125931Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:12.3126312Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:12.3126690Z   BO_DESIGN_BROWSER_EVIDENCE: .validation/design-browser
+2026-12-03T06:00:12.3126992Z ##[endgroup]
+2026-12-03T06:00:18.5223461Z {"passed": true, "checks": 5, "errors": 0, "evidence": "/home/runner/work/VibeLens/VibeLens/.validation/design-browser"}
+2026-12-03T06:00:18.5476023Z ##[group]Run python tools/test_design_entry_browser.py --project .validation/design-browser/project --out .validation/design-entry-browser
+2026-12-03T06:00:18.5477256Z [36;1mpython tools/test_design_entry_browser.py --project .validation/design-browser/project --out .validation/design-entry-browser[0m
+2026-12-03T06:00:18.5520372Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:18.5520752Z env:
+2026-12-03T06:00:18.5521131Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:18.5521738Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:18.5537809Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:18.5538257Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:18.5538669Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:18.5539072Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:18.5539398Z ##[endgroup]
+2026-12-03T06:00:35.0352159Z {"valid": true, "checks": [{"locale": "en", "initial": "business", "restored": "states", "modes": ["2D", "3D"]}, {"locale": "zh-CN", "initial": "business", "restored": "states", "modes": ["2D", "3D"]}], "errors": [], "runtime_events": 0}
+2026-12-03T06:00:35.0653104Z ##[group]Run python tools/test_model_networks_browser.py
+2026-12-03T06:00:35.0653936Z [36;1mpython tools/test_model_networks_browser.py[0m
+2026-12-03T06:00:35.0717032Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:35.0717479Z env:
+2026-12-03T06:00:35.0718009Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:35.0718813Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:35.0719665Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:35.0720387Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:35.0721091Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:35.0721783Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:35.0722515Z   BO_MODEL_NETWORK_EVIDENCE: .validation/model-networks-browser
+2026-12-03T06:00:35.0723111Z ##[endgroup]
+2026-12-03T06:00:48.5269001Z {"valid": true, "checks": 6, "evidence": "/home/runner/work/VibeLens/VibeLens/.validation/model-networks-browser"}
+2026-12-03T06:00:48.5698339Z ##[group]Run python tools/test_dependency_install_browser.py
+2026-12-03T06:00:48.5698790Z [36;1mpython tools/test_dependency_install_browser.py[0m
+2026-12-03T06:00:48.5741298Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:00:48.5741553Z env:
+2026-12-03T06:00:48.5741819Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:48.5742261Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:00:48.5742706Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:48.5743082Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:48.5743453Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:00:48.5743829Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:00:48.5744149Z ##[endgroup]
+2026-12-03T06:01:02.6069461Z Cold release installation, downloads, 2D/3D, recording and iteration passed.
+2026-12-03T06:01:02.6229863Z ##[group]Run python tools/test_edge_colors_browser.py
+2026-12-03T06:01:02.6230290Z [36;1mpython tools/test_edge_colors_browser.py[0m
+2026-12-03T06:01:02.6272713Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:01:02.6272964Z env:
+2026-12-03T06:01:02.6273243Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:02.6273678Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:01:02.6274143Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:02.6274523Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:02.6275165Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:02.6275619Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:01:02.6276150Z ##[endgroup]
+2026-12-03T06:01:28.2259442Z PASS: 2D/3D rendered lines, real moving arrows, folded/expanded views and bilingual legend.
+2026-12-03T06:01:28.2560710Z ##[group]Run python tools/test_concept_browser.py
+2026-12-03T06:01:28.2561131Z [36;1mpython tools/test_concept_browser.py[0m
+2026-12-03T06:01:28.2603255Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:01:28.2603513Z env:
+2026-12-03T06:01:28.2603785Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:28.2604232Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:01:28.2604785Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:28.2605179Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:28.2605559Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:01:28.2605953Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:01:28.2606316Z   BO_CONCEPT_EVIDENCE: .validation/concept-browser
+2026-12-03T06:01:28.2606608Z ##[endgroup]
+2026-12-03T06:02:39.0307532Z 127.0.0.1 - - [03/Dec/2026 06:02:39] "[35m[1mPOST /api/files HTTP/1.1[0m" 201 -
+2026-12-03T06:02:39.3804647Z 127.0.0.1 - - [03/Dec/2026 06:02:39] "POST /api/files/2d3863446d39421b9f036c3eb80ceefe/share HTTP/1.1" 200 -
+2026-12-03T06:02:46.4710206Z {"passed": true, "checks": 7, "concepts": 34, "mappings": 14, "evidence": "/home/runner/work/VibeLens/VibeLens/.validation/concept-browser/run-774f80944d20"}
+2026-12-03T06:02:46.5334361Z ##[group]Run python tools/test_concept_browser.py
+2026-12-03T06:02:46.5335049Z [36;1mpython tools/test_concept_browser.py[0m
+2026-12-03T06:02:46.5377581Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:02:46.5377836Z env:
+2026-12-03T06:02:46.5378105Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:02:46.5378550Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:02:46.5378997Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:02:46.5379384Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:02:46.5379758Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:02:46.5380139Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:02:46.5380535Z   BO_CONCEPT_BROWSER_SCRIPT: test_expansion_relations_browser.mjs
+2026-12-03T06:02:46.5380962Z   BO_CONCEPT_EVIDENCE: .validation/expansion-relations-browser
+2026-12-03T06:02:46.5381285Z ##[endgroup]
+2026-12-03T06:04:17.6242617Z Traceback (most recent call last):
+2026-12-03T06:04:17.6248716Z   File "/home/runner/work/VibeLens/VibeLens/tools/test_concept_browser.py", line 127, in <module>
+2026-12-03T06:04:17.6249446Z     main()
+2026-12-03T06:04:17.6249769Z     ~~~~^^
+2026-12-03T06:04:17.6250505Z   File "/home/runner/work/VibeLens/VibeLens/tools/test_concept_browser.py", line 122, in main
+2026-12-03T06:04:17.6251410Z     result = run_browser(project, run)
+2026-12-03T06:04:17.6252163Z   File "/home/runner/work/VibeLens/VibeLens/tools/test_concept_browser.py", line 75, in run_browser
+2026-12-03T06:04:17.6252884Z     raise RuntimeError(f"Concept browser check failed; inspect {evidence}")
+2026-12-03T06:04:17.6253877Z RuntimeError: Concept browser check failed; inspect /home/runner/work/VibeLens/VibeLens/.validation/expansion-relations-browser/run-f857da4fe066
+2026-12-03T06:04:17.6738166Z ##[error]Process completed with exit code 1.
+2026-12-03T06:04:17.6791842Z ##[group]Run node tools/test_concept_flow_browser.mjs docs/review/2026-11-06-coupling-flow/concept-browser/focused-recording.json .validation/concept-flow-browser
+2026-12-03T06:04:17.6793004Z [36;1mnode tools/test_concept_flow_browser.mjs docs/review/2026-11-06-coupling-flow/concept-browser/focused-recording.json .validation/concept-flow-browser[0m
+2026-12-03T06:04:17.6835870Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:04:17.6836125Z env:
+2026-12-03T06:04:17.6836399Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:17.6836856Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:04:17.6837412Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:17.6837805Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:17.6838203Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:17.6838798Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:04:17.6839169Z ##[endgroup]
+2026-12-03T06:04:33.2709769Z {"passed":true,"checks":2}
+2026-12-03T06:04:33.3208561Z ##[group]Run python tools/test_set_layout_browser.py --out .validation/set-layout-browser
+2026-12-03T06:04:33.3209231Z [36;1mpython tools/test_set_layout_browser.py --out .validation/set-layout-browser[0m
+2026-12-03T06:04:33.3251426Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:04:33.3251677Z env:
+2026-12-03T06:04:33.3251952Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:33.3252417Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:04:33.3252859Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:33.3253238Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:33.3253619Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:04:33.3254004Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:04:33.3254347Z ##[endgroup]
+2026-12-03T06:06:55.8442350Z {"passed": false, "checks": 38, "out": ".validation/set-layout-browser"}
+2026-12-03T06:06:55.8870181Z ##[error]Process completed with exit code 1.
+2026-12-03T06:06:55.8908391Z ##[group]Run python tools/test_readability_browser.py --out .validation/readability-browser
+2026-12-03T06:06:55.8909192Z [36;1mpython tools/test_readability_browser.py --out .validation/readability-browser[0m
+2026-12-03T06:06:55.8952323Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:06:55.8952798Z env:
+2026-12-03T06:06:55.8953190Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:06:55.8953778Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:06:55.8954395Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:06:55.8955157Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:06:55.8955732Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:06:55.8956303Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:06:55.8956770Z ##[endgroup]
+2026-12-03T06:07:37.0012806Z {"passed": true, "error": null, "failures": [], "views": {"functions": {"painted": 108, "visible": 108, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}, "business": {"painted": 5, "visible": 5, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}, "states": {"painted": 11, "visible": 11, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}, "rules": {"painted": 14, "visible": 14, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}, "api": {"painted": 6, "visible": 6, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}, "project": {"painted": 15, "visible": 15, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}, "database": {"painted": 2, "visible": 2, "overlap_pairs": 0, "overlap_area_px": 0, "truncated": 0}}}
+2026-12-03T06:07:37.0398195Z ##[group]Run python tools/test_region_readability_browser.py --out .validation/region-readability-browser
+2026-12-03T06:07:37.0399014Z [36;1mpython tools/test_region_readability_browser.py --out .validation/region-readability-browser[0m
+2026-12-03T06:07:37.0441457Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:07:37.0441709Z env:
+2026-12-03T06:07:37.0441984Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:07:37.0442444Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:07:37.0442897Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:07:37.0443287Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:07:37.0443668Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:07:37.0444060Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:07:37.0444382Z ##[endgroup]
+2026-12-03T06:09:08.8476450Z {"passed": true, "checks": 27, "failed": [], "error": null}
+2026-12-03T06:09:08.8866010Z ##[group]Run python tools/test_graph_quality_browser.py
+2026-12-03T06:09:08.8867045Z [36;1mpython tools/test_graph_quality_browser.py[0m
+2026-12-03T06:09:08.8911093Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:09:08.8911357Z env:
+2026-12-03T06:09:08.8911632Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:08.8912089Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:09:08.8912553Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:08.8912945Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:08.8913351Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:08.8913741Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:09:08.8914134Z   BO_GRAPH_QUALITY_EVIDENCE: .validation/graph-quality-browser
+2026-12-03T06:09:08.8914463Z ##[endgroup]
+2026-12-03T06:09:26.7611341Z {
+2026-12-03T06:09:26.7611827Z   "fixture": "isolated nested file-sharing geometry",
+2026-12-03T06:09:26.7612493Z   "canonical_assets": "/home/runner/work/VibeLens/VibeLens/skills/vibelens/assets/stategraph-viewer",
+2026-12-03T06:09:26.7613094Z   "url": "http://127.0.0.1:40477/graph?lang=en",
+2026-12-03T06:09:26.7613400Z   "initial": {
+2026-12-03T06:09:26.7613611Z     "ids": [
+2026-12-03T06:09:26.7613809Z       "share",
+2026-12-03T06:09:26.7614004Z       "notify",
+2026-12-03T06:09:26.7614200Z       "store",
+2026-12-03T06:09:26.7614395Z       "database",
+2026-12-03T06:09:26.7614599Z       "files",
+2026-12-03T06:09:26.7615135Z       "file_id",
+2026-12-03T06:09:26.7615399Z       "file_name",
+2026-12-03T06:09:26.7615602Z       "shares"
+2026-12-03T06:09:26.7615792Z     ],
+2026-12-03T06:09:26.7616015Z     "regions": [
+2026-12-03T06:09:26.7616211Z       {
+2026-12-03T06:09:26.7616408Z         "x": -122,
+2026-12-03T06:09:26.7616619Z         "y": -68,
+2026-12-03T06:09:26.7616829Z         "w": 598,
+2026-12-03T06:09:26.7617031Z         "h": 275,
+2026-12-03T06:09:26.7617246Z         "id": "database",
+2026-12-03T06:09:26.7617480Z         "ids": [
+2026-12-03T06:09:26.7617680Z           "database",
+2026-12-03T06:09:26.7617896Z           "files",
+2026-12-03T06:09:26.7618155Z           "file_id",
+2026-12-03T06:09:26.7618366Z           "file_name",
+2026-12-03T06:09:26.7618574Z           "shares"
+2026-12-03T06:09:26.7618768Z         ],
+2026-12-03T06:09:26.7618968Z         "root": "database",
+2026-12-03T06:09:26.7619203Z         "self": false,
+2026-12-03T06:09:26.7619427Z         "shape": "rect",
+2026-12-03T06:09:26.7619648Z         "depth": 0,
+2026-12-03T06:09:26.7619853Z         "cx": 177,
+2026-12-03T06:09:26.7620345Z         "cy": 69.5,
+2026-12-03T06:09:26.7620889Z         "radius": 329.1006684891418
+2026-12-03T06:09:26.7621396Z       },
+2026-12-03T06:09:26.7621831Z       {
+2026-12-03T06:09:26.7622284Z         "x": -96,
+2026-12-03T06:09:26.7622742Z         "y": -42,
+2026-12-03T06:09:26.7623197Z         "w": 342,
+2026-12-03T06:09:26.7623659Z         "h": 205,
+2026-12-03T06:09:26.7624127Z         "id": "files",
+2026-12-03T06:09:26.7624594Z         "ids": [
+2026-12-03T06:09:26.7625230Z           "files",
+2026-12-03T06:09:26.7625821Z           "file_id",
+2026-12-03T06:09:26.7626310Z           "file_name"
+2026-12-03T06:09:26.7626761Z         ],
+2026-12-03T06:09:26.7627214Z         "root": "database",
+2026-12-03T06:09:26.7627711Z         "self": false,
+2026-12-03T06:09:26.7628190Z         "shape": "rect",
+2026-12-03T06:09:26.7628677Z         "depth": 1,
+2026-12-03T06:09:26.7629133Z         "cx": 75,
+2026-12-03T06:09:26.7629583Z         "cy": 60.5,
+2026-12-03T06:09:26.7630097Z         "radius": 199.36712366887375
+2026-12-03T06:09:26.7630579Z       }
+2026-12-03T06:09:26.7631009Z     ],
+2026-12-03T06:09:26.7631451Z     "ports": [
+2026-12-03T06:09:26.7631887Z       {
+2026-12-03T06:09:26.7632510Z         "id": "summary:share|notify|flow|false|false|model",
+2026-12-03T06:09:26.7633024Z         "start": {
+2026-12-03T06:09:26.7633505Z           "x": -2575,
+2026-12-03T06:09:26.7634428Z           "y": -2300,
+2026-12-03T06:09:26.7635041Z           "level": 0
+2026-12-03T06:09:26.7635664Z         },
+2026-12-03T06:09:26.7635989Z         "end": {
+2026-12-03T06:09:26.7636324Z           "x": 665,
+2026-12-03T06:09:26.7636682Z           "y": 20,
+2026-12-03T06:09:26.7637026Z           "level": 0
+2026-12-03T06:09:26.7637404Z         },
+2026-12-03T06:09:26.7637746Z         "vertices": 25,
+2026-12-03T06:09:26.7638130Z         "color": 1607275
+2026-12-03T06:09:26.7638488Z       },
+2026-12-03T06:09:26.7638753Z       {
+2026-12-03T06:09:26.7639043Z         "id": "summary:store|shares|data|false|false|model",
+2026-12-03T06:09:26.7639359Z         "start": {
+2026-12-03T06:09:26.7639564Z           "x": 245,
+2026-12-03T06:09:26.7639774Z           "y": -190,
+2026-12-03T06:09:26.7639991Z           "level": 0
+2026-12-03T06:09:26.7640191Z         },
+2026-12-03T06:09:26.7640375Z         "end": {
+2026-12-03T06:09:26.7640570Z           "x": 355,
+2026-12-03T06:09:26.7640769Z           "y": 30,
+2026-12-03T06:09:26.7640982Z           "level": 0
+2026-12-03T06:09:26.7641189Z         },
+2026-12-03T06:09:26.7641385Z         "vertices": 25,
+2026-12-03T06:09:26.7641607Z         "color": 7306637
+2026-12-03T06:09:26.7641823Z       }
+2026-12-03T06:09:26.7642033Z     ],
+2026-12-03T06:09:26.7642215Z     "edges": [
+2026-12-03T06:09:26.7642407Z       {
+2026-12-03T06:09:26.7642685Z         "id": "summary:share|notify|flow|false|false|model",
+2026-12-03T06:09:26.7643001Z         "from": "share",
+2026-12-03T06:09:26.7643225Z         "to": "notify",
+2026-12-03T06:09:26.7643439Z         "members": [
+2026-12-03T06:09:26.7643659Z           "share-notify"
+2026-12-03T06:09:26.7643872Z         ]
+2026-12-03T06:09:26.7644058Z       },
+2026-12-03T06:09:26.7644244Z       {
+2026-12-03T06:09:26.7644517Z         "id": "summary:store|shares|data|false|false|model",
+2026-12-03T06:09:26.7645129Z         "from": "store",
+2026-12-03T06:09:26.7645376Z         "to": "shares",
+2026-12-03T06:09:26.7645603Z         "members": [
+2026-12-03T06:09:26.7645817Z           "store-shares"
+2026-12-03T06:09:26.7646037Z         ]
+2026-12-03T06:09:26.7646221Z       }
+2026-12-03T06:09:26.7646394Z     ]
+2026-12-03T06:09:26.7646580Z   },
+2026-12-03T06:09:26.7646764Z   "captions": [
+2026-12-03T06:09:26.7646965Z     {
+2026-12-03T06:09:26.7647151Z       "id": "share",
+2026-12-03T06:09:26.7647367Z       "layer": "symbols",
+2026-12-03T06:09:26.7647592Z       "x": 706.9794921875,
+2026-12-03T06:09:26.7647819Z       "y": 488.7336120605469,
+2026-12-03T06:09:26.7648052Z       "w": 70.03125,
+2026-12-03T06:09:26.7648257Z       "h": 33.796905517578125
+2026-12-03T06:09:26.7648478Z     },
+2026-12-03T06:09:26.7648660Z     {
+2026-12-03T06:09:26.7648843Z       "id": "files",
+2026-12-03T06:09:26.7649052Z       "layer": "data",
+2026-12-03T06:09:26.7649273Z       "x": 697.8591918945312,
+2026-12-03T06:09:26.7649501Z       "y": 684.1104125976562,
+2026-12-03T06:09:26.7649730Z       "w": 33.359375,
+2026-12-03T06:09:26.7649936Z       "h": 33.796875
+2026-12-03T06:09:26.7650137Z     },
+2026-12-03T06:09:26.7650314Z     {
+2026-12-03T06:09:26.7650515Z       "id": "database",
+2026-12-03T06:09:26.7650740Z       "layer": "data",
+2026-12-03T06:09:26.7650957Z       "x": 749.924072265625,
+2026-12-03T06:09:26.7651203Z       "y": 762.5089721679688,
+2026-12-03T06:09:26.7651433Z       "w": 63.8125,
+2026-12-03T06:09:26.7651631Z       "h": 33.796875
+2026-12-03T06:09:26.7651825Z     },
+2026-12-03T06:09:26.7651998Z     {
+2026-12-03T06:09:26.7653993Z       "id": "share",
+2026-12-03T06:09:26.7654370Z       "layer": "data",
+2026-12-03T06:09:26.7654974Z       "x": 746.814697265625,
+2026-12-03T06:09:26.7655395Z       "y": 800.5089721679688,
+2026-12-03T06:09:26.7655773Z       "w": 70.03125,
+2026-12-03T06:09:26.7656097Z       "h": 33.796875
+2026-12-03T06:09:26.7656420Z     }
+2026-12-03T06:09:26.7656702Z   ],
+2026-12-03T06:09:26.7657013Z   "drag_delta": {
+2026-12-03T06:09:26.7657360Z     "x": 113.43391320357,
+2026-12-03T06:09:26.7657715Z     "z": 40.51211180777591
+2026-12-03T06:09:26.7658055Z   },
+2026-12-03T06:09:26.7658360Z   "passed": true,
+2026-12-03T06:09:26.7658949Z   "checks": [
+2026-12-03T06:09:26.7659767Z     "2D circles fit visible children with distant saved owners unchanged",
+2026-12-03T06:09:26.7660772Z     "Nested circle captions do not overlap; exact caption drag moves only its target owner",
+2026-12-03T06:09:26.7661836Z     "Tilted 3D ring drag moves the complete branch by one delta and keeps pins",
+2026-12-03T06:09:26.7662876Z     "Layer hide/restore uses same-ID fallback glyphs and restores child positions",
+2026-12-03T06:09:26.7663932Z     "Explicit node exclusion and native restore retain the same identity",
+2026-12-03T06:09:26.7664609Z     "Saved projection visibility hides projected rings and routes to the same-ID visible glyph"
+2026-12-03T06:09:26.7665471Z   ],
+2026-12-03T06:09:26.7665668Z   "errors": []
+2026-12-03T06:09:26.7665869Z }
+2026-12-03T06:09:26.7923586Z ##[group]Run python tools/test_api_observation_browser.py
+2026-12-03T06:09:26.7924020Z [36;1mpython tools/test_api_observation_browser.py[0m
+2026-12-03T06:09:26.7965919Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:09:26.7966182Z env:
+2026-12-03T06:09:26.7966459Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:26.7966895Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:09:26.7967340Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:26.7967736Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:26.7968136Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:26.7968525Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:09:26.7968942Z   BO_API_OBSERVATION_EVIDENCE: .validation/api-observation-browser
+2026-12-03T06:09:26.7969287Z ##[endgroup]
+2026-12-03T06:09:27.0246887Z Exact API observation: native intervals, values, causal rows, playback, shared-handler isolation and recorded snapshots passed
+2026-12-03T06:09:33.6792769Z {
+2026-12-03T06:09:33.6793568Z   "basis": "serialized exact HTTP observation fixture; native browser controls",
+2026-12-03T06:09:33.6794231Z   "timeline": {
+2026-12-03T06:09:33.6794617Z     "eventId": "store-enter",
+2026-12-03T06:09:33.6795202Z     "raw": 3,
+2026-12-03T06:09:33.6795531Z     "window": {
+2026-12-03T06:09:33.6795853Z       "start": 0,
+2026-12-03T06:09:33.6796157Z       "end": 131
+2026-12-03T06:09:33.6796460Z     },
+2026-12-03T06:09:33.6796745Z     "range": null,
+2026-12-03T06:09:33.6797047Z     "rows": [
+2026-12-03T06:09:33.6797333Z       {
+2026-12-03T06:09:33.6797748Z         "id": "lane:execution:business-enter:business",
+2026-12-03T06:09:33.6798234Z         "layer": "business",
+2026-12-03T06:09:33.6798689Z         "group": "lane:execution:business-enter",
+2026-12-03T06:09:33.6799147Z         "groupStart": true,
+2026-12-03T06:09:33.6799562Z         "groupKind": "invocation",
+2026-12-03T06:09:33.6800005Z         "folded": false,
+2026-12-03T06:09:33.6800341Z         "members": [
+2026-12-03T06:09:33.6800650Z           "share"
+2026-12-03T06:09:33.6800937Z         ]
+2026-12-03T06:09:33.6801206Z       },
+2026-12-03T06:09:33.6801475Z       {
+2026-12-03T06:09:33.6801898Z         "id": "lane:execution:business-enter:entry",
+2026-12-03T06:09:33.6802371Z         "layer": "entry",
+2026-12-03T06:09:33.6802799Z         "group": "lane:execution:business-enter",
+2026-12-03T06:09:33.6803311Z         "groupStart": false,
+2026-12-03T06:09:33.6803708Z         "groupKind": "invocation",
+2026-12-03T06:09:33.6804074Z         "folded": false,
+2026-12-03T06:09:33.6804395Z         "members": [
+2026-12-03T06:09:33.6805356Z           "endpoint:files"
+2026-12-03T06:09:33.6805712Z         ]
+2026-12-03T06:09:33.6805987Z       },
+2026-12-03T06:09:33.6806250Z       {
+2026-12-03T06:09:33.6806692Z         "id": "lane:execution:business-enter:symbols",
+2026-12-03T06:09:33.6807140Z         "layer": "symbols",
+2026-12-03T06:09:33.6807592Z         "group": "lane:execution:business-enter",
+2026-12-03T06:09:33.6808041Z         "groupStart": false,
+2026-12-03T06:09:33.6808456Z         "groupKind": "invocation",
+2026-12-03T06:09:33.6808855Z         "folded": false,
+2026-12-03T06:09:33.6809608Z         "members": [
+2026-12-03T06:09:33.6809927Z           "api_get",
+2026-12-03T06:09:33.6810254Z           "code:files",
+2026-12-03T06:09:33.6810571Z           "store",
+2026-12-03T06:09:33.6810880Z           "api_post"
+2026-12-03T06:09:33.6811193Z         ]
+2026-12-03T06:09:33.6811474Z       }
+2026-12-03T06:09:33.6811753Z     ],
+2026-12-03T06:09:33.6812042Z     "executions": [
+2026-12-03T06:09:33.6812347Z       {
+2026-12-03T06:09:33.6812701Z         "id": "execution:business-enter",
+2026-12-03T06:09:33.6813119Z         "start": 1,
+2026-12-03T06:09:33.6813430Z         "end": 121,
+2026-12-03T06:09:33.6813789Z         "root": "business-enter",
+2026-12-03T06:09:33.6814184Z         "kind": "invocation",
+2026-12-03T06:09:33.6815330Z         "lane": "lane:execution:business-enter"
+2026-12-03T06:09:33.6815815Z       }
+2026-12-03T06:09:33.6816093Z     ],
+2026-12-03T06:09:33.6816385Z     "groups": 1,
+2026-12-03T06:09:33.6816725Z     "invocationGroups": 1,
+2026-12-03T06:09:33.6817147Z     "unassignedObservations": 0,
+2026-12-03T06:09:33.6817548Z     "points": [
+2026-12-03T06:09:33.6817863Z       {
+2026-12-03T06:09:33.6818138Z         "raw": 0,
+2026-12-03T06:09:33.6818436Z         "time": 0
+2026-12-03T06:09:33.6818728Z       },
+2026-12-03T06:09:33.6818990Z       {
+2026-12-03T06:09:33.6819256Z         "raw": 1,
+2026-12-03T06:09:33.6819545Z         "time": 1
+2026-12-03T06:09:33.6819832Z       },
+2026-12-03T06:09:33.6820093Z       {
+2026-12-03T06:09:33.6820374Z         "raw": 2,
+2026-12-03T06:09:33.6820668Z         "time": 11
+2026-12-03T06:09:33.6820961Z       },
+2026-12-03T06:09:33.6821232Z       {
+2026-12-03T06:09:33.6821503Z         "raw": 3,
+2026-12-03T06:09:33.6821803Z         "time": 21
+2026-12-03T06:09:33.6822110Z       },
+2026-12-03T06:09:33.6822385Z       {
+2026-12-03T06:09:33.6822651Z         "raw": 4,
+2026-12-03T06:09:33.6822957Z         "time": 41
+2026-12-03T06:09:33.6823240Z       },
+2026-12-03T06:09:33.6823506Z       {
+2026-12-03T06:09:33.6823777Z         "raw": 5,
+2026-12-03T06:09:33.6824092Z         "time": 71
+2026-12-03T06:09:33.6824395Z       },
+2026-12-03T06:09:33.6824819Z       {
+2026-12-03T06:09:33.6825127Z         "raw": 6,
+2026-12-03T06:09:33.6825443Z         "time": 81
+2026-12-03T06:09:33.6825731Z       },
+2026-12-03T06:09:33.6826003Z       {
+2026-12-03T06:09:33.6826285Z         "raw": 7,
+2026-12-03T06:09:33.6826577Z         "time": 111
+2026-12-03T06:09:33.6826880Z       },
+2026-12-03T06:09:33.6827147Z       {
+2026-12-03T06:09:33.6827419Z         "raw": 8,
+2026-12-03T06:09:33.6827718Z         "time": 121
+2026-12-03T06:09:33.6828020Z       },
+2026-12-03T06:09:33.6828274Z       {
+2026-12-03T06:09:33.6828544Z         "raw": 9,
+2026-12-03T06:09:33.6828850Z         "time": 131
+2026-12-03T06:09:33.6829141Z       }
+2026-12-03T06:09:33.6829401Z     ],
+2026-12-03T06:09:33.6829682Z     "transfers": [],
+2026-12-03T06:09:33.6830023Z     "clock": "time",
+2026-12-03T06:09:33.6830342Z     "scroll": 0,
+2026-12-03T06:09:33.6830661Z     "painted": 18,
+2026-12-03T06:09:33.6830960Z     "flows": 6,
+2026-12-03T06:09:33.6831260Z     "source": "saved",
+2026-12-03T06:09:33.6831592Z     "depth": "all",
+2026-12-03T06:09:33.6831934Z     "layerMode": "through",
+2026-12-03T06:09:33.6832271Z     "lifecycles": [
+2026-12-03T06:09:33.6832553Z       {
+2026-12-03T06:09:33.6832822Z         "node": "share",
+2026-12-03T06:09:33.6833136Z         "start": 1,
+2026-12-03T06:09:33.6833423Z         "end": 121,
+2026-12-03T06:09:33.6833726Z         "duration": 120,
+2026-12-03T06:09:33.6834057Z         "unfinished": false,
+2026-12-03T06:09:33.6834439Z         "clippedStart": false,
+2026-12-03T06:09:33.6835013Z         "entryEventId": "business-enter",
+2026-12-03T06:09:33.6835405Z         "raw": 1,
+2026-12-03T06:09:33.6835701Z         "last": 8,
+2026-12-03T06:09:33.6836006Z         "stages": [
+2026-12-03T06:09:33.6836298Z           {
+2026-12-03T06:09:33.6836644Z             "state": "running",
+2026-12-03T06:09:33.6837025Z             "label": "Running",
+2026-12-03T06:09:33.6837366Z             "start": 1,
+2026-12-03T06:09:33.6837709Z             "end": 121,
+2026-12-03T06:09:33.6838466Z             "registered": false
+2026-12-03T06:09:33.6838818Z           }
+2026-12-03T06:09:33.6839090Z         ],
+2026-12-03T06:09:33.6839468Z         "terminal": {
+2026-12-03T06:09:33.6839808Z           "boundary": "end",
+2026-12-03T06:09:33.6840201Z           "state": "returned",
+2026-12-03T06:09:33.6840609Z           "label": "Returned",
+2026-12-03T06:09:33.6840971Z           "kind": "ended",
+2026-12-03T06:09:33.6841348Z           "registered": false,
+2026-12-03T06:09:33.6841750Z           "termination": "return"
+2026-12-03T06:09:33.6842101Z         }
+2026-12-03T06:09:33.6842378Z       },
+2026-12-03T06:09:33.6842646Z       {
+2026-12-03T06:09:33.6842952Z         "node": "api_get",
+2026-12-03T06:09:33.6843514Z         "start": 11,
+2026-12-03T06:09:33.6843851Z         "end": 71,
+2026-12-03T06:09:33.6844165Z         "duration": 60,
+2026-12-03T06:09:33.6844502Z         "unfinished": false,
+2026-12-03T06:09:33.6845156Z         "clippedStart": false,
+2026-12-03T06:09:33.6845574Z         "entryEventId": "get-enter",
+2026-12-03T06:09:33.6845958Z         "raw": 2,
+2026-12-03T06:09:33.6846270Z         "last": 5,
+2026-12-03T06:09:33.6846574Z         "stages": [
+2026-12-03T06:09:33.6846871Z           {
+2026-12-03T06:09:33.6847204Z             "state": "running",
+2026-12-03T06:09:33.6847601Z             "label": "Running",
+2026-12-03T06:09:33.6847978Z             "start": 11,
+2026-12-03T06:09:33.6848325Z             "end": 71,
+2026-12-03T06:09:33.6848692Z             "registered": false
+2026-12-03T06:09:33.6849077Z           }
+2026-12-03T06:09:33.6849369Z         ],
+2026-12-03T06:09:33.6849740Z         "terminal": {
+2026-12-03T06:09:33.6850089Z           "boundary": "end",
+2026-12-03T06:09:33.6850925Z           "state": "returned",
+2026-12-03T06:09:33.6851356Z           "label": "Returned",
+2026-12-03T06:09:33.6851737Z           "kind": "ended",
+2026-12-03T06:09:33.6852145Z           "registered": false,
+2026-12-03T06:09:33.6852576Z           "termination": "return"
+2026-12-03T06:09:33.6852969Z         }
+2026-12-03T06:09:33.6853260Z       },
+2026-12-03T06:09:33.6853529Z       {
+2026-12-03T06:09:33.6853898Z         "node": "endpoint:files",
+2026-12-03T06:09:33.6854294Z         "start": 11,
+2026-12-03T06:09:33.6854624Z         "end": 71,
+2026-12-03T06:09:33.6855120Z         "duration": 60,
+2026-12-03T06:09:33.6855488Z         "unfinished": false,
+2026-12-03T06:09:33.6855928Z         "clippedStart": false,
+2026-12-03T06:09:33.6856371Z         "entryEventId": "get-enter",
+2026-12-03T06:09:33.6856851Z         "observation_basis": {
+2026-12-03T06:09:33.6857332Z           "kind": "http-registration",
+2026-12-03T06:09:33.6857819Z           "source_node": "api_get",
+2026-12-03T06:09:33.6858248Z           "registrations": [
+2026-12-03T06:09:33.6858643Z             {
+2026-12-03T06:09:33.6859015Z               "node": "api_get",
+2026-12-03T06:09:33.6859455Z               "method": "GET",
+2026-12-03T06:09:33.6859928Z               "route": "/files",
+2026-12-03T06:09:33.6860341Z               "source": {
+2026-12-03T06:09:33.6860768Z                 "path": "web.py",
+2026-12-03T06:09:33.6861207Z                 "symbol": "files"
+2026-12-03T06:09:33.6861584Z               },
+2026-12-03T06:09:33.6861930Z               "selector": {
+2026-12-03T06:09:33.6862335Z                 "name": "GET /files"
+2026-12-03T06:09:33.6862746Z               }
+2026-12-03T06:09:33.6863066Z             }
+2026-12-03T06:09:33.6863471Z           ]
+2026-12-03T06:09:33.6863763Z         },
+2026-12-03T06:09:33.6864117Z         "source_node": "api_get",
+2026-12-03T06:09:33.6864506Z         "call_id": "get",
+2026-12-03T06:09:33.6865068Z         "parent_call_id": "business",
+2026-12-03T06:09:33.6865522Z         "parent_event_id": null,
+2026-12-03T06:09:33.6865970Z         "endEventId": "get-return",
+2026-12-03T06:09:33.6866375Z         "raw": 2,
+2026-12-03T06:09:33.6866681Z         "last": 5,
+2026-12-03T06:09:33.6867003Z         "stages": [
+2026-12-03T06:09:33.6867327Z           {
+2026-12-03T06:09:33.6867686Z             "state": "running",
+2026-12-03T06:09:33.6868334Z             "label": "Running",
+2026-12-03T06:09:33.6868728Z             "start": 11,
+2026-12-03T06:09:33.6869099Z             "end": 71,
+2026-12-03T06:09:33.6869490Z             "registered": false
+2026-12-03T06:09:33.6869858Z           }
+2026-12-03T06:09:33.6870160Z         ],
+2026-12-03T06:09:33.6870473Z         "terminal": {
+2026-12-03T06:09:33.6870850Z           "boundary": "end",
+2026-12-03T06:09:33.6871292Z           "state": "returned",
+2026-12-03T06:09:33.6871727Z           "label": "Returned",
+2026-12-03T06:09:33.6872133Z           "kind": "ended",
+2026-12-03T06:09:33.6872564Z           "registered": false,
+2026-12-03T06:09:33.6873010Z           "termination": "return"
+2026-12-03T06:09:33.6873818Z         }
+2026-12-03T06:09:33.6874457Z       },
+2026-12-03T06:09:33.6874938Z       {
+2026-12-03T06:09:33.6875317Z         "node": "endpoint:files",
+2026-12-03T06:09:33.6875734Z         "start": 81,
+2026-12-03T06:09:33.6876063Z         "end": 111,
+2026-12-03T06:09:33.6876398Z         "duration": 30,
+2026-12-03T06:09:33.6876780Z         "unfinished": false,
+2026-12-03T06:09:33.6877234Z         "clippedStart": false,
+2026-12-03T06:09:33.6877811Z         "entryEventId": "post-enter",
+2026-12-03T06:09:33.6878298Z         "observation_basis": {
+2026-12-03T06:09:33.6878778Z           "kind": "http-registration",
+2026-12-03T06:09:33.6879279Z           "source_node": "api_post",
+2026-12-03T06:09:33.6879713Z           "registrations": [
+2026-12-03T06:09:33.6880103Z             {
+2026-12-03T06:09:33.6880483Z               "node": "api_post",
+2026-12-03T06:09:33.6880940Z               "method": "POST",
+2026-12-03T06:09:33.6881380Z               "route": "/files",
+2026-12-03T06:09:33.6881785Z               "source": {
+2026-12-03T06:09:33.6882220Z                 "path": "web.py",
+2026-12-03T06:09:33.6882625Z                 "symbol": "files"
+2026-12-03T06:09:33.6882967Z               },
+2026-12-03T06:09:33.6883260Z               "selector": {
+2026-12-03T06:09:33.6883638Z                 "name": "POST /files"
+2026-12-03T06:09:33.6883999Z               }
+2026-12-03T06:09:33.6884283Z             }
+2026-12-03T06:09:33.6884539Z           ]
+2026-12-03T06:09:33.6884978Z         },
+2026-12-03T06:09:33.6885292Z         "source_node": "api_post",
+2026-12-03T06:09:33.6885673Z         "call_id": "post",
+2026-12-03T06:09:33.6886108Z         "parent_call_id": "business",
+2026-12-03T06:09:33.6886604Z         "parent_event_id": null,
+2026-12-03T06:09:33.6887077Z         "endEventId": "post-return",
+2026-12-03T06:09:33.6887522Z         "raw": 6,
+2026-12-03T06:09:33.6887841Z         "last": 7,
+2026-12-03T06:09:33.6888195Z         "stages": [
+2026-12-03T06:09:33.6888530Z           {
+2026-12-03T06:09:33.6888889Z             "state": "running",
+2026-12-03T06:09:33.6889326Z             "label": "Running",
+2026-12-03T06:09:33.6889711Z             "start": 81,
+2026-12-03T06:09:33.6890108Z             "end": 111,
+2026-12-03T06:09:33.6890539Z             "registered": false
+2026-12-03T06:09:33.6890929Z           }
+2026-12-03T06:09:33.6891240Z         ],
+2026-12-03T06:09:33.6891562Z         "terminal": {
+2026-12-03T06:09:33.6891933Z           "boundary": "end",
+2026-12-03T06:09:33.6892386Z           "state": "returned",
+2026-12-03T06:09:33.6892820Z           "label": "Returned",
+2026-12-03T06:09:33.6893225Z           "kind": "ended",
+2026-12-03T06:09:33.6893655Z           "registered": false,
+2026-12-03T06:09:33.6894113Z           "termination": "return"
+2026-12-03T06:09:33.6894497Z         }
+2026-12-03T06:09:33.6894988Z       },
+2026-12-03T06:09:33.6895298Z       {
+2026-12-03T06:09:33.6895661Z         "node": "store",
+2026-12-03T06:09:33.6896046Z         "start": 21,
+2026-12-03T06:09:33.6896397Z         "end": 41,
+2026-12-03T06:09:33.6896731Z         "duration": 20,
+2026-12-03T06:09:33.6897164Z         "unfinished": false,
+2026-12-03T06:09:33.6897605Z         "clippedStart": false,
+2026-12-03T06:09:33.6898053Z         "entryEventId": "store-enter",
+2026-12-03T06:09:33.6898460Z         "raw": 3,
+2026-12-03T06:09:33.6898773Z         "last": 4,
+2026-12-03T06:09:33.6899356Z         "stages": [
+2026-12-03T06:09:33.6899698Z           {
+2026-12-03T06:09:33.6900072Z             "state": "running",
+2026-12-03T06:09:33.6900520Z             "label": "Running",
+2026-12-03T06:09:33.6900928Z             "start": 21,
+2026-12-03T06:09:33.6901313Z             "end": 41,
+2026-12-03T06:09:33.6901722Z             "registered": false
+2026-12-03T06:09:33.6902115Z           }
+2026-12-03T06:09:33.6902429Z         ],
+2026-12-03T06:09:33.6902751Z         "terminal": {
+2026-12-03T06:09:33.6903127Z           "boundary": "end",
+2026-12-03T06:09:33.6903570Z           "state": "returned",
+2026-12-03T06:09:33.6904020Z           "label": "Returned",
+2026-12-03T06:09:33.6904432Z           "kind": "ended",
+2026-12-03T06:09:33.6905306Z           "registered": false,
+2026-12-03T06:09:33.6905788Z           "termination": "return"
+2026-12-03T06:09:33.6906206Z         }
+2026-12-03T06:09:33.6906517Z       },
+2026-12-03T06:09:33.6906815Z       {
+2026-12-03T06:09:33.6907148Z         "node": "api_post",
+2026-12-03T06:09:33.6907549Z         "start": 81,
+2026-12-03T06:09:33.6907899Z         "end": 111,
+2026-12-03T06:09:33.6908253Z         "duration": 30,
+2026-12-03T06:09:33.6908634Z         "unfinished": false,
+2026-12-03T06:09:33.6909096Z         "clippedStart": false,
+2026-12-03T06:09:33.6909576Z         "entryEventId": "post-enter",
+2026-12-03T06:09:33.6910039Z         "raw": 6,
+2026-12-03T06:09:33.6910380Z         "last": 7,
+2026-12-03T06:09:33.6910731Z         "stages": [
+2026-12-03T06:09:33.6911071Z           {
+2026-12-03T06:09:33.6911434Z             "state": "running",
+2026-12-03T06:09:33.6911895Z             "label": "Running",
+2026-12-03T06:09:33.6912307Z             "start": 81,
+2026-12-03T06:09:33.6912718Z             "end": 111,
+2026-12-03T06:09:33.6913139Z             "registered": false
+2026-12-03T06:09:33.6913541Z           }
+2026-12-03T06:09:33.6913844Z         ],
+2026-12-03T06:09:33.6936410Z         "terminal": {
+2026-12-03T06:09:33.6936835Z           "boundary": "end",
+2026-12-03T06:09:33.6937300Z           "state": "returned",
+2026-12-03T06:09:33.6937752Z           "label": "Returned",
+2026-12-03T06:09:33.6938230Z           "kind": "ended",
+2026-12-03T06:09:33.6938636Z           "registered": false,
+2026-12-03T06:09:33.6939072Z           "termination": "return"
+2026-12-03T06:09:33.6939457Z         }
+2026-12-03T06:09:33.6939767Z       }
+2026-12-03T06:09:33.6940020Z     ],
+2026-12-03T06:09:33.6940330Z     "paintMs": 0.5999999999767169,
+2026-12-03T06:09:33.6940684Z     "routes": [
+2026-12-03T06:09:33.6940959Z       {
+2026-12-03T06:09:33.6941225Z         "key": "1:2:2:call",
+2026-12-03T06:09:33.6941559Z         "type": "call",
+2026-12-03T06:09:33.6941905Z         "raw": 2,
+2026-12-03T06:09:33.6942305Z         "row": "lane:execution:business-enter:entry",
+2026-12-03T06:09:33.6942771Z         "fromRow": 0,
+2026-12-03T06:09:33.6943099Z         "toRow": 1,
+2026-12-03T06:09:33.6943424Z         "route": [
+2026-12-03T06:09:33.6943742Z           {
+2026-12-03T06:09:33.6944088Z             "x": 303.7251908396947,
+2026-12-03T06:09:33.6944568Z             "y": 64
+2026-12-03T06:09:33.6945152Z           },
+2026-12-03T06:09:33.6945504Z           {
+2026-12-03T06:09:33.6945827Z             "x": 293.7251908396947,
+2026-12-03T06:09:33.6946202Z             "y": 64
+2026-12-03T06:09:33.6946510Z           },
+2026-12-03T06:09:33.6946786Z           {
+2026-12-03T06:09:33.6947123Z             "x": 293.7251908396947,
+2026-12-03T06:09:33.6947523Z             "y": 92
+2026-12-03T06:09:33.6947852Z           },
+2026-12-03T06:09:33.6948158Z           {
+2026-12-03T06:09:33.6948514Z             "x": 303.7251908396947,
+2026-12-03T06:09:33.6948903Z             "y": 92
+2026-12-03T06:09:33.6949216Z           }
+2026-12-03T06:09:33.6949505Z         ]
+2026-12-03T06:09:33.6949810Z       },
+2026-12-03T06:09:33.6950095Z       {
+2026-12-03T06:09:33.6950409Z         "key": "2:3:3:call",
+2026-12-03T06:09:33.6950808Z         "type": "call",
+2026-12-03T06:09:33.6951168Z         "raw": 3,
+2026-12-03T06:09:33.6951631Z         "row": "lane:execution:business-enter:symbols",
+2026-12-03T06:09:33.6952349Z         "fromRow": 1,
+2026-12-03T06:09:33.6952656Z         "toRow": 2,
+2026-12-03T06:09:33.6952949Z         "route": [
+2026-12-03T06:09:33.6953244Z           {
+2026-12-03T06:09:33.6953583Z             "x": 410.7480916030534,
+2026-12-03T06:09:33.6953986Z             "y": 92
+2026-12-03T06:09:33.6954277Z           },
+2026-12-03T06:09:33.6954533Z           {
+2026-12-03T06:09:33.6954999Z             "x": 397.7480916030534,
+2026-12-03T06:09:33.6955401Z             "y": 92
+2026-12-03T06:09:33.6955729Z           },
+2026-12-03T06:09:33.6956038Z           {
+2026-12-03T06:09:33.6956401Z             "x": 397.7480916030534,
+2026-12-03T06:09:33.6956819Z             "y": 142
+2026-12-03T06:09:33.6957342Z           },
+2026-12-03T06:09:33.6957663Z           {
+2026-12-03T06:09:33.6958016Z             "x": 410.7480916030534,
+2026-12-03T06:09:33.6958415Z             "y": 142
+2026-12-03T06:09:33.6958741Z           }
+2026-12-03T06:09:33.6959039Z         ]
+2026-12-03T06:09:33.6959332Z       },
+2026-12-03T06:09:33.6959629Z       {
+2026-12-03T06:09:33.6959983Z         "key": "4:2:4:return",
+2026-12-03T06:09:33.6960384Z         "type": "return",
+2026-12-03T06:09:33.6960755Z         "raw": 4,
+2026-12-03T06:09:33.6961253Z         "row": "lane:execution:business-enter:entry",
+2026-12-03T06:09:33.6961776Z         "fromRow": 2,
+2026-12-03T06:09:33.6962135Z         "toRow": 1,
+2026-12-03T06:09:33.6962458Z         "route": [
+2026-12-03T06:09:33.6962785Z           {
+2026-12-03T06:09:33.6963152Z             "x": 624.793893129771,
+2026-12-03T06:09:33.6963566Z             "y": 142
+2026-12-03T06:09:33.6963893Z           },
+2026-12-03T06:09:33.6964208Z           {
+2026-12-03T06:09:33.6964578Z             "x": 608.793893129771,
+2026-12-03T06:09:33.6965134Z             "y": 142
+2026-12-03T06:09:33.6965474Z           },
+2026-12-03T06:09:33.6965779Z           {
+2026-12-03T06:09:33.6966129Z             "x": 608.793893129771,
+2026-12-03T06:09:33.6966520Z             "y": 92
+2026-12-03T06:09:33.6966861Z           },
+2026-12-03T06:09:33.6967168Z           {
+2026-12-03T06:09:33.6967533Z             "x": 624.793893129771,
+2026-12-03T06:09:33.6967929Z             "y": 92
+2026-12-03T06:09:33.6968263Z           }
+2026-12-03T06:09:33.6968566Z         ]
+2026-12-03T06:09:33.6968868Z       },
+2026-12-03T06:09:33.6969164Z       {
+2026-12-03T06:09:33.6969520Z         "key": "5:1:5:return",
+2026-12-03T06:09:33.6969926Z         "type": "return",
+2026-12-03T06:09:33.6970296Z         "raw": 5,
+2026-12-03T06:09:33.6970769Z         "row": "lane:execution:business-enter:business",
+2026-12-03T06:09:33.6971298Z         "fromRow": 1,
+2026-12-03T06:09:33.6971653Z         "toRow": 0,
+2026-12-03T06:09:33.6971987Z         "route": [
+2026-12-03T06:09:33.6972315Z           {
+2026-12-03T06:09:33.6972671Z             "x": 945.8625954198474,
+2026-12-03T06:09:33.6973083Z             "y": 92
+2026-12-03T06:09:33.6973419Z           },
+2026-12-03T06:09:33.6973728Z           {
+2026-12-03T06:09:33.6974078Z             "x": 935.8625954198474,
+2026-12-03T06:09:33.6974492Z             "y": 92
+2026-12-03T06:09:33.6974974Z           },
+2026-12-03T06:09:33.6975273Z           {
+2026-12-03T06:09:33.6975651Z             "x": 935.8625954198474,
+2026-12-03T06:09:33.6976026Z             "y": 64
+2026-12-03T06:09:33.6976343Z           },
+2026-12-03T06:09:33.6976646Z           {
+2026-12-03T06:09:33.6976997Z             "x": 945.8625954198474,
+2026-12-03T06:09:33.6977392Z             "y": 64
+2026-12-03T06:09:33.6977707Z           }
+2026-12-03T06:09:33.6978006Z         ]
+2026-12-03T06:09:33.6978296Z       },
+2026-12-03T06:09:33.6978587Z       {
+2026-12-03T06:09:33.6978890Z         "key": "1:6:6:call",
+2026-12-03T06:09:33.6979279Z         "type": "call",
+2026-12-03T06:09:33.6979643Z         "raw": 6,
+2026-12-03T06:09:33.6980100Z         "row": "lane:execution:business-enter:entry",
+2026-12-03T06:09:33.6980587Z         "fromRow": 0,
+2026-12-03T06:09:33.6980932Z         "toRow": 1,
+2026-12-03T06:09:33.6981263Z         "route": [
+2026-12-03T06:09:33.6981787Z           {
+2026-12-03T06:09:33.6982138Z             "x": 1052.8854961832062,
+2026-12-03T06:09:33.6982563Z             "y": 64
+2026-12-03T06:09:33.6982895Z           },
+2026-12-03T06:09:33.6983207Z           {
+2026-12-03T06:09:33.6983559Z             "x": 1039.8854961832062,
+2026-12-03T06:09:33.6983972Z             "y": 64
+2026-12-03T06:09:33.6984297Z           },
+2026-12-03T06:09:33.6984597Z           {
+2026-12-03T06:09:33.6985120Z             "x": 1039.8854961832062,
+2026-12-03T06:09:33.6985518Z             "y": 92
+2026-12-03T06:09:33.6985838Z           },
+2026-12-03T06:09:33.6986136Z           {
+2026-12-03T06:09:33.6986476Z             "x": 1052.8854961832062,
+2026-12-03T06:09:33.6986871Z             "y": 92
+2026-12-03T06:09:33.6987363Z           }
+2026-12-03T06:09:33.6987682Z         ]
+2026-12-03T06:09:33.6987987Z       },
+2026-12-03T06:09:33.6988276Z       {
+2026-12-03T06:09:33.6988629Z         "key": "7:1:7:return",
+2026-12-03T06:09:33.6989032Z         "type": "return",
+2026-12-03T06:09:33.6989425Z         "raw": 7,
+2026-12-03T06:09:33.6989906Z         "row": "lane:execution:business-enter:business",
+2026-12-03T06:09:33.6990418Z         "fromRow": 1,
+2026-12-03T06:09:33.6990760Z         "toRow": 0,
+2026-12-03T06:09:33.6991088Z         "route": [
+2026-12-03T06:09:33.6991406Z           {
+2026-12-03T06:09:33.6991772Z             "x": 1373.9541984732823,
+2026-12-03T06:09:33.6992185Z             "y": 92
+2026-12-03T06:09:33.6992501Z           },
+2026-12-03T06:09:33.6992803Z           {
+2026-12-03T06:09:33.6993150Z             "x": 1357.9541984732823,
+2026-12-03T06:09:33.6993545Z             "y": 92
+2026-12-03T06:09:33.6993876Z           },
+2026-12-03T06:09:33.6994173Z           {
+2026-12-03T06:09:33.6994523Z             "x": 1357.9541984732823,
+2026-12-03T06:09:33.6995109Z             "y": 64
+2026-12-03T06:09:33.6995435Z           },
+2026-12-03T06:09:33.6995742Z           {
+2026-12-03T06:09:33.6996098Z             "x": 1373.9541984732823,
+2026-12-03T06:09:33.6996513Z             "y": 64
+2026-12-03T06:09:33.6996842Z           }
+2026-12-03T06:09:33.6997130Z         ]
+2026-12-03T06:09:33.6997429Z       }
+2026-12-03T06:09:33.6997724Z     ],
+2026-12-03T06:09:33.6998019Z     "zooming": false,
+2026-12-03T06:09:33.6998376Z     "geometry": {
+2026-12-03T06:09:33.6998692Z       "left": 186,
+2026-12-03T06:09:33.6999003Z       "plot": 1402,
+2026-12-03T06:09:33.6999318Z       "top": 50
+2026-12-03T06:09:33.6999618Z     }
+2026-12-03T06:09:33.6999916Z   },
+2026-12-03T06:09:33.7000230Z   "passed": true,
+2026-12-03T06:09:33.7000571Z   "errors": [],
+2026-12-03T06:09:33.7000904Z   "checks": [
+2026-12-03T06:09:33.7001585Z     "Recorded API view loads retained snapshot; exact GET interval activates only /files",
+2026-12-03T06:09:33.7002636Z     "POST reuses endpoint identity with its own interval and recorded HTTP 403 value",
+2026-12-03T06:09:33.7003705Z     "Overview retains the original cursor and business-to-entry-to-execution causal links"
+2026-12-03T06:09:33.7004415Z   ]
+2026-12-03T06:09:33.7004867Z }
+2026-12-03T06:09:33.7177844Z ##[group]Run python tools/build_site_viewer.py
+2026-12-03T06:09:33.7178512Z [36;1mpython tools/build_site_viewer.py[0m
+2026-12-03T06:09:33.7223598Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:09:33.7223875Z env:
+2026-12-03T06:09:33.7224164Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:33.7224629Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:09:33.7225297Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:33.7225706Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:33.7226111Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:33.7226546Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:09:33.7226885Z ##[endgroup]
+2026-12-03T06:09:34.7499562Z Prepared 18 scene graphs: 142800 characters
+2026-12-03T06:09:34.8744037Z {"story_bytes": 177730, "artifacts": [{"version": 1, "original": 3053084, "transport": 2073025}, {"version": 2, "original": 5502534, "transport": 4171617}]}
+2026-12-03T06:09:34.8745904Z Built Pages case viewer from 141 canonical files
+2026-12-03T06:09:34.8974102Z ##[group]Run node tools/test_scroll_story_browser.mjs
+2026-12-03T06:09:34.8974508Z [36;1mnode tools/test_scroll_story_browser.mjs[0m
+2026-12-03T06:09:34.9019580Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:09:34.9019840Z env:
+2026-12-03T06:09:34.9020118Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:34.9020569Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:09:34.9021008Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:34.9021406Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:34.9021799Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:34.9022202Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:09:34.9022525Z ##[endgroup]
+2026-12-03T06:09:35.9540026Z PASS: visible editor stays in its chapter; ordinary scrolling and navigation release it.
+2026-12-03T06:09:35.9912512Z ##[group]Run node tools/test_change_panel_browser.mjs
+2026-12-03T06:09:35.9912932Z [36;1mnode tools/test_change_panel_browser.mjs[0m
+2026-12-03T06:09:35.9954918Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:09:35.9955202Z env:
+2026-12-03T06:09:35.9955484Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:35.9955956Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:09:35.9956417Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:35.9956822Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:35.9957219Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:09:35.9957616Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:09:35.9957952Z ##[endgroup]
+2026-12-03T06:10:07.5701297Z {"passed":true,"checks":[{"language":"en","mode":"2D","event":"612578917e934f35aa92130ecb3e72fb:375a759687dd4ab69379aff5c1af7734:1","total":9,"preview":2,"drag":true,"disclosure":true,"locate":"users"},{"language":"en","mode":"3D","event":"612578917e934f35aa92130ecb3e72fb:375a759687dd4ab69379aff5c1af7734:1","total":9,"preview":2,"drag":true,"disclosure":true,"locate":"users"},{"language":"zh-CN","mode":"2D","event":"612578917e934f35aa92130ecb3e72fb:375a759687dd4ab69379aff5c1af7734:1","total":9,"preview":2,"drag":true,"disclosure":true,"locate":"users"},{"language":"zh-CN","mode":"3D","event":"612578917e934f35aa92130ecb3e72fb:375a759687dd4ab69379aff5c1af7734:1","total":9,"preview":2,"drag":true,"disclosure":true,"locate":"users"}]}
+2026-12-03T06:10:07.6463861Z ##[group]Run node tools/test_glyph_design_browser.mjs
+2026-12-03T06:10:07.6464290Z [36;1mnode tools/test_glyph_design_browser.mjs[0m
+2026-12-03T06:10:07.6507413Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:10:07.6507678Z env:
+2026-12-03T06:10:07.6507959Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:07.6508433Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:10:07.6508913Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:07.6509312Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:07.6509712Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:07.6510107Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:10:07.6510438Z ##[endgroup]
+2026-12-03T06:10:18.4469981Z PASS: matched 2D/3D vocabulary and real recording transfers in both renderers.
+2026-12-03T06:10:18.5141742Z ##[group]Run node tools/test_recording_timeline_browser.mjs
+2026-12-03T06:10:18.5142479Z [36;1mnode tools/test_recording_timeline_browser.mjs[0m
+2026-12-03T06:10:18.5203987Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:10:18.5204462Z env:
+2026-12-03T06:10:18.5205146Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:18.5205912Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:10:18.5207002Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:18.5207734Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:18.5208451Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:10:18.5209170Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:10:18.5209855Z   BO_TIMELINE_EVIDENCE: .validation/timeline-browser
+2026-12-03T06:10:18.5210394Z ##[endgroup]
+2026-12-03T06:11:25.5688383Z {
+2026-12-03T06:11:25.5695141Z   "passed": true,
+2026-12-03T06:11:25.5696003Z   "checks": [
+2026-12-03T06:11:25.5696738Z     {
+2026-12-03T06:11:25.5697664Z       "dock": "historical snapshot has no live capture; saved replay opens its timeline",
+2026-12-03T06:11:25.5698723Z       "realEvents": 63
+2026-12-03T06:11:25.5699325Z     },
+2026-12-03T06:11:25.5699846Z     {
+2026-12-03T06:11:25.5700379Z       "mode": "2D",
+2026-12-03T06:11:25.5700992Z       "scrub": true,
+2026-12-03T06:11:25.5701582Z       "keyboard": true,
+2026-12-03T06:11:25.5702261Z       "exactState": "in_progress",
+2026-12-03T06:11:25.5702971Z       "graphCursorAndTransfers": true,
+2026-12-03T06:11:25.5703682Z       "actualAnimatedEdges": []
+2026-12-03T06:11:25.5704374Z     },
+2026-12-03T06:11:25.5705141Z     {
+2026-12-03T06:11:25.5705748Z       "mode": "3D",
+2026-12-03T06:11:25.5706364Z       "scrub": true,
+2026-12-03T06:11:25.5706981Z       "keyboard": true,
+2026-12-03T06:11:25.5707647Z       "exactState": "in_progress",
+2026-12-03T06:11:25.5708452Z       "graphCursorAndTransfers": true,
+2026-12-03T06:11:25.5709290Z       "actualAnimatedEdges": []
+2026-12-03T06:11:25.5709954Z     },
+2026-12-03T06:11:25.5710495Z     {
+2026-12-03T06:11:25.5711117Z       "ctrlWheelZoom": true,
+2026-12-03T06:11:25.5711870Z       "overviewDrag": true,
+2026-12-03T06:11:25.5712643Z       "shiftRangeUsesExistingLoop": true
+2026-12-03T06:11:25.5713308Z     },
+2026-12-03T06:11:25.5713804Z     {
+2026-12-03T06:11:25.5714409Z       "skippedStepsShareReplayPlan": true
+2026-12-03T06:11:25.5715335Z     },
+2026-12-03T06:11:25.5715964Z     {
+2026-12-03T06:11:25.5716550Z       "playback": true,
+2026-12-03T06:11:25.5717248Z       "pauseRepeatsSameEvent": true
+2026-12-03T06:11:25.5717899Z     },
+2026-12-03T06:11:25.5718431Z     {
+2026-12-03T06:11:25.5719077Z       "nonemptyDataTransferAnimation": [
+2026-12-03T06:11:25.5719996Z         "summary:db:repair:store|db.read|reads|false|false|model"
+2026-12-03T06:11:25.5720807Z       ]
+2026-12-03T06:11:25.5721368Z     },
+2026-12-03T06:11:25.5721940Z     {
+2026-12-03T06:11:25.5722748Z       "actualDataTransformHasCompletedDuration": true
+2026-12-03T06:11:25.5723542Z     },
+2026-12-03T06:11:25.5724069Z     {
+2026-12-03T06:11:25.5725017Z       "legacyDataPhysicalPhasesAndNeutralClosedStyles": [
+2026-12-03T06:11:25.5725818Z         {
+2026-12-03T06:11:25.5726402Z           "id": "db.transaction",
+2026-12-03T06:11:25.5727169Z           "phase": "committed",
+2026-12-03T06:11:25.5727920Z           "state": "historical",
+2026-12-03T06:11:25.5728646Z           "caption": "Committed",
+2026-12-03T06:11:25.5729343Z           "duration": 17.2509765625
+2026-12-03T06:11:25.5730077Z         },
+2026-12-03T06:11:25.5730629Z         {
+2026-12-03T06:11:25.5731203Z           "id": "db.normalize",
+2026-12-03T06:11:25.5731912Z           "phase": "transformed",
+2026-12-03T06:11:25.5732631Z           "state": "historical",
+2026-12-03T06:11:25.5733333Z           "caption": "Transformed",
+2026-12-03T06:11:25.5734056Z           "duration": 0.09912109375
+2026-12-03T06:11:25.5734919Z         }
+2026-12-03T06:11:25.5735439Z       ]
+2026-12-03T06:11:25.5736340Z     },
+2026-12-03T06:11:25.5736952Z     {
+2026-12-03T06:11:25.5737563Z       "scopedRows": 20,
+2026-12-03T06:11:25.5738305Z       "persistedScopeHeightAndVisibility": true,
+2026-12-03T06:11:25.5739135Z       "acknowledgedRevision": 19
+2026-12-03T06:11:25.5739800Z     },
+2026-12-03T06:11:25.5740519Z     {
+2026-12-03T06:11:25.5741140Z       "nativeTouchSeek": true
+2026-12-03T06:11:25.5741738Z     },
+2026-12-03T06:11:25.5742588Z     {
+2026-12-03T06:11:25.5743284Z       "chinese": true,
+2026-12-03T06:11:25.5744061Z       "desktopWidth": 1280,
+2026-12-03T06:11:25.5745056Z       "returnedToLive": true,
+2026-12-03T06:11:25.5745848Z       "businessWrites": 0,
+2026-12-03T06:11:25.5746583Z       "recordingBytesUnchanged": true
+2026-12-03T06:11:25.5747251Z     }
+2026-12-03T06:11:25.5747746Z   ]
+2026-12-03T06:11:25.5748249Z }
+2026-12-03T06:11:25.6436271Z ##[group]Run node tools/test_replay_workspace_browser.mjs
+2026-12-03T06:11:25.6437023Z [36;1mnode tools/test_replay_workspace_browser.mjs[0m
+2026-12-03T06:11:25.6500202Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:11:25.6500642Z env:
+2026-12-03T06:11:25.6501115Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:11:25.6501921Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:11:25.6502746Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:11:25.6503471Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:11:25.6504217Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:11:25.6505203Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:11:25.6505810Z ##[endgroup]
+2026-12-03T06:12:07.6909735Z {"passed":true,"checks":32,"out":"/home/runner/work/VibeLens/VibeLens/.validation/replay-workspace"}
+2026-12-03T06:12:07.7089407Z ##[group]Run node tools/test_timeline_performance.mjs
+2026-12-03T06:12:07.7089824Z [36;1mnode tools/test_timeline_performance.mjs[0m
+2026-12-03T06:12:07.7131655Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:12:07.7131936Z env:
+2026-12-03T06:12:07.7132215Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:07.7132674Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:12:07.7133126Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:07.7133533Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:07.7133922Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:07.7134328Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:12:07.7134990Z   BO_TIMELINE_EVIDENCE: .validation/timeline-performance
+2026-12-03T06:12:07.7135325Z ##[endgroup]
+2026-12-03T06:12:22.1151794Z {
+2026-12-03T06:12:22.1152252Z   "passed": true,
+2026-12-03T06:12:22.1152765Z   "browser": "141.0.7390.37",
+2026-12-03T06:12:22.1153227Z   "platform": "linux",
+2026-12-03T06:12:22.1153603Z   "viewport": {
+2026-12-03T06:12:22.1153956Z     "width": 1440,
+2026-12-03T06:12:22.1154330Z     "height": 960
+2026-12-03T06:12:22.1154906Z   },
+2026-12-03T06:12:22.1155576Z   "kind": "synthetic Canvas component load; excludes graph reconstruction",
+2026-12-03T06:12:22.1156331Z   "eventCount": 20000,
+2026-12-03T06:12:22.1156765Z   "causalLinks": 9999,
+2026-12-03T06:12:22.1157187Z   "drawnFlows": 831,
+2026-12-03T06:12:22.1157660Z   "initialMs": 385.4000000000233,
+2026-12-03T06:12:22.1158130Z   "seekCount": 41,
+2026-12-03T06:12:22.1158606Z   "seekP95Ms": 57.90000000002328,
+2026-12-03T06:12:22.1159083Z   "drawP95Ms": 40,
+2026-12-03T06:12:22.1159517Z   "paintedPrimitives": 1322,
+2026-12-03T06:12:22.1159985Z   "visibleRows": 7,
+2026-12-03T06:12:22.1160413Z   "semanticLayers": 7,
+2026-12-03T06:12:22.1160810Z   "errors": []
+2026-12-03T06:12:22.1161144Z }
+2026-12-03T06:12:22.2157490Z ##[group]Run node tools/test_graph_names_browser.mjs
+2026-12-03T06:12:22.2157894Z [36;1mnode tools/test_graph_names_browser.mjs[0m
+2026-12-03T06:12:22.2200223Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:12:22.2200481Z env:
+2026-12-03T06:12:22.2200769Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:22.2201228Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:12:22.2201673Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:22.2202053Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:22.2202432Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:22.2203012Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:12:22.2203387Z   BO_NAMES_EVIDENCE: .validation/semantic-names-browser
+2026-12-03T06:12:22.2203692Z ##[endgroup]
+2026-12-03T06:12:36.3108782Z {"valid":true,"out":"/home/runner/work/VibeLens/VibeLens/.validation/semantic-names-browser","checks":["Source names retain layout; both names remain searchable","Project preference survives reload","Timeline and graph keep one event cursor and transfer path","2D: executable state names switch consistently","3D: executable state names switch consistently","Changed 3D display labels invalidate text cache without relayout"]}
+2026-12-03T06:12:36.3803920Z ##[group]Run node tools/test_caption_bounds_browser.mjs
+2026-12-03T06:12:36.3804339Z [36;1mnode tools/test_caption_bounds_browser.mjs[0m
+2026-12-03T06:12:36.3847146Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:12:36.3847404Z env:
+2026-12-03T06:12:36.3847675Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:36.3848131Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:12:36.3848569Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:36.3848958Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:36.3849357Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:36.3849735Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:12:36.3850094Z   BO_CAPTION_EVIDENCE: .validation/caption-bounds
+2026-12-03T06:12:36.3850381Z ##[endgroup]
+2026-12-03T06:12:40.3277067Z {"valid":true,"out":"/home/runner/work/VibeLens/VibeLens/.validation/caption-bounds","checks":4}
+2026-12-03T06:12:40.3876443Z ##[group]Run node tools/test_trace_lifecycle_browser.mjs
+2026-12-03T06:12:40.3876890Z [36;1mnode tools/test_trace_lifecycle_browser.mjs[0m
+2026-12-03T06:12:40.3919024Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:12:40.3919278Z env:
+2026-12-03T06:12:40.3919557Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:40.3920014Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:12:40.3920443Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:40.3920821Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:40.3921216Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:12:40.3921613Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:12:40.3921997Z   BO_LIFECYCLE_EVIDENCE: .validation/lifecycle-browser
+2026-12-03T06:12:40.3922297Z ##[endgroup]
+2026-12-03T06:13:00.3663975Z {
+2026-12-03T06:13:00.3675268Z   "passed": true,
+2026-12-03T06:13:00.3725872Z   "checks": [
+2026-12-03T06:13:00.3785935Z     "live inspection can freeze its current boundary and read the actual complete source file",
+2026-12-03T06:13:00.3838280Z     "live inspection retains the already-loaded static code projection and its physical node IDs",
+2026-12-03T06:13:00.3915862Z     "actual SQLite operation waits with a growing parent bar, graph waiting state and full child call/return chain",
+2026-12-03T06:13:00.3965737Z     "native interval drag and live-to-read-only seek keep business work running; return to live restores current state",
+2026-12-03T06:13:00.4046060Z     {
+2026-12-03T06:13:00.4065377Z       "actualCompletion": {
+2026-12-03T06:13:00.4075649Z         "running": false,
+2026-12-03T06:13:00.4076239Z         "state": "done",
+2026-12-03T06:13:00.4076800Z         "error": null,
+2026-12-03T06:13:00.4077303Z         "shares": 1,
+2026-12-03T06:13:00.4077794Z         "events": 13,
+2026-12-03T06:13:00.4078308Z         "probe_errors": 0
+2026-12-03T06:13:00.4078844Z       },
+2026-12-03T06:13:00.4079406Z       "parentMilliseconds": 5675.3349609375,
+2026-12-03T06:13:00.4080068Z       "recordedEvents": 12
+2026-12-03T06:13:00.4080589Z     },
+2026-12-03T06:13:00.4081532Z     "bottom-up depth, single-layer inspection and 2D/3D retain the same raw cursor and original recording",
+2026-12-03T06:13:00.4083140Z     "smooth native wheel zoom, fit and visibility controls create zero business events"
+2026-12-03T06:13:00.4083966Z   ]
+2026-12-03T06:13:00.4084401Z }
+2026-12-03T06:13:00.4469540Z ##[group]Run node tools/test_trace_lifecycle_browser.mjs
+2026-12-03T06:13:00.4470241Z [36;1mnode tools/test_trace_lifecycle_browser.mjs[0m
+2026-12-03T06:13:00.4515962Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:13:00.4516219Z env:
+2026-12-03T06:13:00.4516492Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:00.4516929Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:13:00.4517367Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:00.4517765Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:00.4518158Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:00.4518549Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:13:00.4518925Z   BO_LIFECYCLE_EVIDENCE: .validation/lifecycle-midspan
+2026-12-03T06:13:00.4519243Z   BO_RECORD_MIDSPAN: 1
+2026-12-03T06:13:00.4519456Z ##[endgroup]
+2026-12-03T06:13:18.9786275Z {
+2026-12-03T06:13:18.9805927Z   "passed": true,
+2026-12-03T06:13:18.9827511Z   "checks": [
+2026-12-03T06:13:18.9856144Z     "live inspection can freeze its current boundary and read the actual complete source file",
+2026-12-03T06:13:18.9876363Z     "live inspection retains the already-loaded static code projection and its physical node IDs",
+2026-12-03T06:13:18.9939183Z     "actual SQLite operation waits with a growing parent bar, graph waiting state and full child call/return chain",
+2026-12-03T06:13:19.0035769Z     "native interval drag and live-to-read-only seek keep business work running; return to live restores current state",
+2026-12-03T06:13:19.0095069Z     {
+2026-12-03T06:13:19.0125061Z       "actualCompletion": {
+2026-12-03T06:13:19.0155157Z         "running": false,
+2026-12-03T06:13:19.0195421Z         "state": "done",
+2026-12-03T06:13:19.0196173Z         "error": null,
+2026-12-03T06:13:19.0235304Z         "shares": 1,
+2026-12-03T06:13:19.0235746Z         "events": 13,
+2026-12-03T06:13:19.0236159Z         "probe_errors": 0
+2026-12-03T06:13:19.0236526Z       },
+2026-12-03T06:13:19.0236917Z       "parentMilliseconds": 3967.192138671875,
+2026-12-03T06:13:19.0237355Z       "recordedEvents": 5
+2026-12-03T06:13:19.0237717Z     },
+2026-12-03T06:13:19.0238384Z     "bottom-up depth, single-layer inspection and 2D/3D retain the same raw cursor and original recording",
+2026-12-03T06:13:19.0239205Z     "smooth native wheel zoom, fit and visibility controls create zero business events"
+2026-12-03T06:13:19.0239738Z   ]
+2026-12-03T06:13:19.0240040Z }
+2026-12-03T06:13:19.0604115Z ##[group]Run node tools/test_trace_lifecycle_browser.mjs
+2026-12-03T06:13:19.0604534Z [36;1mnode tools/test_trace_lifecycle_browser.mjs[0m
+2026-12-03T06:13:19.0646709Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:13:19.0646966Z env:
+2026-12-03T06:13:19.0647240Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:19.0647704Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:13:19.0648124Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:19.0648496Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:19.0648864Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:19.0649242Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:13:19.0649618Z   BO_LIFECYCLE_EVIDENCE: .validation/lifecycle-registered
+2026-12-03T06:13:19.0649940Z   BO_REGISTERED_LIFECYCLE: 1
+2026-12-03T06:13:19.0650167Z ##[endgroup]
+2026-12-03T06:13:45.4454431Z {
+2026-12-03T06:13:45.4455218Z   "passed": true,
+2026-12-03T06:13:45.4455858Z   "checks": [
+2026-12-03T06:13:45.4486189Z     "live inspection can freeze its current boundary and read the actual complete source file",
+2026-12-03T06:13:45.4515496Z     "live inspection retains the already-loaded static code projection and its physical node IDs",
+2026-12-03T06:13:45.4517467Z     "actual SQLite operation waits with a growing parent bar, graph waiting state and full child call/return chain",
+2026-12-03T06:13:45.4545931Z     "native interval drag and live-to-read-only seek keep business work running; return to live restores current state",
+2026-12-03T06:13:45.4575829Z     {
+2026-12-03T06:13:45.4605116Z       "actualCompletion": {
+2026-12-03T06:13:45.4606682Z         "running": false,
+2026-12-03T06:13:45.4635161Z         "state": "done",
+2026-12-03T06:13:45.4665263Z         "error": null,
+2026-12-03T06:13:45.4695040Z         "shares": 1,
+2026-12-03T06:13:45.4695646Z         "events": 13,
+2026-12-03T06:13:45.4725894Z         "probe_errors": 0
+2026-12-03T06:13:45.4748341Z       },
+2026-12-03T06:13:45.4785220Z       "parentMilliseconds": 5681.5419921875,
+2026-12-03T06:13:45.4785783Z       "recordedEvents": 12
+2026-12-03T06:13:45.4815065Z     },
+2026-12-03T06:13:45.4816341Z     "registered lifecycle stages and terminal meanings match actual values; node tracks expose directed handoff/return links with native hover and click-to-seek",
+2026-12-03T06:13:45.4818065Z     "bottom-up depth, single-layer inspection and 2D/3D retain the same raw cursor and original recording",
+2026-12-03T06:13:45.4819248Z     "smooth native wheel zoom, fit and visibility controls create zero business events"
+2026-12-03T06:13:45.4819964Z   ]
+2026-12-03T06:13:45.4820278Z }
+2026-12-03T06:13:45.5408290Z ##[group]Run node tools/test_execution_bands_browser.mjs
+2026-12-03T06:13:45.5408717Z [36;1mnode tools/test_execution_bands_browser.mjs[0m
+2026-12-03T06:13:45.5450397Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:13:45.5450707Z env:
+2026-12-03T06:13:45.5450975Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:45.5451427Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:13:45.5451865Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:45.5452255Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:45.5452649Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:45.5453032Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:13:45.5453411Z   BO_EXECUTION_EVIDENCE: .validation/execution-bands
+2026-12-03T06:13:45.5453712Z ##[endgroup]
+2026-12-03T06:13:57.6489725Z {"passed":true,"checks":6,"events":33,"groups":2,"layerRows":10}
+2026-12-03T06:13:57.7095894Z ##[group]Run node tools/test_execution_bands_browser.mjs
+2026-12-03T06:13:57.7096312Z [36;1mnode tools/test_execution_bands_browser.mjs[0m
+2026-12-03T06:13:57.7138719Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:13:57.7138973Z env:
+2026-12-03T06:13:57.7139243Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:57.7139686Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:13:57.7140106Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:57.7140480Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:57.7140864Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:13:57.7141245Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:13:57.7141619Z   BO_EXECUTION_EVIDENCE: .validation/execution-midspan
+2026-12-03T06:13:57.7141933Z   BO_EXECUTION_MIDSPAN: 1
+2026-12-03T06:13:57.7142161Z ##[endgroup]
+2026-12-03T06:14:07.8988698Z {"passed":true,"checks":6,"events":15,"groups":2,"layerRows":10}
+2026-12-03T06:14:07.9612112Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T06:14:07.9612421Z with:
+2026-12-03T06:14:07.9612637Z   name: recording-timeline-browser
+2026-12-03T06:14:07.9612915Z   include-hidden-files: true
+2026-12-03T06:14:07.9615823Z   path: .validation/timeline-*
+.validation/replay-workspace
+.validation/semantic-names-*
+.validation/lifecycle-*
+.validation/execution-*
+.validation/caption-*
+.validation/graph-quality-browser
+.validation/api-observation-browser
+.validation/demo-startup-browser
+.validation/concept-browser
+.validation/expansion-relations-browser
+.validation/concept-flow-browser
+.validation/set-layout-browser
+.validation/readability-browser
+.validation/region-readability-browser
+.validation/edge-colors
+.validation/design-browser
+.validation/design-entry-browser
+.validation/model-networks-browser
+.validation/clarity-story/browser
+.validation/file-story/browser
+.validation/story-scroll
+.validation/compact-changes
+.validation/glyph-design
+
+2026-12-03T06:14:07.9618769Z   if-no-files-found: warn
+2026-12-03T06:14:07.9619010Z   compression-level: 6
+2026-12-03T06:14:07.9619229Z   overwrite: false
+2026-12-03T06:14:07.9619426Z env:
+2026-12-03T06:14:07.9619680Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:14:07.9620121Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T06:14:07.9620554Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:14:07.9620935Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:14:07.9621317Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T06:14:07.9621694Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T06:14:07.9622010Z ##[endgroup]
+2026-12-03T06:14:08.1367834Z (node:8200) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T06:14:08.1369175Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T06:14:08.3106771Z With the provided path, there will be 424 files uploaded
+2026-12-03T06:14:08.3112651Z Artifact name is valid!
+2026-12-03T06:14:08.3113385Z Root directory input is valid!
+2026-12-03T06:14:08.5089822Z Beginning upload of artifact content to blob storage
+2026-12-03T06:14:08.9581911Z (node:8200) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T06:14:09.2481883Z Uploaded bytes 8388608
+2026-12-03T06:14:09.5930729Z Uploaded bytes 16777216
+2026-12-03T06:14:09.8558793Z Uploaded bytes 24768978
+2026-12-03T06:14:09.8699203Z Finished uploading artifact content to blob storage!
+2026-12-03T06:14:09.8700849Z SHA256 digest of uploaded artifact zip is 86a5ea538ff6a66f6fb31a37dcfd74fe9f90c3962349db0f96bff80e4dfb1f36
+2026-12-03T06:14:09.8702276Z Finalizing artifact upload
+2026-12-03T06:14:10.3206861Z Artifact recording-timeline-browser.zip successfully finalized. Artifact ID 15692211604
+2026-12-03T06:14:10.3209127Z Artifact recording-timeline-browser has been successfully uploaded! Final size is 24768978 bytes. Artifact ID is 15692211604
+2026-12-03T06:14:10.3215105Z Artifact download URL: https://github.com/li-bruce/VibeLens/actions/runs/47046380053/artifacts/15692211604
+2026-12-03T06:14:10.3508473Z Post job cleanup.
+2026-12-03T06:14:10.4406313Z [command]/usr/bin/git version
+2026-12-03T06:14:10.4482301Z git version 2.56.1
+2026-12-03T06:14:10.4521505Z Temporarily overriding HOME='/home/runner/work/_temp/58a0723d-cb0f-4802-82c9-ae30ce678cec' before making global git config changes
+2026-12-03T06:14:10.4523176Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T06:14:10.4526948Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VibeLens/VibeLens
+2026-12-03T06:14:10.4568041Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T06:14:10.4607093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T06:14:10.4936204Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T06:14:10.4965269Z http.https://github.com/.extraheader
+2026-12-03T06:14:10.4977149Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T06:14:10.5019805Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T06:14:10.5341080Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T06:14:10.5397327Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T06:14:10.5867424Z Cleaning up orphan processes
+2026-12-03T06:14:10.6340321Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

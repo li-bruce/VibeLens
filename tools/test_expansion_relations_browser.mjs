@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { waitForPreferences } from "./browser-preferences.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const out = path.resolve(process.env.BO_CONCEPT_EVIDENCE || ".validation/expansion-relations");
 await mkdir(out, { recursive: true });
@@ -60,15 +61,18 @@ async function toggle(id) {
       await label.dblclick();
     } else {
       const p = await page.evaluate((id) => {
-        const r = graphDebug.displayGraph.regions.find((r) => r.id === id);
+        // Titles are placed by the shared collision planner. Their actual hit
+        // rectangles work for circular and horizontal regions at every scale.
+        const title = graphDebug.planarRegionTitles.find((title) => title.id === id);
+        if (!title) return null;
         const { scale, pan } = graphDebug.camera;
         const rect = document.querySelector("#canvas-host canvas").getBoundingClientRect();
-        const h = Math.max(13, 11 / scale) + 8 / scale;
         return {
-          x: rect.left + r.cx * scale + pan.x,
-          y: rect.top + (r.cy + r.radius + h / 2 + 5 / scale) * scale + pan.y,
+          x: rect.left + (title.x + title.w / 2) * scale + pan.x,
+          y: rect.top + (title.y + title.h / 2) * scale + pan.y,
         };
       }, id);
+      assert.ok(p && Number.isFinite(p.x) && Number.isFinite(p.y), id + " has a painted title");
       await page.mouse.dblclick(p.x, p.y);
     }
     await settled();
@@ -152,6 +156,76 @@ function samePositions(before, after, message) {
       );
   }
 }
+/** Make the starting arrangement explicitly manual before testing its stability.
+ * Automatic expansion may arrange unpinned nodes; pinned coordinates must survive.
+ */
+async function pinStartingLayout() {
+  const ids = await page.evaluate(() =>
+    [...new Set([...graphDebug.presentation.glyphs, ...graphDebug.presentation.regions])].sort(),
+  );
+  for (const id of ids) {
+    const pinned = await page.evaluate((id) => graphDebug.graph.byId.get(id)?.pinned === true, id);
+    if (pinned) continue;
+    await page.locator("#semantic [data-node-id]").evaluateAll((elements, id) => {
+      elements.find((element) => element.dataset.nodeId === id).click();
+    }, id);
+    await page.locator("#viewport").focus();
+    await page.keyboard.press("p");
+    await settled();
+    assert.equal(
+      await page.evaluate((id) => graphDebug.graph.byId.get(id)?.pinned, id),
+      true,
+      "Native pin action locks " + id,
+    );
+  }
+  const view = await page.locator("#analysis-view").inputValue();
+  const saved = await waitForPreferences(
+    page,
+    (document) => {
+      const raw = Object.entries(document.entries).find(([key]) =>
+        key.endsWith(":view:" + view),
+      )?.[1];
+      const positions = raw ? JSON.parse(raw).positions : null;
+      return positions && ids.every((id) => positions[id]?.pinned === true);
+    },
+    { description: "Every starting coordinate is saved as explicitly pinned" },
+  );
+  await page.keyboard.press("Escape");
+  await settled();
+  return { ids, revision: saved.revision, view };
+}
+/** OrbitControls may round a component during a no-motion update. */
+function sameCamera(actual, expected) {
+  if (!Array.isArray(expected.position)) {
+    assert.deepEqual(actual, expected, "Expansion preserves the 2D camera exactly");
+    return;
+  }
+  assert.deepEqual(Object.keys(actual).sort(), Object.keys(expected).sort());
+  for (const key of Object.keys(expected)) {
+    if (key !== "position" && key !== "target") assert.deepEqual(actual[key], expected[key]);
+  }
+  for (const key of ["position", "target"]) {
+    assert.equal(actual[key].length, expected[key].length);
+    for (let i = 0; i < expected[key].length; i++) {
+      const tolerance = 16 * Number.EPSILON * Math.max(1, Math.abs(expected[key][i]));
+      assert.ok(
+        Math.abs(actual[key][i] - expected[key][i]) <= tolerance,
+        `Expansion preserves camera ${key}[${i}]: ${expected[key][i]} -> ${actual[key][i]}`,
+      );
+    }
+  }
+}
+// Guard the comparison itself: accept arithmetic noise, never visible movement.
+const cameraExample = { position: [-62, 1062, 242], target: [-62, 0, 242] };
+sameCamera({ ...cameraExample, position: [-62 + 2e-14, 1062, 242] }, cameraExample);
+assert.throws(() =>
+  sameCamera({ ...cameraExample, position: [-62 + 1e-7, 1062, 242] }, cameraExample),
+);
+assert.throws(() => sameCamera({ ...cameraExample, target: [-62, 1e-7, 242] }, cameraExample));
+assert.throws(() => sameCamera({ ...cameraExample, zoom: 1.01 }, { ...cameraExample, zoom: 1 }));
+assert.throws(() =>
+  sameCamera({ scale: 1, pan: { x: 1e-14, y: 0 } }, { scale: 1, pan: { x: 0, y: 0 } }),
+);
 async function selectLayer(preset, layer) {
   await page.selectOption("#analysis-view", preset);
   await settled();
@@ -205,15 +279,12 @@ try {
         assert.ok(candidates.length, layer + " contains application nodes");
         const candidate = candidates.find((n) => n.children > 0) || candidates[0];
         record.candidate = candidate;
+        record.manualLayout = await pinStartingLayout();
         record.before = await snapshot();
         await toggle(candidate.id);
         record.opened = await snapshot();
         await page.screenshot({ path: path.join(out, `${mode}-${layer}-opened.png`) });
-        assert.deepEqual(
-          record.opened.camera,
-          record.before.camera,
-          "Expansion preserves the camera",
-        );
+        sameCamera(record.opened.camera, record.before.camera);
         if (candidate.children) {
           assert.ok(
             record.opened.visible.length > record.before.visible.length,

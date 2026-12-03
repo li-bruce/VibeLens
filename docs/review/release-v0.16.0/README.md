@@ -58,6 +58,29 @@ The initial CI edit put `runner.temp` at job scope, which GitHub rejected before
 starting any jobs (run `47046280394`). It is now evaluated in the verification
 step, where the runner context is available.
 
+The expansion browser test still clicked an old circular-caption coordinate and
+treated automatic positions as manually fixed. The maintained test now clicks
+the actual painted title rectangle and explicitly pins/saves the starting layout
+through viewer controls before testing its stability. It retains the node, edge,
+drag, reopen and camera assertions. Three-dimensional camera vectors permit only
+machine-scale arithmetic noise; negative checks reject a `1e-7` move, and 2D
+comparison remains exact. All 14 layer/mode cases passed locally. Production
+layout/rendering files were unchanged in this repair. CI failures and the
+intermediate/final interaction receipts are retained in the frontend review.
+
+All four complete regression jobs subsequently passed for Windows/Linux and
+Python 3.11/3.13; the [matrix receipt](../release-cleanup-20261203/release-checks/ci-full-matrix.json)
+identifies each job. The canonical Skill tree is
+`1da77cd148cfe6e8281b9cec3a80a509b6de779f` and is unchanged by the browser-test repairs.
+
+A further intermittent layout-browser failure read animation state in two RPCs:
+the wait saw a moving arrow, then the assertion read the following idle frame.
+The test now returns an atomic observed frame from the wait, retaining all
+painted/moving/active assertions and recording its event and sample time.
+Completion and reduced-motion checks use the same observation method. All 41
+layout-browser checks passed on retest, with unchanged recording data and no
+browser/resource errors. Before/after receipts are in the frontend review.
+
 The cleanup preserves project-owned native execution, the independent observer,
 stable graph identities, declared semantics and the existing strict gates.
 Failures found in the preceding commit are retained alongside their repairs

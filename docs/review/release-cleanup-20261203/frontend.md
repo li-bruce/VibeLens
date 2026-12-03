@@ -57,6 +57,56 @@ Legacy demo evidence: [original timeout](frontend/legacy-demo-before.json),
 change is confined to the static story adapter; canonical viewer code and the
 full archive are unchanged.
 
+## Release CI: expansion test maintenance
+
+CI run `47045222912` and an unchanged local run both passed 7 of 14 expansion
+cases. The first repair passed 10; the final retest passed all **14 cases across
+seven layers in 2D and 3D**, with no browser errors. These changes affect the
+test harness only; canonical renderer, graph and layout code are unchanged.
+
+| Finding | Test correction | Retained check |
+| --- | --- | --- |
+| Six 2D cases tried to close a region at a coordinate calculated from an obsolete circular boundary. | Double-click the center of the actual painted caption rectangle, transformed through the current camera. | Real pointer expansion/closure and identity checks in business, state, rules, structure, code and data. |
+| The 3D state camera rounded a component by at most `2.84e-14`. | Compare position/target components within 16 scaled machine epsilons; compare any other camera fields exactly. Negative guards reject `1e-7` drift and any 2D pan drift. | Exact 2D camera equality and numerically unchanged 3D position/target. Raw camera values are saved. |
+| Once caption targeting worked, four 2D cases expected every initial automatic placement to remain fixed during automatic expansion. | Establish a manual layout through native selection and the `P` pin shortcut; verify every initial node's pin and server-acknowledged saved preference before taking the baseline. | Every original before/after position assertion, real drag, two expansion cycles, original edge membership and bound-definition checks remain. |
+
+The intermediate position failures were in business, state, rules and code.
+Automatic layout is allowed to arrange unpinned nodes. Preserving those initial
+automatic coordinates would conflict with the requested automatic expansion
+layout. The separate unchanged `test_set_layout_browser.py` still checks native
+automatic expansion across all seven views, fixed expansion anchors, unchanged
+cameras and rectangular regions. `test_readability_browser.py` checks visible
+labels, routing, graph identity and manual-layout persistence.
+
+[CI failure](frontend/expansion-ci-before.json),
+[local reproduction](frontend/expansion-before.json),
+[caption/camera repair](frontend/expansion-caption-fix.json),
+[final snapshots](frontend/expansion-after.json), and
+[compact comparison](frontend/expansion-summary.json) preserve every case,
+failure, pin confirmation and camera difference. The [retest output](frontend/expansion-after.log)
+records the successful browser process. Screenshots retain the
+[failed close](frontend/expansion-state-before.png),
+[successful close](frontend/expansion-state-after.png) and
+[expanded 3D state model](frontend/expansion-state-3d.png).
+
+The next CI run (`47046380053`) exposed an intermittent SetCoLa test race after
+38 completed checks. Its 3D transfer wait succeeded, but a separate browser read
+observed the idle gap after that animation. The test compared different frames.
+`layout_browser_checks.py` now returns the complete witness from the successful
+wait predicate. Painted paths, active/moving IDs, event sequence, recorded time
+and sampling time are captured together. Completion and reduced-motion checks
+use the same atomic observation. The original visibility, arrow, active-edge
+subset, completion, persistence and zero-error assertions remain.
+
+The full focused retest passed **41 checks**, with no browser/resource errors
+and the recording hash unchanged. Evidence: [CI failure](frontend/set-layout-ci-race-before.json),
+[failed frame](frontend/set-layout-ci-race-before.png),
+[retest](frontend/set-layout-atomic-after.json),
+[timed witnesses](frontend/set-layout-atomic-summary.json),
+[3D retest capture](frontend/set-layout-atomic-after-3d.png) and
+[process output](frontend/set-layout-atomic-after.log). The helper passes the
+repository's Black configuration (100 columns, Python 3.11) and Ruff checks.
+
 ## Verification
 
 - Thirty exact drawing-command traces captured from the pre-extraction 2D
