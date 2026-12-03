@@ -14,6 +14,7 @@ import { setAlgorithms, setEnvelopes } from "./set-layout.js";
 import { layerPalette } from "./layer-style.js";
 import { layerBands } from "./band-layout.js";
 import { createCaptionPlanner } from "./caption-plan.js";
+import { regionAppearance } from "./region-style.js";
 export function short(value, count = 27) {
   const chars = [...String(value)];
   return chars.length > count ? chars.slice(0, count - 1).join("") + "…" : String(value);
@@ -165,25 +166,18 @@ export function createGraphRenderer({
       const core = annotationFor(preferences, owner.node.referenceOf || r.id).core;
       const outline = (g) =>
         r.shape === "rect" ? g.roundRect(r.x, r.y, r.w, r.h, 18) : g.circle(r.cx, r.cy, r.radius);
-      const shape = outline(graphic()).fill({ color: 0xffffff, alpha: 0.88 });
-      outline(shape)
-        .fill({
-          color,
-          alpha: dim
-            ? 0.045
-            : selectedNodes?.has(r.id)
-              ? 0.3
-              : core
-                ? 0.26
-                : highlighted
-                  ? 0.22
-                  : 0.14 + Math.min(r.depth, 3) * 0.02,
-        })
-        .stroke({
-          color,
-          width: highlighted ? 2.3 : 1.3,
-          alpha: dim ? 0.2 : highlighted ? 0.8 : 0.45,
-        });
+      const appearance = regionAppearance(color, {
+        depth: r.depth,
+        selected: selectedNodes?.has(r.id),
+        core,
+        related: highlighted,
+        dim,
+      });
+      const shape = outline(graphic()).fill({ color: appearance.fill, alpha: 1 }).stroke({
+        color,
+        width: appearance.width,
+        alpha: appearance.borderAlpha,
+      });
       scene.addChild(shape);
       hits.push({
         ...(r.shape === "rect" ? { x: r.x, y: r.y, w: r.w, h: r.h } : {}),
@@ -234,8 +228,10 @@ export function createGraphRenderer({
       );
     }
   }
-  /** Layout groups stay behind real containment, links and glyphs. No hit region
-   * is added: a grouping envelope must not impersonate a business/parent node.
+  /** Layout groups use outlines because memberships may overlap arbitrarily.
+   * Only real containment gets a filled surface; otherwise even shallow peer
+   * groups compound into a dark background. No hit region is added: a layout
+   * envelope must not impersonate a business/parent node.
    */
   function drawLayoutSets() {
     if (!setAlgorithms.includes(preferences.algorithm)) return;
@@ -249,7 +245,6 @@ export function createGraphRenderer({
           : group.label;
       const shape = graphic()
         .roundRect(group.x, group.y, group.w, group.h, 24)
-        .fill({ color, alpha: 0.055 })
         .stroke({ color, alpha: 0.28, width: 1 });
       scene.addChild(shape);
       text(
@@ -266,7 +261,7 @@ export function createGraphRenderer({
   }
   function drawRegionTitles(labels) {
     // Region names use the same collision plan as node names on every layer.
-    for (const { r, owner, color, dim } of labels) {
+    for (const { r, owner, color } of labels) {
       scope("region-title:" + r.id);
       const box = labelPlan.placements.get("region:" + r.id);
       if (!box) continue;
@@ -275,10 +270,9 @@ export function createGraphRenderer({
       scene.addChild(
         graphic()
           .roundRect(box.x, box.y, box.w, box.h, 4 / scale)
-          .fill({ color: 0xffffff, alpha: dim ? 0.55 : 0.94 }),
+          .fill({ color: 0xffffff, alpha: 0.94 }),
       );
-      const label = text(row.value, cx, box.y + 4 / scale, row.font, color, "center", row.weight);
-      label.alpha = dim ? 0.45 : 1;
+      text(row.value, cx, box.y + 4 / scale, row.font, color, "center", row.weight);
       regionCaptions.push({ id: r.id, x: box.x, y: box.y, w: box.w, h: box.h, text: row.value });
       hits.push({ x: box.x, y: box.y, w: box.w, h: box.h, region: r.id });
       boDrawChange(owner, cx, box.y + box.h + 4 / scale);
@@ -742,13 +736,9 @@ export function createGraphRenderer({
     drawEdges(true, labelBoxes);
     drawRelationTitles();
     drawRegionTitles(regionLabels);
-    for (const box of graph.boxes) {
-      const start = scene.children.length;
-      drawNode(box);
-      if (focusContext.active && !focusContext.nodes.has(box.id)) {
-        for (let i = start; i < scene.children.length; i++) scene.children[i].alpha *= 0.45;
-      }
-    }
+    // Focus changes outlines, halos and relations. Context glyphs and their text
+    // remain opaque so selecting a deep child never washes out surrounding nodes.
+    for (const box of graph.boxes) drawNode(box);
     trimPool();
     drawCount++;
   }

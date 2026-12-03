@@ -349,6 +349,7 @@ separates regression results from the remaining native trial acceptance.
 | [layout.js](../skills/vibelens/assets/stategraph-viewer/layout.js) | Expand/collapse regions, position groups, apply filters, and retain annotations. |
 | [view-lifecycle.js](../skills/vibelens/assets/stategraph-viewer/view-lifecycle.js) | Keep project view identity stable across builds; compare recording and live graph versions. |
 | [renderer.js](../skills/vibelens/assets/stategraph-viewer/renderer.js) | Draw nodes, regions, and edges in Pixi; maintain hit regions for interaction. |
+| [region-style.js](../skills/vibelens/assets/stategraph-viewer/region-style.js) | Share shallow containment tints and focus borders across 2D/3D; bound nested transparency and keep context nodes readable. |
 | [caption-layout.js](../skills/vibelens/assets/stategraph-viewer/caption-layout.js) | Fit display captions to measured width and readable height; preserve complete names and saved layout. |
 | [caption-plan.js](../skills/vibelens/assets/stategraph-viewer/caption-plan.js), [label-placement.js](../skills/vibelens/assets/stategraph-viewer/label-placement.js) | Measure node/region names, cache placement by geometry, avoid nearby labels/glyphs, and pass the same text rectangles to routing. |
 | [layout-evidence.js](../skills/vibelens/assets/stategraph-viewer/layout-evidence.js), [band-layout.js](../skills/vibelens/assets/stategraph-viewer/band-layout.js) | Order local call and parameter groups inside horizontal layers; preserve source identity, typed semantics and manual anchors. |

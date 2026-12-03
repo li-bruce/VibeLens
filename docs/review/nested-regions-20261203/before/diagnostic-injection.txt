@@ -1,0 +1,32 @@
+
+    get regionPaintAudit() {
+      const owners = new Map([...renderPool].map(([key,item])=>[item.object,key]));
+      return scene.children.map((object,index)=>({
+        key:owners.get(object),index,alpha:object.alpha,text:object.text,
+        paint:(object.context?.instructions||[]).map(i=>({
+          action:i.action,color:i.data?.style?.color,alpha:i.data?.style?.alpha
+        }))
+      }));
+    },
+
+  get regionPaintAudit() { return renderer.regionPaintAudit; },
+  get spatialPaintAudit() {
+    if(!spatial?.model) return null;
+    return {
+      shells:spatial.group.children.filter(o=>o.userData.volume).map(o=>({
+        id:o.userData.volume.id,layer:o.userData.volume.layer,
+        opacity:o.material.opacity,color:o.material.color.getHex(),
+        depthWrite:o.material.depthWrite,depthTest:o.material.depthTest,
+        order:o.renderOrder,projection:o.userData.volume.projection
+      })),
+      glyphs:(spatial.pickable||[]).flatMap(m=>m.userData.ids.map((id,i)=>({
+        id,source:spatial.model.byId.get(id).color,
+        rgb:Array.from(m.instanceColor.array.slice(i*3,i*3+3)),
+        opacity:m.material.opacity,transparent:m.material.transparent
+      }))),
+      borders:spatial.group.children.filter(o=>o.userData.regionBorder).map(o=>({
+        id:o.userData.regionBorder.id,layer:o.userData.regionBorder.layer,
+        opacity:o.material.opacity
+      }))
+    };
+  },

@@ -26,6 +26,7 @@ import { relationStyle, relationCaption, displayName, annotationFor } from "./la
 import { t } from "./i18n.js";
 import { relationIds } from "./edge-identities.js";
 import { edgeIsVisible } from "./edge-visibility.js";
+import { regionAppearance, regionDepths } from "./region-style.js";
 
 const vector = (p) => new T.Vector3(p.x, p.y, p.z);
 const cameraDirections = {
@@ -375,9 +376,11 @@ export class SpatialRenderer {
       pointerEvents: "none",
     });
     this.labels.append(this.captionLeaders);
-    const { graph, preferences, selected, focusContext } = this.input;
+    const { graph, preferences, selected } = this.input;
     const matrix = new T.Object3D();
     this.volumes = containmentVolumes(this.model, this.positions, this.settings.gap);
+    // Expanded ancestry determines a bounded tint budget, independent of focus.
+    this.regionDepths = regionDepths(this.model);
     const bodies = visibleSpatialBodies(this.model, this.volumes, this.settings.projections);
     this.visibleVolumes = bodies.volumes;
     this.visibleGlyphs = bodies.glyphs;
@@ -411,10 +414,9 @@ export class SpatialRenderer {
         matrix.scale.setScalar(size);
         matrix.updateMatrix();
         mesh.setMatrixAt(i, matrix.matrix);
-        const color = new T.Color(node.color);
-        if (focusContext.active && !focusContext.nodes.has(node.id))
-          color.lerp(new T.Color(0xe1e7eb), 0.8);
-        mesh.setColorAt(i, color);
+        // Context nodes retain readable color; selection is conveyed by size,
+        // focus rings and connections rather than washing out their bodies.
+        mesh.setColorAt(i, new T.Color(node.color));
       }
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
@@ -424,15 +426,14 @@ export class SpatialRenderer {
     const circle = new T.CircleGeometry(1, 64);
     for (const volume of this.visibleVolumes) {
       const node = this.model.byId.get(volume.id),
-        color = node.color;
-      const active =
-        this.input.selectedNodes?.has(volume.id) || focusContext.regions.has(volume.id);
+        color = node.color,
+        appearance = this.regionAppearance(volume);
       const shell = new T.Mesh(
         circle,
         new T.MeshBasicMaterial({
           color,
           transparent: true,
-          opacity: active ? 0.13 : volume.projection ? 0.035 : 0.065,
+          opacity: appearance.surfaceAlpha,
           depthWrite: false,
           side: T.DoubleSide,
         }),
@@ -457,10 +458,12 @@ export class SpatialRenderer {
         new T.LineBasicMaterial({
           color,
           transparent: true,
-          opacity: active ? 0.85 : 0.35,
+          opacity: appearance.borderAlpha,
+          linewidth: appearance.width,
           depthWrite: false,
         }),
       );
+      ring.userData.regionBorder = volume;
       this.group.add(ring);
     }
     this.drawLayerGuides();
@@ -627,9 +630,25 @@ export class SpatialRenderer {
     label.dataset.primaryKey = String(box.node?.data_metadata?.primary_key === true);
   }
 
+  /** Share boundary emphasis with 2D while keeping translucent surfaces quiet. */
+  regionAppearance(volume) {
+    const { graph, preferences, focusContext, selectedNodes } = this.input,
+      node = this.model.byId.get(volume.id),
+      source = graph.byId.get(volume.id)?.node,
+      related = focusContext.regions.has(volume.id);
+    return regionAppearance(node.color, {
+      depth: this.regionDepths?.get(volume.id) || 0,
+      selected: selectedNodes?.has(volume.id),
+      core: annotationFor(preferences, source?.referenceOf || volume.id).core,
+      related,
+      dim: focusContext.active && !related,
+      projection: volume.projection,
+    });
+  }
+
   /** Runtime/selection changes reuse GPU geometry; only instance colors and labels change. */
   updateEmphasis() {
-    const { graph, preferences, selected, focusContext } = this.input;
+    const { graph, preferences, selected } = this.input;
     const matrix = new T.Object3D();
     for (const mesh of this.pickable || []) {
       for (const [i, id] of mesh.userData.ids.entries()) {
@@ -644,10 +663,7 @@ export class SpatialRenderer {
         );
         matrix.updateMatrix();
         mesh.setMatrixAt(i, matrix.matrix);
-        const color = new T.Color(node.color);
-        if (focusContext.active && !focusContext.nodes.has(id))
-          color.lerp(new T.Color(0xe1e7eb), 0.8);
-        mesh.setColorAt(i, color);
+        mesh.setColorAt(i, new T.Color(node.color));
       }
       mesh.instanceColor.needsUpdate = true;
       mesh.instanceMatrix.needsUpdate = true;
@@ -673,10 +689,17 @@ export class SpatialRenderer {
       }
       if (detail) detail.textContent = values.join(" · ");
     }
-    for (const shell of this.group.children.filter((object) => object.userData.volume)) {
-      const volume = shell.userData.volume,
-        active = this.input.selectedNodes?.has(volume.id) || focusContext.regions.has(volume.id);
-      shell.material.opacity = active ? 0.13 : volume.projection ? 0.035 : 0.065;
+    // Fill and boundary use separate tags so a focus change updates both without
+    // rebuilding meshes or leaving an old selection outline behind.
+    for (const object of this.group.children) {
+      const volume = object.userData.volume || object.userData.regionBorder;
+      if (!volume) continue;
+      const appearance = this.regionAppearance(volume);
+      object.material.color.set(this.model.byId.get(volume.id).color);
+      object.material.opacity = object.userData.regionBorder
+        ? appearance.borderAlpha
+        : appearance.surfaceAlpha;
+      if (object.userData.regionBorder) object.material.linewidth = appearance.width;
     }
     const colorStart = this.lines?.geometry.attributes.instanceColorStart;
     const colorEnd = this.lines?.geometry.attributes.instanceColorEnd;

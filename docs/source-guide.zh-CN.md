@@ -211,6 +211,7 @@ GET 复用 HTTP/1.1 连接，空闲五秒后关闭。JSON、控制、采集及�
 | [layout.js](../skills/vibelens/assets/stategraph-viewer/layout.js) | 展开收起、分组位置、筛选和批注。 |
 | [view-lifecycle.js](../skills/vibelens/assets/stategraph-viewer/view-lifecycle.js) | 项目视图的稳定标识，以及录制与当前图版本的匹配。 |
 | [renderer.js](../skills/vibelens/assets/stategraph-viewer/renderer.js) | Pixi 绘制和鼠标可命中的区域。 |
+| [region-style.js](../skills/vibelens/assets/stategraph-viewer/region-style.js) | 2D、3D 共用区域浅色填充和聚焦边框；限制嵌套叠色，保留周围节点的可读性。 |
 | [caption-layout.js](../skills/vibelens/assets/stategraph-viewer/caption-layout.js) | 按实际文字宽度适配节点标签，保留完整名称和已保存布局。 |
 | [caption-plan.js](../skills/vibelens/assets/stategraph-viewer/caption-plan.js)、[label-placement.js](../skills/vibelens/assets/stategraph-viewer/label-placement.js) | 测量节点与区域名称，避开附近文字和图标；路由使用同一份文字占位。 |
 | [layout-evidence.js](../skills/vibelens/assets/stategraph-viewer/layout-evidence.js)、[band-layout.js](../skills/vibelens/assets/stategraph-viewer/band-layout.js) | 按真实调用、参数与值关系排列横向分组，保留身份、关系含义和手动位置。 |
