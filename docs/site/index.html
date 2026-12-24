@@ -5,117 +5,173 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="A Skill that connects your intent, AI-written code and real execution in one explorable state graph."
+      content="See how AI-written code runs. Map requirements to functions and data, record a run and follow changes as you iterate."
     />
     <title>VibeLens — See the logic behind your code</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="site.css?rev=0.16.0" />
-    <link rel="stylesheet" href="homepage.css?rev=install-20261113" />
-    <script type="module" src="site.js?rev=install-20261113"></script>
+    <link rel="stylesheet" href="homepage.css?rev=overview-1" />
+    <!-- Fetch the localization graph in parallel so the first view is interactive sooner. -->
+    <link rel="modulepreload" href="site-ui.mjs?rev=files-1" />
+    <link rel="modulepreload" href="messages.mjs?rev=files-1" />
+    <link rel="modulepreload" href="home-messages.mjs?rev=overview-1" />
+    <link rel="modulepreload" href="layer-content.mjs?rev=0.14.0" />
+    <link rel="modulepreload" href="layer-explorer.mjs?rev=overview-1" />
+    <link rel="modulepreload" href="product-film.mjs?rev=film-1" />
+    <link rel="modulepreload" href="home-recording.mjs?rev=overview-1" />
+    <script type="module" src="site.js?rev=overview-1"></script>
   </head>
   <body class="landing">
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-    <header class="wrap nav">
-      <a class="brand" href="index.html" data-local-link
-        ><img class="brand-mark" src="favicon.svg" width="30" height="30" alt="" />VibeLens</a
-      >
-      <nav aria-label="Main navigation" data-i18n-aria="navigation">
-        <a href="#explore" data-i18n="nav.explore">Explore</a
-        ><a href="demo.html" data-local-link data-i18n="nav.demo">Demo</a
-        ><a href="https://github.com/li-bruce/VibeLens">GitHub ↗</a
-        ><button class="language" id="language" aria-label="Switch to Chinese">中文</button>
-      </nav>
+    <header class="masthead">
+      <div class="wrap nav">
+        <a class="brand" href="index.html" data-local-link>
+          <img class="brand-mark" src="favicon.svg" width="32" height="32" alt="" />VibeLens
+        </a>
+        <nav aria-label="Main navigation" data-i18n-aria="navigation">
+          <a href="#explore" data-i18n="nav.explore">Features</a>
+          <a href="demo.html" data-local-link data-i18n="nav.demo">Interactive demo</a>
+          <a href="https://github.com/li-bruce/VibeLens">GitHub ↗</a>
+          <button class="language" id="language" aria-label="Switch to Chinese">中文</button>
+          <a class="get" href="#install"
+            ><span data-i18n="hero.start">Install</span> <span aria-hidden="true">↓</span></a
+          >
+        </nav>
+      </div>
     </header>
     <main id="main">
-      <section class="wrap home-hero">
-        <div class="home-hero-copy">
-          <p class="eyebrow" data-i18n="home.kicker">A Skill for vibe coding</p>
-          <h1 data-i18n="home.title">See the logic<br />behind your code</h1>
-          <p class="home-lead" data-i18n="home.lead">
-            Build a shared model with AI. Follow its rules, state changes and calls into the running
-            code.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="demo.html" data-local-link data-i18n="home.demo"
-              >Follow one investigation ↗</a
-            ><a class="text-link" href="#install" data-i18n="hero.start">Get VibeLens</a>
-          </div>
-        </div>
-        <figure class="home-proof">
-          <div class="proof-toolbar">
-            <span><img src="favicon.svg" width="18" height="18" alt="" />VibeLens</span>
-            <div role="group" aria-label="View dimensions" data-i18n-aria="home.dimensions">
-              <button data-capture="source" aria-pressed="true">2D</button
-              ><button data-capture="layers" aria-pressed="false">3D</button>
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-story">
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="home.kicker">A visual debugging Skill for AI coding</p>
+              <h1>
+                <span data-i18n="home.title">See the logic in</span>
+                <span data-i18n="home.emphasis">AI-written code</span>
+              </h1>
+              <p class="lead" data-i18n="home.lead">
+                One prompt can change a dozen files. VibeLens links your request to the code AI
+                wrote and shows what ran, step by step.
+              </p>
+              <div class="actions">
+                <a
+                  class="film-launch"
+                  href="media/vibelens-en.mp4"
+                  aria-haspopup="dialog"
+                  id="watch-film"
+                >
+                  <img src="images/overview/play.svg" width="16" height="16" alt="" />
+                  <span data-i18n="home.film.play">Watch the overview</span>
+                  <time datetime="PT15S">0:15</time>
+                </a>
+                <a class="demo-link" href="demo.html" data-local-link
+                  ><span data-i18n="home.demo">Try the demo</span> ↗</a
+                >
+              </div>
+            </div>
+            <div class="prism" data-prism>
+              <img
+                src="images/overview/prism.webp"
+                width="1320"
+                height="1320"
+                alt=""
+                fetchpriority="high"
+              />
+              <svg viewBox="0 0 880 880" fill="none" aria-hidden="true" class="prism-path">
+                <defs>
+                  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#80ffe2" stop-opacity="0" />
+                    <stop offset="1" stop-color="white" />
+                  </linearGradient>
+                </defs>
+                <g class="beam">
+                  <path d="M453 -103 L453 0.1" stroke="url(#beam)" stroke-width="4" />
+                  <circle cx="453" r="6" fill="white" />
+                </g>
+              </svg>
+              <nav
+                aria-label="Explore each layer"
+                data-i18n-aria="home.map"
+                class="prism-keys"
+              ></nav>
             </div>
           </div>
-          <img
-            id="hero-screenshot"
-            data-product-image="source"
-            src="images/source-en.png?rev=pages-20261112"
-            width="1650"
-            height="840"
-            alt="A focused execution path and its source code"
-            fetchpriority="high"
-          />
-          <figcaption>
-            <span data-i18n="home.proof.path">Operation → values → source</span
-            ><a href="demo.html#drill" data-local-link data-i18n="home.proof.open"
-              >Explore the path ↗</a
-            >
-          </figcaption>
-        </figure>
-      </section>
-      <section class="wrap home-workflow" id="workflow">
-        <div class="home-section-heading">
-          <p class="eyebrow" data-i18n="home.problem.kicker">When AI changes the code</p>
-          <h2 data-i18n="home.problem.title">Keep the behavior<br />within reach</h2>
-          <p data-i18n="home.problem.body">
-            A working screen leaves questions. Which rule allowed it? Which state changed? Where did
-            that value come from?
-          </p>
+          <ol id="workflow" class="home-steps" aria-label="Features" data-i18n-aria="home.tour">
+            <li>
+              <a href="#explore">
+                <span class="step-index">01</span>
+                <span
+                  ><strong data-i18n="home.step.layers">Explore layers</strong
+                  ><small data-i18n="home.step.layers.body"
+                    >Follow a workflow down to a function</small
+                  ></span
+                >
+                <span class="step-arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#trace">
+                <span class="step-index">02</span>
+                <span
+                  ><strong data-i18n="home.step.trace">Trace a run</strong
+                  ><small data-i18n="home.step.trace.body"
+                    >Record and replay a call chain</small
+                  ></span
+                >
+                <span class="step-arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sync">
+                <span class="step-index">03</span>
+                <span
+                  ><strong data-i18n="home.step.sync">Track edits</strong
+                  ><small data-i18n="home.step.sync.body"
+                    >See the graph update as AI edits</small
+                  ></span
+                >
+                <span class="step-arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+          </ol>
         </div>
-        <ol class="home-steps">
-          <li>
-            <span class="step-index">01</span>
-            <h3 data-i18n="home.step.confirm">Agree on the model</h3>
-            <p data-i18n="home.step.confirm.body">
-              Confirm the flow, states and shared rules in conversation.
-            </p>
-            <a href="demo.html#foundation" data-local-link data-i18n="home.step.confirm.link"
-              >See the first conversation ↗</a
-            >
-          </li>
-          <li>
-            <span class="step-index">02</span>
-            <h3 data-i18n="home.step.inspect">Follow a real run</h3>
-            <p data-i18n="home.step.inspect.body">
-              Record an operation. Follow its calls and values down to the source.
-            </p>
-            <a href="demo.html#run" data-local-link data-i18n="home.step.inspect.link"
-              >Inspect the recording ↗</a
-            >
-          </li>
-          <li>
-            <span class="step-index">03</span>
-            <h3 data-i18n="home.step.refine">Make the next change</h3>
-            <p data-i18n="home.step.refine.body">
-              Give AI a precise finding. Review the updated graph and test the next run.
-            </p>
-            <a href="demo.html#iterate" data-local-link data-i18n="home.step.refine.link"
-              >Follow the repair ↗</a
-            >
-          </li>
-        </ol>
+        <dialog
+          id="product-film"
+          aria-label="VibeLens in 15 seconds"
+          data-i18n-aria="home.film.title"
+        >
+          <button type="button" autofocus aria-label="Close video" data-i18n-aria="home.film.close">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path
+                d="m3 3 12 12M15 3 3 15"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <video
+            controls
+            playsinline
+            preload="none"
+            aria-label="VibeLens in 15 seconds"
+            data-i18n-aria="home.film.title"
+            aria-describedby="film-summary"
+          ></video>
+          <p id="film-summary" hidden data-i18n="home.film.summary"></p>
+          <p class="film-status" role="status"></p>
+        </dialog>
       </section>
-      <section class="home-depth" id="explore">
+
+      <section class="chapter-block depth" id="explore">
         <div class="wrap">
-          <div class="home-section-heading">
-            <p class="eyebrow" data-i18n="home.depth.kicker">One graph, different depths</p>
-            <h2 data-i18n="home.depth.title">Start with intent<br />Arrive at the exact value</h2>
+          <p class="chapter">
+            <span>01</span><span data-i18n="home.step.layers">Explore layers</span>
+          </p>
+          <div class="heading">
+            <h2 data-i18n="home.depth.title">From a request to the source</h2>
             <p data-i18n="home.depth.body">
-              Business, states and rules connect to entry points, files, functions and stored data.
-              Choose the part you need.
+              Before coding, confirm the workflows, states and rules with AI. As you build, VibeLens
+              reads the source and links each concept to its implementation.
             </p>
           </div>
           <div class="layer-explorer" id="layer-explorer">
@@ -143,101 +199,213 @@
               <p data-layer-body>Confirm the actions and paths in conversation.</p>
               <p class="layer-examples" data-layer-examples>Actors · Actions · Outcomes</p>
               <a href="demo.html#drill" data-local-link data-i18n="home.depth.try"
-                >Explore a connected path ↗</a
+                >Explore a path in the demo ↗</a
+              >
+            </div>
+          </div>
+          <dl class="modes" id="modes">
+            <div>
+              <dt data-i18n="home.modes.drive">Drive with the model</dt>
+              <dd data-i18n="home.modes.drive.body">
+                Your app uses the agreed state model to decide which transitions can run.
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="home.modes.observe">Observe existing logic</dt>
+              <dd data-i18n="home.modes.observe.body">
+                Keep your application logic and map its behavior as it runs.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="chapter-block trace" id="trace">
+        <div class="wrap split">
+          <div class="description">
+            <p class="chapter">
+              <span>02</span><span data-i18n="home.step.trace">Trace a run</span>
+            </p>
+            <h2 data-i18n="home.trace.title">What happened after that click?</h2>
+            <p data-i18n="home.trace.body">
+              Record an action and follow the calls across layers. Scrub the timeline to see which
+              tasks ran together and which had to wait.
+            </p>
+            <div
+              class="switch"
+              role="group"
+              aria-label="Recording views"
+              data-i18n-aria="home.trace.views"
+            >
+              <button
+                type="button"
+                data-recording="calls"
+                aria-pressed="true"
+                data-i18n="home.trace.live"
+              >
+                Call graph
+              </button>
+              <button
+                type="button"
+                data-recording="timeline"
+                aria-pressed="false"
+                data-i18n="home.trace.replay"
+              >
+                Timeline
+              </button>
+            </div>
+          </div>
+          <figure class="recording" data-mode="calls">
+            <div class="recording-stage">
+              <video
+                id="call-clip"
+                muted
+                playsinline
+                preload="none"
+                aria-label="Recorded calls"
+                data-i18n-aria="home.trace.recording"
+              ></video>
+              <img id="gantt" width="1574" height="1088" alt="" hidden />
+            </div>
+            <figcaption>
+              <div class="calls-control">
+                <button id="call-play" type="button" aria-label="Play calls">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 2 18 10 5 18Z" />
+                    <path d="M4 3H8V17H4ZM12 3H16V17H12Z" />
+                  </svg>
+                </button>
+                <span data-i18n="home.trace.hint">Arrows show which function runs next.</span>
+              </div>
+              <label class="seek-control" hidden>
+                <span data-i18n="home.trace.ordinal">Event</span>
+                <output for="timeline">13</output>
+                <input
+                  id="timeline"
+                  type="range"
+                  min="10"
+                  max="19"
+                  step="1"
+                  value="13"
+                  aria-label="Step through recording"
+                  data-i18n-aria="home.trace.seek"
+                />
+              </label>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="wrap">
+          <div class="focus split" id="conversation-controls">
+            <div class="description">
+              <p class="eyebrow" data-i18n="home.case.kicker">Custom views</p>
+              <h2 data-i18n="home.case.title">Isolate one path</h2>
+              <p data-i18n="home.case.body">
+                Pick the nodes you want or describe a view in chat. Open a parameter to see its
+                source. Switch to 3D to follow links across layers.
+              </p>
+              <blockquote data-i18n="home.focus.prompt">
+                /vibelens Show this action’s parameters and database writes. Save this view.
+              </blockquote>
+              <a
+                class="inline-link"
+                href="demo.html#drill"
+                data-local-link
+                data-i18n="home.proof.open"
+                >Trace a value to its source ↗</a
+              >
+            </div>
+            <figure class="proof">
+              <div class="proof-toolbar">
+                <span><img src="favicon.svg" width="20" height="20" alt="" />VibeLens</span>
+                <div role="group" aria-label="Switch graph view" data-i18n-aria="home.dimensions">
+                  <button data-capture="source" aria-pressed="true">2D</button>
+                  <button data-capture="layers" aria-pressed="false">3D</button>
+                </div>
+              </div>
+              <img
+                id="hero-screenshot"
+                data-product-image="source"
+                width="1650"
+                height="840"
+                alt="Parameters and their source"
+                decoding="async"
+                fetchpriority="low"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter-block sync" id="sync">
+        <div class="wrap split">
+          <div class="description">
+            <p class="chapter">
+              <span>03</span><span data-i18n="home.step.sync">Track edits</span>
+            </p>
+            <h2 data-i18n="home.sync.title">See what changed with each edit</h2>
+            <p data-i18n="home.sync.body">
+              Tell AI what you found. Review the new calls in your saved view, then run the same
+              action again to verify the fix.
+            </p>
+            <a
+              class="inline-link"
+              href="demo.html#iterate"
+              data-local-link
+              data-i18n="home.sync.link"
+              >Follow an iteration ↗</a
+            >
+          </div>
+          <div class="comparison">
+            <div
+              class="switch"
+              role="group"
+              aria-label="Compare changes"
+              data-i18n-aria="home.sync.compare"
+            >
+              <button
+                type="button"
+                data-edition="before"
+                aria-pressed="false"
+                data-i18n="home.sync.before"
+              >
+                Before
+              </button>
+              <button
+                type="button"
+                data-edition="after"
+                aria-pressed="true"
+                data-i18n="home.sync.after"
+              >
+                After
+              </button>
+            </div>
+            <div class="diff" data-current="after">
+              <img data-version="before" width="1330" height="870" loading="lazy" alt="" />
+              <img data-version="after" width="1330" height="870" loading="lazy" alt="" />
+              <span class="change-tag"
+                ><span aria-hidden="true">+</span>
+                <span data-i18n="home.sync.label">New call</span></span
               >
             </div>
           </div>
         </div>
       </section>
-      <section class="wrap home-modes" id="modes">
+      <section class="wrap chapter-block home-install" id="install">
         <div>
-          <p class="eyebrow" data-i18n="home.modes.kicker">Your architecture, your choice</p>
-          <h2 data-i18n="home.modes.title">A model to build with<br />A lens to look through</h2>
-        </div>
-        <dl>
-          <div>
-            <dt data-i18n="home.modes.drive">Drive</dt>
-            <dd data-i18n="home.modes.drive.body">
-              Build execution around the confirmed state model.
-            </dd>
-          </div>
-          <div>
-            <dt data-i18n="home.modes.observe">Observe</dt>
-            <dd data-i18n="home.modes.observe.body">
-              Map your existing logic and follow its real behavior.
-            </dd>
-          </div>
-        </dl>
-      </section>
-      <section class="home-case-band" id="conversation-controls">
-        <div class="wrap">
-          <p class="eyebrow" data-i18n="home.case.kicker">Focus, record, explore</p>
-          <h2 data-i18n="home.case.title">Keep the path<br />you care about</h2>
-          <p data-i18n="home.case.body">
-            Select nodes and relations, save your view, then replay the calls and values along that
-            path.
-          </p>
-          <div class="home-focus-preview">
-            <blockquote>
-              <span class="prompt-label">You → Codex</span>
-              <p data-i18n="home.focus.prompt">
-                /vibelens Show this operation's states, rules and key values. Save it as my
-                inspection view.
-              </p>
-              <a href="demo.html#drill" data-local-link data-i18n="home.depth.try"
-                >Explore a connected path ↗</a
-              >
-            </blockquote>
-            <figure>
-              <img
-                data-product-image="layers"
-                src="images/layers-en.png?rev=pages-20261112"
-                width="1650"
-                height="840"
-                loading="lazy"
-                decoding="async"
-                alt="Connected states and key values"
-              />
-              <figcaption data-i18n="home.focus.caption">
-                Choose the scope. Follow the changes.
-              </figcaption>
-            </figure>
-          </div>
-          <ul class="home-tools">
-            <li>
-              <span aria-hidden="true">◎</span
-              ><strong data-i18n="home.tools.focus">Your own view</strong>
-              <p data-i18n="home.tools.focus.body">
-                Choose layers and relations. Keep your layout across iterations.
-              </p>
-            </li>
-            <li>
-              <span aria-hidden="true">●</span
-              ><strong data-i18n="home.tools.record">One recording</strong>
-              <p data-i18n="home.tools.record.body">Capture an operation and scrub its timeline.</p>
-            </li>
-            <li>
-              <span aria-hidden="true">↗</span
-              ><strong data-i18n="home.tools.trace">Connected details</strong>
-              <p data-i18n="home.tools.trace.body">
-                Follow changes from the graph to highlighted source.
-              </p>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <section class="wrap home-install" id="install">
-        <div>
-          <p class="eyebrow" data-i18n="install.kicker">For your next project</p>
-          <h2 data-i18n="install.title">Get VibeLens</h2>
-          <p data-i18n="install.body">
-            Choose your way to install, then start shaping your project.
-          </p>
+          <p class="eyebrow" data-i18n="install.kicker">Get started</p>
+          <h2 data-i18n="install.title">Install VibeLens</h2>
+          <p data-i18n="install.body">Install the Skill, then describe your project in chat.</p>
         </div>
         <div class="install-options">
           <div class="install-cli" data-install-channel="cli">
             <h3>Skills CLI</h3>
-            <p data-i18n="install.cli">Run this command in your project.</p>
+            <p data-i18n="install.cli">In your project directory</p>
             <div class="install-command">
               <code id="install-command">npx skills add li-bruce/VibeLens --skill vibelens</code>
               <button id="copy-install" data-i18n="install.command.copy">Copy command</button>
@@ -263,8 +431,8 @@
         </div>
         <div class="install-start">
           <div>
-            <h3 data-i18n="install.start">Start your first conversation</h3>
-            <p data-i18n="install.invoke">In Codex, call $vibelens and describe your project.</p>
+            <h3 data-i18n="install.start">Start in Codex</h3>
+            <p data-i18n="install.invoke">Copy this into a chat and add your requirements.</p>
             <a
               id="usage-link"
               href="https://github.com/li-bruce/VibeLens/blob/main/docs/usage.en.md"

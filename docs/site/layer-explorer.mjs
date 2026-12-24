@@ -5,7 +5,8 @@ export function mountLayerExplorer(host, { locale, onLanguageChange }) {
   if (!host) return;
   let selected = 0,
     scene,
-    loading = false;
+    loading = false,
+    visible = false;
   const nav = host.querySelector("[data-layer-tabs]");
   const status = host.querySelector("[data-layer-status]");
   const buttons = layerContent.map((item, index) => {
@@ -40,7 +41,6 @@ export function mountLayerExplorer(host, { locale, onLanguageChange }) {
     selected = index;
     host.dataset.selectedLayer = layerContent[index].id;
     render();
-    scene?.select(index, locale() === "zh-CN" ? 1 : 0);
   }
   function render() {
     const language = locale() === "zh-CN" ? 1 : 0,
@@ -76,14 +76,15 @@ export function mountLayerExplorer(host, { locale, onLanguageChange }) {
   }
   const observer = new IntersectionObserver(
     async ([entry]) => {
-      scene?.visible(entry.isIntersecting);
+      visible = entry.isIntersecting;
+      scene?.visible(visible);
       if (!entry.isIntersecting || loading) return;
       loading = true;
       try {
-        const { layerScene } = await import("./layer-scene.mjs?rev=0.14.0");
+        const { layerScene } = await import("./layer-scene.mjs?rev=overview-1");
         scene = layerScene(host.querySelector("[data-layer-stage]"), layerContent, select);
         scene.select(selected, locale() === "zh-CN" ? 1 : 0);
-        scene.visible(entry.isIntersecting);
+        scene.visible(visible);
         host.dataset.webgl = "ready";
         status.hidden = true;
       } catch {
