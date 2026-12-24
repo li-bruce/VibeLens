@@ -7,10 +7,6 @@ import { preparedGraph } from "./case-prepared-graph.mjs";
 import { initialize, locale, onLanguageChange } from "./site-ui.mjs";
 import { loadForestRecord } from "./forest-data.mjs";
 
-const link = document.createElement("link");
-link.rel = "stylesheet";
-link.href = "forest.css";
-document.head.append(link);
 document.body.className = "forest-story";
 const main = document.getElementById("main");
 main.innerHTML = `<section class="forest-hero"><p>VibeLens</p><h1 id="forest-title"></h1><p id="forest-lead"></p></section>
@@ -316,6 +312,14 @@ initialize({
   "case.navigation": ["Walkthrough", "演示"],
   "case.install": ["Get VibeLens", "安装"],
 });
+
+// The browser may resolve the incoming fragment before the translated sections exist.
+// Align only on entry. Later language switches and data retries must preserve the reader's place.
+const entryChapter = forestScenes.find((item) => "#" + item.id === location.hash);
+if (entryChapter) {
+  $(entryChapter.id).scrollIntoView({ block: "start", behavior: "instant" });
+}
+
 async function load() {
   try {
     const responses = await Promise.all(

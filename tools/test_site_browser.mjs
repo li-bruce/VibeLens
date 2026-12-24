@@ -233,6 +233,24 @@ try {
     );
     await page.setViewportSize({ width: 1440, height: 1000 });
   }
+  // A matching URL and active graph alone can still leave the reader at the top.
+  for (const [language, chapter] of [["zh-CN", "drill"], ["en", "iterate"]]) {
+    await page.goto(base + "/?lang=" + language);
+    await page.locator('a[href*="demo.html"][href$="#' + chapter + '"]').first().click();
+    await page.waitForURL((url) => url.hash === "#" + chapter);
+    await page.waitForFunction((id) => {
+      const graph = document.querySelector("#forest-graph");
+      const heading = document.querySelector("#" + id + " h2")?.getBoundingClientRect();
+      if (!heading || graph?.dataset.ready !== "true") return false;
+      const view = graph.getBoundingClientRect();
+      const nav = document.querySelector(".forest-stages").getBoundingClientRect();
+      return document.body.dataset.forestScene === id &&
+        heading.top >= nav.bottom && heading.bottom <= innerHeight &&
+        view.top < innerHeight * 0.8 && view.bottom > nav.bottom;
+    }, chapter);
+    await page.screenshot({ path: path.join(output, language + "-" + chapter + ".png") });
+    checks.push(language + ": " + chapter + " opens with its heading and graph in view");
+  }
   await checkOverviewFilm(browser);
   await page.goto(base + "/practice.html?lang=zh-CN");
   await page.waitForURL(/demo\.html\?lang=zh-CN/);
