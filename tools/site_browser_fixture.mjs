@@ -16,7 +16,7 @@ export async function startSite() {
   const python = process.env.BO_PYTHON || (existsSync(local) ? local : "python");
   const processHandle = spawn(
     python,
-    ["-u", "-m", "http.server", "0", "--bind", "127.0.0.1", "--directory", "docs/site"],
+    ["-u", "tools/serve_site.py"],
     {
       cwd: root,
       windowsHide: true,
@@ -45,7 +45,7 @@ export async function startSite() {
       });
       processHandle.stdout.on("data", (chunk) => {
         stdout += chunk;
-        const port = /port (\d+)/.exec(stdout)?.[1];
+        const port = /http:\/\/127\.0\.0\.1:(\d+)\//.exec(stdout)?.[1];
         if (port) {
           clearTimeout(timeout);
           resolve("http://127.0.0.1:" + port);

@@ -13,11 +13,9 @@ LAYER_ORDER = [
     "business",
     "state",
     "rules",
-    "api",
-    "execution",
-    "operations",
-    "project",
-    "code",
+    "entry",
+    "structure",
+    "symbols",
     "data",
 ]
 
@@ -57,19 +55,19 @@ def main():
                     "document.querySelector('#layer-explorer').dataset.webgl === 'ready'"
                 )
                 tabs = host.get_by_role("tab")
-                assert tabs.count() == 9
+                assert tabs.count() == len(LAYER_ORDER)
                 order = tabs.evaluate_all("tabs => tabs.map(tab => tab.dataset.layer)")
                 assert order == LAYER_ORDER, order
                 descriptions = []
-                for index in range(9):
+                for index in range(len(LAYER_ORDER)):
                     tabs.nth(index).click()
                     assert tabs.nth(index).get_attribute("aria-selected") == "true"
                     descriptions.append(host.locator("h3").inner_text())
                     assert host.locator("[data-layer-body]").inner_text()
-                assert len(set(descriptions)) == 9
+                assert len(set(descriptions)) == len(LAYER_ORDER)
                 tabs.nth(0).click()
                 tabs.nth(0).press("End")
-                assert tabs.nth(8).get_attribute("aria-selected") == "true"
+                assert tabs.nth(len(LAYER_ORDER) - 1).get_attribute("aria-selected") == "true"
                 canvas = host.locator("canvas")
                 before = canvas.screenshot()
                 bounds = canvas.bounding_box()
@@ -103,7 +101,7 @@ def main():
                 checks.append(
                     {
                         "locale": language,
-                        "layers": 9,
+                        "layers": len(LAYER_ORDER),
                         "order": order,
                         "keyboard": True,
                         "real_webgl_orbit": True,
@@ -125,7 +123,7 @@ def main():
             + "\n",
             encoding="utf-8",
         )
-    print("PASS: nine bilingual layers, actual WebGL orbit, keyboard, mobile and reduced motion")
+    print("PASS: seven bilingual layers, actual WebGL orbit, keyboard, mobile and reduced motion")
 
 
 if __name__ == "__main__":
