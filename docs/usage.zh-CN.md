@@ -42,6 +42,25 @@ AI 会检查当前图和录制内容，遇到重名或多份可能的记录时�
 
 `/vibelens` 是 Skill 识别的文本前缀。客户端若拦截，可写 `$vibelens /vibelens …`。已有项目需要配套的观察器运行模块和查看器，接入方法见[对话控制说明](../skills/vibelens/references/conversation-controls.md)。
 
+## 把运行线索带回编程对话
+
+1. 在 2D 或 3D 视图中将回放暂停在可疑的一步。右键点击节点或连线，选择 **复制上下文…**。
+2. 选 **当前步骤** 查看这一步，或选 **时间轴选区（截至游标）** 查看一段记录。快照会排除游标之后的事件。没有录制时，也可以分享图结构。
+3. 先核对参数和批注，再选 **复制 Markdown**，把内容连同问题粘贴到编程对话中。需要留档时选 **下载 JSON**。[图上下文说明](features/graph-context-for-ai/README.md)
+
+## 导出项目与管理版本
+
+在已启用 VibeLens 的对话中使用以下指令。
+
+| 指令 | 用途 |
+| --- | --- |
+| `/vibelens export 路径` | 在原项目之外选择新目录。确认移除哪些观测代码、保留哪些业务状态逻辑，并对项目副本运行约定的业务测试。 |
+| `/vibelens version` | 查看项目所用版本和可用更新。启动时检查新版，结果缓存一天。 |
+| `/vibelens keep-version` | 为当前项目保留兼容的旧版本。 |
+| `/vibelens upgrade` | 先看改动，再决定是否升级。涉及项目数据迁移时，单独确认。 |
+
+导出时请让编程助手将自定义探针和动态别名纳入核对范围。交付目录中的 `VIBELENS_EXPORT.md` 说明如何安装和启动，`vibelens-export-report.json` 记录检查结果。[导出和升级说明](../skills/vibelens/references/project-lifecycle.md)
+
 ## 看懂运行图
 
 页面名称为 **VibeLens**，默认英文，接入后跟随开发对话的语言；在页面手动选择的语言优先。

@@ -15,11 +15,28 @@ import importlib.util
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "skills/vibelens/scripts")]
-from build_distribution import build
+from build_distribution import build, check_release_versions
 from bo_observer.control.scope import ControlScope
 
 
 class DistributionTests(unittest.TestCase):
+    def test_every_package_advertises_the_same_version_before_packaging(self):
+        # An example in the body must never make stale front matter look current.
+        header = b'---\nmetadata:\n  version: "1.2.3"\n---\n'
+        stale = header.replace(b"1.2.3", b"1.2.2") + b'version: "1.2.3"\n'
+        skill = {"SKILL.md": header, "scripts/bo_upgrade.py": b'RELEASE = "1.2.3"\n'}
+        catalog = {"SKILL.md": header}
+        check_release_versions("1.2.3", skill, catalog)
+        with self.assertRaisesRegex(ValueError, "Skill metadata"):
+            check_release_versions("1.2.3", {**skill, "SKILL.md": stale}, catalog)
+        with self.assertRaisesRegex(ValueError, "SkillHub metadata"):
+            check_release_versions("1.2.3", skill, {"SKILL.md": stale})
+        with self.assertRaisesRegex(ValueError, "Upgrade module"):
+            old = {**skill, "scripts/bo_upgrade.py": b'RELEASE = "1.2.2"\n'}
+            check_release_versions("1.2.3", old, catalog)
+        with self.assertRaisesRegex(ValueError, "release version"):
+            check_release_versions("../1.2.3", skill, catalog)
+
     def test_offline_package_adds_only_the_locked_assets(self):
         with tempfile.TemporaryDirectory(dir=ROOT / ".validation") as folder:
             output = Path(folder)
@@ -130,7 +147,9 @@ class DistributionTests(unittest.TestCase):
     def test_hosts_and_conversations_do_not_share_activation(self):
         with tempfile.TemporaryDirectory(dir=ROOT / ".validation") as folder:
             codex, harness = ControlScope(folder), ControlScope(folder, "deepseek-harness")
-            with patch.dict(os.environ, {"CODEX_THREAD_ID": "same-id"}):
+            # Replacing the Python mapping keeps child processes intact. On
+            # Windows, patch.dict clears empty Git config entries on restore.
+            with patch("os.environ", {**os.environ, "CODEX_THREAD_ID": "same-id"}):
                 old = codex.activate("$vibelens", "project")
                 expected = hashlib.sha256(
                     (str(Path(folder).resolve()) + "\0same-id").encode()

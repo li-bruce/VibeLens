@@ -40,6 +40,25 @@ Use the recording buttons in VibeLens to start and stop an interval before filte
 
 `/vibelens` is a skill-local text prefix. If the client intercepts it, use `$vibelens /vibelens …`. Existing applications need the matching observer runtime and viewer. See [conversation controls](../skills/vibelens/references/conversation-controls.md) for integration and supported operations.
 
+## Bring a finding into your coding conversation
+
+1. In the 2D or 3D viewer, pause the replay at an unexpected result. Right-click a node or connection and choose **Copy context…**.
+2. Use **Current step** for one event or **Timeline selection through cursor** for part of a run. Later events stay out of the snapshot. Without a recording you can still share the graph structure.
+3. Review the selected values and notes. Choose **Copy Markdown** and paste the result beside your question, or choose **Download JSON** for a file. [Graph context](features/graph-context-for-ai/README.md)
+
+## Export a project and manage updates
+
+Use these commands in a conversation where you have activated VibeLens.
+
+| Request | Effect |
+| --- | --- |
+| `/vibelens export PATH` | Prepare a separate project in a new directory outside the original. Review the observation hooks and required native state logic, then run the declared business tests on the copy. |
+| `/vibelens version` | Inspect the selected version and available release. Explicit startup checks for updates and caches the result for a day. |
+| `/vibelens keep-version` | Save a compatible version for this project. |
+| `/vibelens upgrade` | Review the changes before applying an upgrade. Approve any data migration separately. |
+
+For a delivery, ask the agent to include custom probes and dynamic aliases in the review. Open `VIBELENS_EXPORT.md` for installation and startup instructions, and `vibelens-export-report.json` for the recorded checks. [Export and upgrade guide](../skills/vibelens/references/project-lifecycle.md)
+
 ## Read the graph
 
 The viewer is named **VibeLens**. It starts in English and follows the language recorded

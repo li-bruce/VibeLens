@@ -20,7 +20,7 @@ keep its current provider. Artifact migration needs a separate, explicit decisio
 
 Implementation and targeted regressions are complete. The [review record](../../review/project-lifecycle-20261207/README.md)
 indexes failures, repairs, live release checks and the two example acceptances.
-This branch has not been released as a new stable version.
+The [v0.17.0 release notes](../../releases/v0.17.0.md) cover integration with the viewer and the distributed Skill.
 
 ## Boundaries
 

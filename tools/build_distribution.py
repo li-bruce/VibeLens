@@ -72,6 +72,29 @@ def write_npm_tarball(path, files):
                 archive.addfile(info, io.BytesIO(data))
 
 
+def check_release_versions(version, skill, catalog):
+    """Compare the actual package inputs before writing any release archive.
+
+    Harness names the artifacts. SkillHub has a separate bootstrap manifest, and
+    installed projects get their runtime version from the upgrade module. A
+    stale copy in either place would advertise a different version after setup.
+    """
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Use a release version, not a path or moving branch")
+    for name, files in (("Skill", skill), ("SkillHub", catalog)):
+        header = files["SKILL.md"].decode("utf-8-sig").splitlines()
+        if not header or header[0] != "---" or "---" not in header[1:]:
+            raise ValueError(f"{name} metadata missing")
+        fields = header[1 : header.index("---", 1)]
+        versions = [line.strip() for line in fields if line.strip().startswith("version:")]
+        if versions != [f'version: "{version}"']:
+            raise ValueError(f"{name} metadata and Harness version differ")
+    runtime = skill["scripts/bo_upgrade.py"].decode("utf-8-sig")
+    declarations = re.findall(r'^RELEASE\s*=\s*"([^"]+)"\s*$', runtime, re.MULTILINE)
+    if declarations != [version]:
+        raise ValueError("Upgrade module and Harness version differ")
+
+
 def build(output, *, offline=False):
     """Return artifact identities and exact source hashes for later verification."""
     output.mkdir(parents=True, exist_ok=True)
@@ -80,6 +103,8 @@ def build(output, *, offline=False):
     )
     version = manifest["version"]
     skill = owned_files("skills/vibelens")
+    catalog = owned_files("distributions/skillhub")
+    check_release_versions(version, skill, catalog)
     dependency_root = ROOT / "skills/vibelens/assets/stategraph-viewer"
     dependencies = locked_assets(dependency_root)
     # Never let a hydrated checkout accidentally enlarge the default packages.
@@ -88,10 +113,6 @@ def build(output, *, offline=False):
     for dependency in dependencies:
         skill.pop("assets/stategraph-viewer/" + dependency["name"], None)
     skill.pop("references/vendor/libavoid-sources.zip", None)
-    if f'version: "{version}"' not in skill["SKILL.md"].decode("utf-8"):
-        raise ValueError("Skill metadata and Harness version differ")
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        raise ValueError("Use a release version, not a path or moving branch")
     plugin = owned_files("plugins/deepseek-harness")
     # Only runtime, translations and consumer documentation enter the plugin.
     plugin = {
@@ -109,7 +130,6 @@ def build(output, *, offline=False):
     write_npm_tarball(plugin_path, plugin)
     # SkillHub accepts at most 200 files. Ship the complete archive as one local
     # resource with a small, checksummed bootstrap; do not omit runtime modules.
-    catalog = owned_files("distributions/skillhub")
     catalog.update(
         {
             # SkillHub drops nested binary archives during upload. This named

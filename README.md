@@ -33,7 +33,7 @@ Record an operation and replay its state and value changes. Keep the relevant ch
 
 [![A focused graph links the selected recipient, actor, delete operation and affected row count to the highlighted SQL source](docs/site/images/source-en.png)](https://liblog.vip/VibeLens/demo.html?lang=en#drill)
 
-Tell your coding agent what you found. VibeLens keeps the model, source mappings and checks alongside the change. Run it again and inspect the result.
+Pause at the step that needs a closer look. Select a node or connection in 2D or 3D and [preview the context](docs/features/graph-context-for-ai/README.md). Copy Markdown into your coding conversation or save the selection as JSON. The snapshot leaves out later events. After the agent edits the code, run the operation again and compare the result.
 
 [**Try the interactive walkthrough →**](https://liblog.vip/VibeLens/demo.html?lang=en)
 
@@ -60,7 +60,7 @@ Install the complete skill into your project:
 npx skills add li-bruce/VibeLens --skill vibelens
 ```
 
-The **v0.16.0** Skill ZIP includes the maintained runtime and viewer source. First use downloads the viewer resources, then reuses them locally. An [offline package](https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/vibelens-offline-v0.16.0.zip) is also available.
+The **v0.17.0** Skill ZIP includes the maintained runtime and viewer source. First use downloads the viewer resources, then reuses them locally. An [offline package](https://github.com/li-bruce/VibeLens/releases/download/v0.17.0/vibelens-offline-v0.17.0.zip) is also available.
 
 Start a project conversation with:
 
@@ -71,10 +71,10 @@ Show the business, state and rule graphs before we implement it.
 
 ### DeepSeek Harness
 
-Install the packaged plugin from the [v0.16.0 release](https://github.com/li-bruce/VibeLens/releases/tag/v0.16.0):
+Install the packaged plugin from the [v0.17.0 release](https://github.com/li-bruce/VibeLens/releases/tag/v0.17.0):
 
 ```bash
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/dsh-vibelens-0.16.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.17.0/dsh-vibelens-0.17.0.tgz
 ```
 
 Open that profile and start a conversation with `/vibelens` followed by your project idea. [Harness setup and tested compatibility](docs/deepseek-harness.md).
@@ -83,18 +83,19 @@ Open that profile and start a conversation with `/vibelens` followed by your pro
 
 Also available through [SkillHub](https://skillhub.cn/skills/indiv-skii/vibelens).
 
-## Built for inspection
+## Deliver a copy and choose when to upgrade
 
-In an active VibeLens conversation, use `/vibelens export PATH` to prepare and test
-an application copy with observation wiring removed. Required native state logic
-stays with the application. `/vibelens version`, `/vibelens upgrade` and
-`/vibelens keep-version` manage the project's selected provider. Updates are
-explained before confirmation; migration has its own review.
-[Project delivery and upgrades](skills/vibelens/references/project-lifecycle.md).
+- `/vibelens export PATH` creates a separate application copy, removes the observation hooks covered by the reviewed plan and runs the project's business checks. Required state logic stays in the application.
+- `/vibelens version` shows the project's version and available updates. VibeLens checks at startup and explains changes before asking for approval.
+- `/vibelens keep-version` saves your choice for this project. Use `/vibelens upgrade` when ready. Data migration requires separate confirmation.
+
+[Project delivery and upgrades](skills/vibelens/references/project-lifecycle.md)
+
+## Built for inspection
 
 The source is open. Reproducible examples and retained checks let you inspect the implementation as well as the interface.
 
-[Architecture & source guide](docs/source-guide.en.md) · [Supported capabilities](docs/capabilities.md) · [Validation records](docs/review/release-v0.16.0/README.md) · [Release notes](docs/releases/v0.16.0.md) · [Distribution](docs/distribution.md)
+[Architecture & source guide](docs/source-guide.en.md) · [Supported capabilities](docs/capabilities.md) · [Validation records](docs/review/release-v0.17.0/README.md) · [Release notes](docs/releases/v0.17.0.md) · [Distribution](docs/distribution.md)
 
 [MIT](LICENSE) · [Third-party licenses](THIRD_PARTY_NOTICES.md)
 

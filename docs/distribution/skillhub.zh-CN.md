@@ -22,7 +22,7 @@ VibeLens 通过对话构建相互关联的**业务网、状态网和规则网**�
 
 [![自定义视图将接收者、操作者、删除操作与影响行数连接到高亮的 SQL 源码](https://raw.githubusercontent.com/li-bruce/VibeLens/main/docs/site/images/source-zh-CN.png)](https://liblog.vip/VibeLens/demo.html?lang=zh-CN#drill)
 
-把发现的问题告诉 coding agent。修改过程中，VibeLens 同步维护模型、源码映射和检查。再次运行，查看修改后的实际结果。
+回放到可疑的一步，在 2D 或 3D 图中选中节点或连线，[预览相关信息](https://github.com/li-bruce/VibeLens/blob/main/docs/features/graph-context-for-ai/README.md)。复制 Markdown 发给编程助手，或下载 JSON 留作记录。快照只包含截至这一步的运行信息。修改后，再执行同一操作，对照结果。
 
 [**体验交互演示 →**](https://liblog.vip/VibeLens/demo.html?lang=zh-CN)
 
@@ -49,7 +49,7 @@ VibeLens 通过对话构建相互关联的**业务网、状态网和规则网**�
 npx skills add li-bruce/VibeLens --skill vibelens
 ```
 
-**v0.15.0** 的 SkillHub 安装包约 **0.91 MB**。首次使用时下载查看器资源，后续直接复用；离线环境可使用 GitHub 上的[完整安装包](https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/vibelens-offline-v0.15.0.zip)。
+**v0.17.0** 首次使用时下载查看器资源，后续直接复用。离线环境可使用 GitHub 上的[完整安装包](https://github.com/li-bruce/VibeLens/releases/download/v0.17.0/vibelens-offline-v0.17.0.zip)。
 
 在项目对话中输入：
 
@@ -60,20 +60,28 @@ npx skills add li-bruce/VibeLens --skill vibelens
 
 ### DeepSeek Harness
 
-安装 [v0.15.0 中的插件包](https://github.com/li-bruce/VibeLens/releases/tag/v0.15.0)：
+安装 [v0.17.0 中的插件包](https://github.com/li-bruce/VibeLens/releases/tag/v0.17.0)：
 
 ```bash
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.15.0/dsh-vibelens-0.15.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.17.0/dsh-vibelens-0.17.0.tgz
 ```
 
 打开该 profile，在对话中以 `/vibelens` 开头描述项目。[Harness 安装与已测试兼容范围](https://github.com/li-bruce/VibeLens/blob/main/docs/deepseek-harness.md)。
 
 **Python · Node.js · React · Vue**，界面支持中英文切换。共享观察器使用 Python 3.11+，项目沿用原生语言。[安装、依赖与固定版本下载](https://github.com/li-bruce/VibeLens/blob/main/docs/usage.zh-CN.md)。
 
+## 导出项目，按需升级
+
+- `/vibelens export 路径` 在新目录生成项目副本，按确认过的方案移除观测代码，保留业务所需的状态逻辑，并运行项目的业务测试。
+- `/vibelens version` 查看项目版本和可用更新。启动时会检查新版，先说明变化，等你确认后再升级。
+- `/vibelens keep-version` 为当前项目保留旧版。以后可用 `/vibelens upgrade` 升级，涉及数据迁移时另行确认。
+
+[项目导出与升级说明](https://github.com/li-bruce/VibeLens/blob/main/skills/vibelens/references/project-lifecycle.md)
+
 ## 从界面到源码，都可以查看
 
 完整源码、可运行示例和保留的检查材料，帮助你了解工具本身的实现与验证情况。
 
-[源码结构](https://github.com/li-bruce/VibeLens/blob/main/docs/source-guide.zh-CN.md) · [功能支持](https://github.com/li-bruce/VibeLens/blob/main/docs/capabilities.md) · [验收记录](https://github.com/li-bruce/VibeLens/blob/main/docs/review/release-v0.15.0/README.md) · [更新说明](https://github.com/li-bruce/VibeLens/blob/main/docs/releases/v0.15.0.md) · [发布渠道](https://github.com/li-bruce/VibeLens/blob/main/docs/distribution.md)
+[源码结构](https://github.com/li-bruce/VibeLens/blob/main/docs/source-guide.zh-CN.md) · [功能支持](https://github.com/li-bruce/VibeLens/blob/main/docs/capabilities.md) · [验收记录](https://github.com/li-bruce/VibeLens/blob/main/docs/review/release-v0.17.0/README.md) · [更新说明](https://github.com/li-bruce/VibeLens/blob/main/docs/releases/v0.17.0.md) · [发布渠道](https://github.com/li-bruce/VibeLens/blob/main/docs/distribution.md)
 
 [MIT 开源协议](https://github.com/li-bruce/VibeLens/blob/main/LICENSE) · [第三方许可](https://github.com/li-bruce/VibeLens/blob/main/THIRD_PARTY_NOTICES.md)

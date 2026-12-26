@@ -9,7 +9,7 @@ Install that Harness version first, then add the prebuilt plugin to your profile
 
 ```sh
 npm install -g @deepseek-ai/dsh@0.2.2-rc.1
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/dsh-vibelens-0.16.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.17.0/dsh-vibelens-0.17.0.tgz
 dsh web
 ```
 
@@ -33,6 +33,12 @@ Continue development in ordinary language. To change a view:
 ```text
 /vibelens Focus on revoking access and the next download. Show decisions and parameters.
 ```
+
+Select a node or connection in the viewer to [preview its context](features/graph-context-for-ai/README.md).
+Paste the Markdown into your next Harness request or download the JSON for review.
+Use `/vibelens export PATH` to prepare an application copy. Check the project's
+version with `/vibelens version`, then choose `/vibelens upgrade` or
+`/vibelens keep-version`. [Delivery and upgrade details](../skills/vibelens/references/project-lifecycle.md).
 
 ## Host integration
 
@@ -58,14 +64,14 @@ dsh plugin --profile web remove dsh-vibelens
 ```sh
 python tools/build_distribution.py
 mkdir -p .validation/harness-package
-tar -xzf .validation/distribution/dsh-vibelens-0.16.0.tgz -C .validation/harness-package
+tar -xzf .validation/distribution/dsh-vibelens-0.17.0.tgz -C .validation/harness-package
 npm ci --prefix tools/harness-tests
 node tools/harness-tests/test.mjs
 ```
 
 [Original host compatibility evidence](review/harness-distribution-20261105/README.md)
 records the initial host, install, invocation and resource-loading results.
-[Current release verification](review/release-v0.16.0/README.md) records this package's
+[Current release verification](review/release-v0.17.0/README.md) records this package's
 checks. Compatibility is pinned
 because Harness's developer-preview APIs can change between releases.
 

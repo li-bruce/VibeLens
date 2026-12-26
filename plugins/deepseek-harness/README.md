@@ -33,7 +33,7 @@ Record an operation and replay its state and value changes. Keep the relevant ch
 
 [![A focused graph connects observed values to highlighted source](https://raw.githubusercontent.com/li-bruce/VibeLens/main/docs/site/images/source-en.png)](https://liblog.vip/VibeLens/demo.html?lang=en#drill)
 
-Tell your coding agent what you found. VibeLens keeps the model, source mappings and checks alongside the change. Run it again and inspect the result.
+Pause at the step that needs a closer look. Select a node or connection in 2D or 3D and [preview the context](https://github.com/li-bruce/VibeLens/blob/main/docs/features/graph-context-for-ai/README.md). Copy Markdown into your coding conversation or save the selection as JSON. The snapshot leaves out later events. After the agent edits the code, run the operation again and compare the result.
 
 [**Explore the interactive story →**](https://liblog.vip/VibeLens/demo.html?lang=en)
 
@@ -50,16 +50,24 @@ Tell your coding agent what you found. VibeLens keeps the model, source mappings
 
 Switch between **2D and 3D**, expand a region, filter relationships, and keep your layout and annotations as the code evolves. Live observation, recording and replay share the same graph.
 
+## Deliver a copy and choose when to upgrade
+
+- `/vibelens export PATH` creates a separate application copy, removes the observation hooks covered by the reviewed plan and runs the project's business checks. Required state logic stays in the application.
+- `/vibelens version` shows the project's version and available updates. VibeLens checks at startup and explains changes before asking for approval.
+- `/vibelens keep-version` saves your choice for this project. Use `/vibelens upgrade` when ready. Data migration requires separate confirmation.
+
+[Project delivery and upgrades](https://github.com/li-bruce/VibeLens/blob/main/skills/vibelens/references/project-lifecycle.md)
+
 ## Install for DeepSeek Harness
 
 ```sh
-dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.16.0/dsh-vibelens-0.16.0.tgz
+dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/download/v0.17.0/dsh-vibelens-0.17.0.tgz
 ```
 
 Tested host: DeepSeek Harness **0.2.2-rc.1**, Node.js **24.9+**. Python **3.11+** runs the shared observer.
 
 Start with `/vibelens` followed by your project idea. The plugin registers a user-invoked skill with complete resources. [Setup, compatibility and checks](https://github.com/li-bruce/VibeLens/blob/main/docs/deepseek-harness.md).
 
-The **v0.16.0** plugin includes the Skill and its host integration. First use downloads verified viewer resources from a CDN, with GitHub as a fallback. Later launches reuse the local cache. Viewer libraries stay in the local debugging tool; your application keeps its native state and probe adapters.
+The **v0.17.0** plugin includes the Skill and its host integration. First use downloads verified viewer resources from a CDN, with GitHub as a fallback. Later launches reuse the local cache. Viewer libraries stay in the local debugging tool; your application keeps its native state and probe adapters.
 
 [MIT](https://github.com/li-bruce/VibeLens/blob/main/LICENSE) · [Third-party licenses](https://github.com/li-bruce/VibeLens/blob/main/THIRD_PARTY_NOTICES.md)

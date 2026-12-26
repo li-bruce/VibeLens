@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.17.0 — 2026-12-26
+
+- Preview selected nodes and connections in 2D or 3D. Copy Markdown into a
+  coding conversation or download JSON. Replay snapshots respect the current
+  cursor, including when a selected range extends beyond it.
+- Prepare a separate application copy with `/vibelens export PATH`. Review the
+  removal plan, retain native state logic and run the declared business checks.
+- Check for stable versions at explicit startup. Keep the current version per
+  project, or review the change before upgrading. Confirm any data migration
+  separately.
+- Explore the new bilingual introduction with a 15-second film, an interactive
+  seven-layer model, recorded calls, a timeline and a graph comparison.
+
+[Release notes](docs/releases/v0.17.0.md) ·
+[Verification](docs/review/release-v0.17.0/README.md)
+
 ## 0.16.0 — 2026-12-03
 
 - Connect guided model construction, behavior contracts, native bindings and
