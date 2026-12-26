@@ -71,3 +71,20 @@ The trial used a candidate built before the final formatting pass. Comparing all
 498 package members showed a single changed file, the comment placement in
 `recording.js`. The browser, graph snapshot, lifecycle and package checks ran
 again on the formatted source.
+
+## Managed examples
+
+The first verification during synchronization reported different symbol, file,
+scope and binding inventories. Both prior indexes matched the later standalone
+rescans. The initial cause was not isolated. After freezing the Skill sources,
+the team synchronized the managed files again, sealed the ownership declarations
+and repeated the full index checks with the optional code cache enabled.
+
+| Project | Indexed nodes | Indexed edges |
+| --- | ---: | ---: |
+| Delivery | 378 | 517 |
+| Team archive | 697 | 958 |
+
+`tools/check_package.py` matched 284 copied runtime modules. Use
+`python tools/check_release_export.py` to validate the frozen reviews in a
+fresh Git export without regenerating or approving the examples.
