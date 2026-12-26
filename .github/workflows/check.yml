@@ -222,6 +222,8 @@ jobs:
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
         env:
           BO_TIMELINE_EVIDENCE: .validation/timeline-performance
+      - run: node tools/test_context_panel_browser.mjs
+        if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
       - run: node tools/test_graph_names_browser.mjs
         if: ${{ !cancelled() && steps.browser-ready.conclusion == 'success' }}
         env:
@@ -259,6 +261,7 @@ jobs:
           name: recording-timeline-browser
           include-hidden-files: true
           path: |
+            .validation/hand-off/browser
             .validation/timeline-*
             .validation/replay-workspace
             .validation/semantic-names-*

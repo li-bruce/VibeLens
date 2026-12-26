@@ -164,6 +164,7 @@ def main():
     subprocess.run(["node", "tools/test_recording_timeline.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_graph_names.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_trace_lifecycles.mjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tools/test_context_snapshot.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_trace_context.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_trace_executions.mjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tools/test_trace_delivery_clocks.mjs"], cwd=ROOT, check=True)
