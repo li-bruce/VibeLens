@@ -16,9 +16,9 @@ export function timeline(recording) {
   ].sort((a, b) =>
     a.stream_id && a.stream_id === b.stream_id
       ? a.seq - b.seq
-      // Independent collectors do not share a sequence counter. Stable sorting
-      // retains the recorded order when their wall clocks tie.
-      : millis(a.observed_at) - millis(b.observed_at),
+      : // Independent collectors do not share a sequence counter. Stable sorting
+        // retains the recorded order when their wall clocks tie.
+        millis(a.observed_at) - millis(b.observed_at),
   );
   return [
     { kind: "start", id: "start", observed_at: recording.started_at },
