@@ -85,6 +85,8 @@ dsh plugin --profile web add https://github.com/li-bruce/VibeLens/releases/downl
 
 ## 从界面到源码，都可以查看
 
+在已启用 VibeLens 的对话中，使用 `/vibelens export 路径`，生成移除观测代码并通过业务测试的项目副本，保留业务必需的原生状态逻辑。使用 `/vibelens version` 检查版本，`/vibelens upgrade` 升级，`/vibelens keep-version` 保存保留旧版的选择。升级前会说明变化并等待确认；涉及数据迁移时单独确认。[项目交付与升级说明](skills/vibelens/references/project-lifecycle.md)。
+
 完整源码、可运行示例和保留的检查材料，帮助你了解工具本身的实现与验证情况。
 
 [源码结构](docs/source-guide.zh-CN.md) · [功能支持](docs/capabilities.md) · [验收记录](docs/review/release-v0.16.0/README.md) · [更新说明](docs/releases/v0.16.0.md) · [发布渠道](docs/distribution.md)

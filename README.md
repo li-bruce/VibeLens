@@ -85,6 +85,13 @@ Also available through [SkillHub](https://skillhub.cn/skills/indiv-skii/vibelens
 
 ## Built for inspection
 
+In an active VibeLens conversation, use `/vibelens export PATH` to prepare and test
+an application copy with observation wiring removed. Required native state logic
+stays with the application. `/vibelens version`, `/vibelens upgrade` and
+`/vibelens keep-version` manage the project's selected provider. Updates are
+explained before confirmation; migration has its own review.
+[Project delivery and upgrades](skills/vibelens/references/project-lifecycle.md).
+
 The source is open. Reproducible examples and retained checks let you inspect the implementation as well as the interface.
 
 [Architecture & source guide](docs/source-guide.en.md) · [Supported capabilities](docs/capabilities.md) · [Validation records](docs/review/release-v0.16.0/README.md) · [Release notes](docs/releases/v0.16.0.md) · [Distribution](docs/distribution.md)

@@ -135,6 +135,12 @@ def main(argv=None):
                 "session": value["session"],
                 "graph_url": base + "/graph?vl_session=" + value["session"],
             }
+            # An explicit graph activation also checks releases. It never applies
+            # an update; the lifecycle entrypoint owns review and migration.
+            from ..delivery.provider_versions import status as version_status
+            from ..delivery.integration import canonical_scripts
+
+            result["version_check"] = version_status(scope.root, canonical_scripts().parent)
         else:
             active = scope.authorized(args.message, args.conversation)
             if args.command == "status":
