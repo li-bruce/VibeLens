@@ -422,6 +422,15 @@
             <div role="separator"></div>
             <button id="edge-hide" role="menuitem">Hide relation</button>
           </div>
+          <div role="separator"></div>
+          <button
+            id="context-open"
+            role="menuitem"
+            aria-haspopup="dialog"
+            aria-controls="context-dialog"
+          >
+            Copy context…
+          </button>
         </section>
         <aside id="legend-panel" aria-label="Legend">
           <span id="legend-mode">2D</span>
@@ -440,6 +449,37 @@
     </div>
     <section id="recording-timeline" hidden aria-label="Execution timeline"></section>
     <section id="analysis-trace-panel" hidden aria-label="Model counterexample"></section>
+    <dialog id="context-dialog" aria-labelledby="context-title" aria-describedby="context-review">
+      <div class="context-heading">
+        <h2 id="context-title">Graph context</h2>
+        <button id="context-close" aria-label="Close context preview" autofocus>×</button>
+      </div>
+      <div class="context-options">
+        <span id="context-scope"></span>
+        <select id="context-time" aria-label="Recording scope">
+          <option value="step">Current step</option>
+          <option value="range">Timeline selection through cursor</option>
+        </select>
+        <label><input id="context-children" type="checkbox" /> Include descendants</label>
+      </div>
+      <div class="context-switch" role="group" aria-label="Preview format">
+        <button id="context-markdown" aria-pressed="true">Markdown</button>
+        <button id="context-json" aria-pressed="false">JSON</button>
+        <span id="context-counts"></span>
+      </div>
+      <textarea
+        id="context-preview"
+        aria-label="Context preview"
+        readonly
+        spellcheck="false"
+      ></textarea>
+      <p id="context-review">Review values and notes before sharing. This preview stays local.</p>
+      <div class="context-actions">
+        <span id="context-status" role="status"></span>
+        <button id="context-download">Download JSON</button>
+        <button id="context-copy">Copy Markdown</button>
+      </div>
+    </dialog>
     <footer>
       <span id="replay-note"></span>
       <span id="selection">Right-click a node or edge for actions.</span
