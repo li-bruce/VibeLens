@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import uuid
 
 from .lifecycle_io import digest, inside, seal, unseal, write
@@ -108,6 +109,8 @@ def transformed(root, recipe, files):
     if set(remove) & set(keep):
         raise ValueError("Native business execution cannot be removed")
     output = {name: inside(root, name).read_bytes() for name in files if name not in remove}
+    if not output:
+        raise ValueError("Export must retain application files")
     edited = set()
     for edit in recipe.get("edits", []):
         name = edit["path"]
@@ -236,6 +239,26 @@ def run_tests(directory, commands, timeout=120):
     return results
 
 
+def tested_copy(directory, output, proposal):
+    """Test disposable inputs. Never publish test caches, builds or transient secrets."""
+    with tempfile.TemporaryDirectory(prefix=".vibelens-test-", dir=directory) as name:
+        scratch = Path(name)
+        for relative, data in output.items():
+            write(inside(scratch, relative), data)
+        results = run_tests(scratch, proposal["recipe"]["tests"])
+        if not results or any(result["exit_code"] != 0 for result in results):
+            return results
+        for relative, expected in proposal["outputs"].items():
+            tested = inside(scratch, relative)
+            if not tested.is_file() or digest(tested.read_bytes()) != expected:
+                raise ValueError("Business tests modified exported source: " + relative)
+        # Output can contain temporary paths, configuration or application data.
+        # Publish only approved command names and exit codes on success.
+        return [
+            {"command": result["command"], "exit_code": result["exit_code"]} for result in results
+        ]
+
+
 def apply(root, proposal):
     """Publish only after tests and a second source/recipe check; retain failed copies."""
     unseal(proposal, SCHEMA)
@@ -258,15 +281,23 @@ def apply(root, proposal):
     }
     try:
         output = transformed(root, proposal["recipe"], proposal["inputs"])
+        if {name: digest(data) for name, data in output.items()} != proposal["outputs"]:
+            raise ValueError("Export inputs changed while preparing the business tests")
         for name, data in output.items():
             write(inside(stage, name), data)
-        results = run_tests(stage, proposal["recipe"]["tests"])
+        results = tested_copy(destination.parent, output, proposal)
         report["tests"] = results
         if not results or any(result["exit_code"] != 0 for result in results):
             raise ValueError("Exported business tests failed")
         if inventory(root, proposal["recipe"]) != proposal["inputs"]:
             raise ValueError("Source changed while tests were running")
-        # Tests may create output, but cannot rewrite source to make stripping pass.
+        # A concurrent change must not add files to the pending delivery.
+        if {
+            path.relative_to(stage).as_posix()
+            for path in stage.rglob("*")
+            if not path.is_dir() or path.is_symlink()
+        } != set(proposal["outputs"]):
+            raise ValueError("Export file inventory changed during validation")
         if any(
             not inside(stage, name).is_file()
             or digest(inside(stage, name).read_bytes()) != expected

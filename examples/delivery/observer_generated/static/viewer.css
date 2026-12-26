@@ -300,6 +300,93 @@ canvas {
   background: var(--line);
   margin: 4px 5px;
 }
+#context-dialog {
+  width: min(760px, calc(100vw - 64px));
+  padding: 20px;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 20px 64px #142f5533;
+}
+#context-dialog::backdrop {
+  background: #152d4759;
+}
+.context-heading,
+.context-actions,
+.context-switch,
+.context-options,
+.context-options label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.context-heading,
+.context-switch,
+.context-options {
+  margin-bottom: 12px;
+}
+#context-title {
+  margin: 0 auto 0 0;
+  font-size: 17px;
+}
+#context-close {
+  line-height: 1;
+  font-size: 18px;
+  border-color: transparent;
+}
+#context-scope,
+#context-status {
+  margin-right: auto;
+}
+.context-options label {
+  gap: 3px;
+  cursor: pointer;
+}
+.context-switch {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#context-counts {
+  margin-left: auto;
+}
+#context-counts,
+#context-review {
+  color: #54687d;
+  font-size: 12px;
+}
+#context-preview {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 46vh, 510px);
+  padding: 12px 14px;
+  resize: vertical;
+  background: #f6f8fb;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font:
+    12px / 1.6 Consolas,
+    "Microsoft YaHei",
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#context-copy {
+  background: var(--focus);
+  border-color: var(--focus);
+  color: white;
+}
+#context-copy:hover:enabled {
+  background: #2858a7;
+}
+#context-status {
+  color: #215582;
+  overflow-wrap: anywhere;
+}
+#context-status[data-error="true"] {
+  color: #ab2e36;
+}
 #hierarchy-path {
   position: absolute;
   top: 58px;

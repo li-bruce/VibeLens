@@ -24,6 +24,7 @@ import { parentEvent } from "./trace-evidence.js";
 import { RecordingTimeline, cleanTimeline } from "./recording-timeline.js";
 import { renderEdgeDetail } from "./edge-panel.js";
 import { createDetailPanel } from "./detail-panel.js";
+import { mountContextPanel } from "./context-panel.js";
 import { LayerRuler } from "./layer-ruler.js";
 import { cleanRoute } from "./edge-routing.js";
 import { cleanReplaySelection, selectedReplayPlan, nextReplayIndex } from "./replay-selection.js";
@@ -341,6 +342,20 @@ for (const row of [
 ])
   replayDockObserver.observe(row);
 const contextMenu = createContextMenu($("graph-menu"));
+// Capture the inspected frame, not the newest live response or the visible step number.
+mountContextPanel($("context-dialog"), $("context-open"), () => ({
+  data: view,
+  graph,
+  preferences,
+  nodeIds: selected ? (selectedNodes.has(selected) ? [...selectedNodes] : [selected]) : [],
+  edge: selectedEdge ? renderedEdges.find((item) => hasRelationId(item, selectedEdge)) : null,
+  recording,
+  cursor: recording ? replayIndex : null,
+  position: $("replay-position").value,
+  items: replayItems,
+  selection: recording ? replaySelection() : null,
+  timeline: recordingTimeline,
+}));
 $("language").value = locale();
 $("language").addEventListener("change", async (event) => {
   event.target.disabled = true;
@@ -433,7 +448,7 @@ function updateSpatial() {
       },
       onLayer: (id) => changeLayers([id]),
       onMenu: (hit, x, y) => {
-        select(hit?.id || hit?.region || null);
+        select(hit?.id || hit?.region || null, { preserve: true });
         if (hit?.edge) selectedEdge = hit.edge.id;
         openSelectionMenu(x, y);
       },
@@ -1426,6 +1441,8 @@ function openSelectionMenu(x, y, target = $("viewport")) {
   const box = graph?.byId.get(selected);
   const edge = renderedEdges.find((item) => hasRelationId(item, selectedEdge));
   if (!box && !edge) return;
+  // A menu action must refer to the step the user clicked, even during playback.
+  if (recording && playTimer) stopPlayback(true);
   updateActions();
   const title = box
     ? displayName(box.node, preferences)
@@ -1443,7 +1460,7 @@ $("viewport").addEventListener("contextmenu", (event) => {
   if (!id && !edge) return;
   event.preventDefault();
   contextMenu.close();
-  select(id || null);
+  select(id || null, { preserve: true });
   if (edge && !id) selectedEdge = edge.id;
   openSelectionMenu(
     event.clientX,
@@ -1676,7 +1693,7 @@ $("viewport").addEventListener("keydown", (e) => {
     e.preventDefault();
     const node = e.target.closest("[data-node-id]");
     const edge = e.target.closest("[data-edge-id]");
-    if (node) select(node.dataset.nodeId);
+    if (node) select(node.dataset.nodeId, { preserve: true });
     if (edge) {
       select(null);
       selectedEdge = edge.dataset.edgeId;
