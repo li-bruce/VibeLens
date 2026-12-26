@@ -22,6 +22,28 @@ from bo_observer.delivery import integration, management
 from bo_observer.delivery import project_upgrades as upgrades
 from bo_observer.delivery import provider_versions as versions
 from bo_observer.delivery.lifecycle_io import digest, read, write, seal
+from bo_observer.control.scope import ControlScope
+
+
+def manage(root, command, message, *args, who="one", host="test"):
+    """Run the installed entrypoint and capture the same JSON a coding agent sees."""
+    with patch("sys.stdout", new_callable=io.StringIO) as output:
+        code = management.main(
+            [
+                command,
+                "--root",
+                str(root),
+                "--host",
+                host,
+                "--conversation",
+                who,
+                "--message",
+                message,
+                "--offline",
+                *args,
+            ]
+        )
+    return code, json.loads(output.getvalue())
 
 
 class ExportTests(unittest.TestCase):
@@ -240,6 +262,78 @@ assert.throws(() => engine.step("pending", "start", {slots:-1}));
         self.assertFalse(result["valid"])
         self.assertIn("modified exported source", result["error"])
 
+    def test_export_only_delivers_reviewed_files_even_when_tests_generate_files(self):
+        recipe = self.fixture()
+        write(
+            self.root / "test_app.py",
+            b"""from pathlib import Path
+from app import upload
+assert upload() == "shared"
+Path(".env").write_text("fixture-only")
+Path("generated.py").write_text("print('extra build output')")
+Path("node_modules").mkdir()
+Path("node_modules/temporary.js").write_text("console.log('dependency')")
+print("test-only output")
+""",
+        )
+        plan = export.plan(self.root, recipe, self.out)
+        report = export.apply(self.root, plan)
+        self.assertTrue(report["valid"], report)
+        delivered = {p.relative_to(self.out).as_posix() for p in self.out.rglob("*") if p.is_file()}
+        self.assertEqual(delivered, set(plan["outputs"]) | export.RESERVED)
+        self.assertNotIn("test-only output", (self.out / "vibelens-export-report.json").read_text())
+
+    def test_export_requires_matching_request_output_and_original_review_session(self):
+        recipe = self.fixture()
+        write(self.root / "recipe.json", recipe)
+        for who in ("one", "two"):
+            management.session(self.root, "test", who, "/vibelens start", startup=True)
+        plan = ["--plan-file", ".stategraph/toolchain/plans/review.json"]
+        options = [*plan, "--recipe", str(self.root / "recipe.json"), "--out", str(self.out)]
+        request = f'/vibelens export "{self.out}"'
+        for message in ("/vibelens version", request + ".other"):
+            code, result = manage(self.root, "export-plan", message, *options)
+            self.assertEqual(code, 1, result)
+        code, result = manage(self.root, "export-plan", request, *options)
+        self.assertEqual(code, 0, result)
+        for who, message in (
+            ("two", request),
+            ("one", "/vibelens version"),
+            ("one", request + ".other"),
+        ):
+            code, result = manage(self.root, "export-apply", message, *plan, who=who)
+            self.assertEqual(code, 1, result)
+            self.assertFalse(self.out.exists())
+        code, result = manage(self.root, "export-apply", request, *plan)
+        self.assertEqual(code, 0, result)
+        self.assertTrue(self.out.exists())
+
+    def test_end_control_invalidates_lifecycle_and_previously_reviewed_plans(self):
+        scope = ControlScope(self.root, "test")
+        scope.activate("/vibelens start", "demo", "one")
+        management.session(self.root, "test", "one", "/vibelens start", startup=True)
+        write(self.root / "recipe.json", self.fixture())
+        plan = ["--plan-file", ".stategraph/toolchain/plans/review.json"]
+        request = f"/vibelens export {self.out}"
+        code, result = manage(
+            self.root,
+            "export-plan",
+            request,
+            *plan,
+            "--recipe",
+            str(self.root / "recipe.json"),
+            "--out",
+            str(self.out),
+        )
+        self.assertEqual(code, 0, result)
+        scope.end("/vibelens end", "one")
+        with self.assertRaises(ValueError):
+            management.session(self.root, "test", "one", "/vibelens version")
+        management.session(self.root, "test", "one", "/vibelens start", startup=True)
+        code, result = manage(self.root, "export-apply", request, *plan)
+        self.assertEqual(code, 1, result)
+        self.assertFalse(self.out.exists())
+
     def test_output_path_and_secrets_boundary(self):
         recipe = self.fixture()
         for destination in (self.root / "export", self.base, self.root):
@@ -265,20 +359,28 @@ assert.throws(() => engine.step("pending", "start", {slots:-1}));
 class ProviderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        (ROOT / ".validation").mkdir(exist_ok=True)
         cls.folder = tempfile.TemporaryDirectory(dir=ROOT / ".validation")
         cls.addClassCleanup(cls.folder.cleanup)
         cls.cache = Path(cls.folder.name) / "cache"
         cls.old = Path(versions.retain(SKILL, cls.cache)["path"])
+        cls.current_version = versions.identity(cls.old)["version"]
+        major, minor, patch_number = versions.version(cls.current_version)
+        cls.next_version = f"{major}.{minor}.{patch_number + 1}"
         cls.new = Path(cls.folder.name) / "candidate"
         shutil.copytree(cls.old, cls.new)
         path = cls.new / "SKILL.md"
         path.write_text(
-            path.read_text(encoding="utf-8").replace('version: "0.16.0"', 'version: "0.16.1"'),
+            path.read_text(encoding="utf-8").replace(
+                f'version: "{cls.current_version}"', f'version: "{cls.next_version}"'
+            ),
             encoding="utf-8",
         )
         runtime = cls.new / "scripts/bo_upgrade.py"
         runtime.write_text(
-            runtime.read_text(encoding="utf-8").replace('RELEASE = "0.16.0"', 'RELEASE = "0.16.1"'),
+            runtime.read_text(encoding="utf-8").replace(
+                f'RELEASE = "{cls.current_version}"', f'RELEASE = "{cls.next_version}"'
+            ),
             encoding="utf-8",
         )
         probe = cls.new / "scripts/bo_observer/adapters/python/bo_capture.py"
@@ -298,7 +400,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(versions.selected(self.root, self.new), result["provider"])
         other = self.root / "other"
         other.mkdir()
-        self.assertEqual(versions.selected(other, self.new)["version"], "0.16.1")
+        self.assertEqual(versions.selected(other, self.new)["version"], self.next_version)
 
     def test_parser_environment_shares_only_identical_dependency_lock(self):
         environment = versions.tool_environment(self.old, SKILL)
@@ -319,7 +421,7 @@ class ProviderTests(unittest.TestCase):
         )
         self.assertTrue(result["valid"])
         self.assertEqual(
-            read(self.root / "bo_stategraph/runtime-version.json")["release"], "0.16.1"
+            read(self.root / "bo_stategraph/runtime-version.json")["release"], self.next_version
         )
 
     def test_offline_is_unknown_and_does_not_rewrite_project(self):
@@ -328,7 +430,8 @@ class ProviderTests(unittest.TestCase):
         self.assertFalse(report["prompt"])
         self.assertEqual(list(self.root.iterdir()), [])
 
-    def release(self, number="0.16.1"):
+    def release(self, number=None):
+        number = number or self.next_version
         base = "https://github.com/li-bruce/VibeLens/releases/download/v" + number + "/"
         return {
             "tag_name": "v" + number,
@@ -355,7 +458,7 @@ class ProviderTests(unittest.TestCase):
     def test_network_error_retains_provider_and_does_not_claim_latest(self):
         with patch.object(versions, "fetch", side_effect=OSError("offline")):
             result = versions.status(self.root, self.old)
-        self.assertEqual(result["provider"]["version"], "0.16.0")
+        self.assertEqual(result["provider"]["version"], self.current_version)
         self.assertIsNone(result["update_available"])
 
     def test_upgrade_requires_confirmation_then_updates_real_native_adapter(self):
@@ -371,7 +474,7 @@ class ProviderTests(unittest.TestCase):
         )
         self.assertTrue(result["valid"])
         self.assertEqual(result["acceptance"], "pending")
-        self.assertEqual(versions.selected(self.root, self.old)["version"], "0.16.1")
+        self.assertEqual(versions.selected(self.root, self.old)["version"], self.next_version)
         self.assertIn(
             b"Candidate release", (self.root / "bo_stategraph/bo_capture.py").read_bytes()
         )
@@ -469,8 +572,8 @@ class ProviderTests(unittest.TestCase):
 
     def test_release_archive_hash_inventory_and_path_checks(self):
         files = {
-            "SKILL.md": b'metadata:\n  version: "0.16.1"\n',
-            "scripts/bo_upgrade.py": b'RELEASE="0.16.1"\n',
+            "SKILL.md": f'metadata:\n  version: "{self.next_version}"\n'.encode(),
+            "scripts/bo_upgrade.py": f'RELEASE="{self.next_version}"\n'.encode(),
         }
         archive = io.BytesIO()
         with zipfile.ZipFile(archive, "w") as z:
@@ -478,14 +581,14 @@ class ProviderTests(unittest.TestCase):
                 z.writestr("vibelens/" + name, data)
         data = archive.getvalue()
         manifest = {
-            "version": "0.16.1",
-            "artifacts": {"vibelens-v0.16.1.zip": digest(data)},
+            "version": self.next_version,
+            "artifacts": {f"vibelens-v{self.next_version}.zip": digest(data)},
             "skill_files": {name: digest(value) for name, value in files.items()},
         }
         info = versions.release_info(self.release())
         with patch.object(versions, "fetch", side_effect=[json.dumps(manifest).encode(), data]):
             result = versions.download(info, self.root / "downloads")
-        self.assertEqual(result["version"], "0.16.1")
+        self.assertEqual(result["version"], self.next_version)
         with patch.object(
             versions, "fetch", side_effect=[json.dumps(manifest).encode(), data + b"bad"]
         ):
@@ -534,6 +637,88 @@ class ProviderTests(unittest.TestCase):
             )
         self.assertEqual(code, 1, output.getvalue())
         self.assertFalse((self.root / versions.POLICY).exists())
+
+    def test_incompatible_startup_fails_and_recovery_requires_explicit_keep(self):
+        self.native()
+        with patch.object(integration, "canonical_scripts", return_value=self.new / "scripts"):
+            for action, message in (
+                ("startup", "/vibelens start"),
+                ("version", "/vibelens version"),
+            ):
+                code, result = manage(self.root, action, message, "--cache", str(self.cache))
+                self.assertEqual(code, 1, result)
+                self.assertFalse(result["valid"])
+                self.assertFalse(result["compatibility"]["valid"])
+                self.assertNotIn("environment", result)
+                self.assertFalse((self.root / versions.POLICY).exists())
+            keep = ["--candidate", str(self.old), "--cache", str(self.cache)]
+            code, result = manage(self.root, "keep", "/vibelens version", *keep)
+            self.assertEqual(code, 1, result)
+            self.assertFalse((self.root / versions.POLICY).exists())
+            code, result = manage(self.root, "keep", "/vibelens keep-version", *keep)
+            self.assertEqual(code, 0, result)
+            code, result = manage(
+                self.root, "startup", "/vibelens start", "--cache", str(self.cache)
+            )
+            self.assertEqual(code, 0, result)
+            self.assertTrue(result["kept"])
+            self.assertEqual(result["environment"]["VIBELENS_SKILL"], str(self.old))
+
+    def test_upgrade_plan_is_bound_to_its_conversation_and_requested_operation(self):
+        self.native()
+        # Use the retained fixture for the whole interaction, even while a developer
+        # is editing the on-disk Skill in the same checkout.
+        self.enterContext(
+            patch.object(integration, "canonical_scripts", return_value=self.old / "scripts")
+        )
+        for who in ("one", "two"):
+            management.session(self.root, "test", who, "/vibelens start", startup=True)
+        command = "/vibelens upgrade"
+        plan = [
+            "--plan-file",
+            ".stategraph/toolchain/plans/update.json",
+            "--cache",
+            str(self.cache),
+        ]
+        code, result = manage(
+            self.root, "upgrade-plan", command, *plan, "--candidate", str(self.new)
+        )
+        self.assertEqual(code, 0, result)
+        apply = [*plan, "--confirm", result["plan_id"]]
+        for who, message in (("two", command), ("one", "/vibelens version")):
+            code, result = manage(self.root, "upgrade-apply", message, *apply, who=who)
+            self.assertEqual(code, 1, result)
+            self.assertFalse((self.root / versions.POLICY).exists())
+        code, result = manage(self.root, "upgrade-apply", command, *apply)
+        self.assertEqual(code, 0, result)
+        self.assertEqual(result["acceptance"], "pending")
+
+    def test_keep_never_acts_as_an_upgrade_on_an_unmanaged_project(self):
+        management.session(self.root, "test", "one", "/vibelens start", startup=True)
+        code, result = manage(
+            self.root,
+            "keep",
+            "/vibelens keep-version",
+            "--candidate",
+            str(self.new),
+            "--cache",
+            str(self.cache),
+        )
+        self.assertEqual(code, 1, result)
+        self.assertFalse((self.root / versions.POLICY).exists())
+
+    def test_restore_missing_selected_provider_requires_exact_bytes(self):
+        management.session(self.root, "test", "one", "/vibelens start", startup=True)
+        selection = versions.select(self.root, self.old, "keep", self.cache)
+        selection["provider"]["path"] = str(self.root / "missing-retained-skill")
+        write(self.root / versions.POLICY, selection)
+        command = ["--cache", str(self.cache), "--candidate"]
+        code, result = manage(self.root, "keep", "/vibelens keep-version", *command, str(self.new))
+        self.assertEqual(code, 1, result)
+        self.assertEqual(read(self.root / versions.POLICY), selection)
+        code, result = manage(self.root, "keep", "/vibelens keep-version", *command, str(self.old))
+        self.assertEqual(code, 0, result)
+        self.assertEqual(versions.selected(self.root, self.new)["path"], str(self.old))
 
 
 if __name__ == "__main__":

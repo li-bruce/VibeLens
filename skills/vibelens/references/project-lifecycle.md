@@ -11,6 +11,13 @@ They use `scripts/bo_manage.py`; graph filters and playback continue to use
 | `/vibelens version` | Check the official stable release and explain changes |
 | `/vibelens keep-version` | Retain the current provider and persist that choice |
 | `/vibelens upgrade` | Prepare a candidate and review its exact project changes |
+| `/vibelens upgrade-recover` | Recover an interrupted upgrade using its local journal |
+
+Use the actual command verb. A version check or view request cannot authorize a
+write. Plan and apply must run in the same active host conversation and project,
+with the same original request and plan file. Ending the control session retires
+its plans. Generate a new plan after ending a session or upgrading from a manager
+that predates conversation-bound plans. Retain previous files as review evidence.
 
 ## On explicit Skill startup
 
@@ -20,7 +27,11 @@ activation repeats the same cached release check. Checks run at most daily unles
 `version --force` is requested. `--offline` uses a fresh cache or reports unknown;
 a network failure does not claim that the current version is latest.
 
-The result supplies `provider.path`. Use that provider's instructions and scripts
+Check the exit code and `valid` before using the returned `provider.path`.
+If compatibility fails, stop normal coding and graph activation. Explain the
+reported mismatch, then restore the compatible provider or plan a reviewed upgrade.
+An unavailable release check alone does not invalidate a compatible local provider.
+Use the compatible provider's instructions and scripts
 for subsequent development, observation and checks. Keep using the installed
 `bo_manage.py` for lifecycle commands: older retained providers may predate this
 entrypoint. A stored selection whose
@@ -33,6 +44,8 @@ project's managed files and can read its artifacts. If an installation update ha
 already replaced the required old provider, locate its verified retained package
 and use `keep --candidate OLD_PROVIDER`. A mismatch stays an explicit error;
 neither the choice record nor project files are rewritten to hide it.
+Use `upgrade-plan` for any newer provider. A retained selection must keep its
+exact version and fingerprint.
 
 Apply the returned `environment` to each tool process, without changing global
 environment variables. It selects `VIBELENS_SKILL` and reuses `BO_ADAPTER_HOME`
@@ -79,18 +92,23 @@ Required fields:
   and regenerate dependency locks when dependencies change. Test drive-mode
   transitions, guards and ordinary error paths without the observer.
 
-Example commands (append the scoped host/conversation/message arguments):
+Use a new absolute export path, quoted if it contains spaces. The destination in
+the request must match `--out`. Example from a shell with a project named
+`PROJECT` (append the scoped host and conversation arguments to each command):
 
 ```text
-bo_manage.py export-plan --root PROJECT --recipe PROJECT/bo_stategraph/export.json --out CLEAN_PROJECT --plan-file .stategraph/toolchain/plans/export-01.json
-bo_manage.py export-apply --root PROJECT --plan-file .stategraph/toolchain/plans/export-01.json
+bo_manage.py export-plan --root PROJECT --message "/vibelens export /work/clean-app" --recipe PROJECT/bo_stategraph/export.json --out /work/clean-app --plan-file .stategraph/toolchain/plans/export-01.json
+bo_manage.py export-apply --root PROJECT --message "/vibelens export /work/clean-app" --plan-file .stategraph/toolchain/plans/export-01.json
 ```
 
 The output directory must be new and outside the source project. The plan binds
 the entire selected inventory and every exact edit. A changed source file or new
 file in a selected directory requires replanning. Apply builds a pending copy,
-checks syntax and known hook residue, runs the recorded tests, then publishes it.
-Failures retain their pending copy and report; the original project is untouched.
+checks syntax and known hook residue, then runs approved business tests in a
+separate disposable copy. Tests must leave the reviewed source untouched. Only
+reviewed files, instructions and the report are delivered. Test caches, temporary
+configuration and console output stay out of successful exports. Failures retain
+the pending application copy and diagnostic report; the original project is untouched.
 
 Deliver the absolute output path, `VIBELENS_EXPORT.md` and
 `vibelens-export-report.json`. State which business tests passed. A registered

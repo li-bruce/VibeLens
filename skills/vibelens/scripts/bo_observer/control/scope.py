@@ -80,6 +80,13 @@ class ControlScope:
             raise ValueError("Invalid VibeLens session")
         return contained(self.root, "bo_stategraph/config/control/" + token + ".json")
 
+    def lifecycle_path(self, conversation):
+        """Locate the same host/chat record even before the graph server exists."""
+        from ..delivery.lifecycle_io import digest, inside
+
+        key = digest([self.host, self.conversation(conversation)])[:32]
+        return inside(self.root, ".stategraph/toolchain/sessions/" + key + ".json")
+
     def _bound(self, value):
         if value.get("schema") != "vibelens-control-session/v1" or value.get("root") != str(
             self.root
@@ -166,6 +173,11 @@ class ControlScope:
         path = self._path(current["session"])
         with file_lock(path.with_suffix(".lock")):
             current = self.authorized(message, conversation)
+            # A later activation starts with no outstanding export or upgrade plans.
+            lifecycle = self.lifecycle_path(current["conversation"])
+            if lifecycle.exists():
+                with file_lock(lifecycle.with_suffix(".lock")):
+                    lifecycle.unlink(missing_ok=True)
             current.update(active=False, plan=None, revision=current["revision"] + 1)
             write(path, current)
         return {"active": False, "session": current["session"]}
